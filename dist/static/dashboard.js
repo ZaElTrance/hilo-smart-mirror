@@ -4,7 +4,18 @@
  */
 
 // ============================================================================
-// 1. AUTH CHECK
+// 1. GLOBAL VARIABLES
+// ============================================================================
+
+let currentCharts = {
+    revenue: null,
+    category: null
+};
+
+let currentPeriod = '30d'; // Default period
+
+// ============================================================================
+// 2. AUTH CHECK
 // ============================================================================
 
 function checkAuth() {
@@ -22,7 +33,7 @@ function logout() {
 }
 
 // ============================================================================
-// 2. LOAD USER INFO
+// 3. LOAD USER INFO
 // ============================================================================
 
 function loadUserInfo() {
@@ -34,12 +45,59 @@ function loadUserInfo() {
 }
 
 // ============================================================================
-// 3. LOAD ANALYTICS DATA
+// 4. PERIOD FILTER HANDLER
 // ============================================================================
 
-async function loadAnalytics() {
+function setupPeriodFilter() {
+    const periodFilter = document.getElementById('period-filter');
+    
+    periodFilter.addEventListener('change', async (e) => {
+        currentPeriod = e.target.value;
+        
+        // Show loading state
+        showLoadingState();
+        
+        // Reload analytics with new period
+        await loadAnalytics(currentPeriod);
+        
+        // Hide loading state
+        hideLoadingState();
+    });
+}
+
+function showLoadingState() {
+    // Add loading class to main content
+    const mainContent = document.querySelector('.main-content');
+    if (mainContent) {
+        mainContent.style.opacity = '0.6';
+        mainContent.style.pointerEvents = 'none';
+    }
+}
+
+function hideLoadingState() {
+    const mainContent = document.querySelector('.main-content');
+    if (mainContent) {
+        mainContent.style.opacity = '1';
+        mainContent.style.pointerEvents = 'auto';
+    }
+}
+
+// ============================================================================
+// 5. LOAD ANALYTICS DATA
+// ============================================================================
+
+async function loadAnalytics(period = '30d') {
     try {
-        const response = await fetch('/static/data/analytics.json');
+        // Map period to filename
+        const fileMap = {
+            '24h': 'analytics-24h.json',
+            '7d': 'analytics-7d.json',
+            '30d': 'analytics-30d.json',
+            'custom': 'analytics-30d.json' // Use 30d for custom (mockup)
+        };
+        
+        const filename = fileMap[period] || 'analytics-30d.json';
+        const response = await fetch(`/static/data/${filename}`);
         const data = await response.json();
         
         // Update KPIs
@@ -48,9 +106,17 @@ async function loadAnalytics() {
         // Update Mirror Status
         updateMirrorStatus(data.mirror_status);
         
+        // Destroy old charts if they exist
+        if (currentCharts.revenue) {
+            currentCharts.revenue.destroy();
+        }
+        if (currentCharts.category) {
+            currentCharts.category.destroy();
+        }
+        
         // Create Charts
-        createRevenueChart(data.revenue_evolution);
-        createCategoryChart(data.revenue_by_category);
+        currentCharts.revenue = createRevenueChart(data.revenue_evolution, period);
+        currentCharts.category = createCategoryChart(data.revenue_by_category);
         
     } catch (error) {
         console.error('Error loading analytics:', error);
@@ -58,7 +124,7 @@ async function loadAnalytics() {
 }
 
 // ============================================================================
-// 4. UPDATE KPIs
+// 6. UPDATE KPIs
 // ============================================================================
 
 function updateKPIs(overview) {
@@ -66,25 +132,56 @@ function updateKPIs(overview) {
     const formatNumber = (num) => num.toLocaleString('fr-CA');
     const formatCurrency = (num) => num.toLocaleString('fr-CA') + ' $';
     
-    // Update values
-    document.getElementById('kpi-revenue').textContent = formatCurrency(overview.total_revenue);
-    document.getElementById('kpi-utilization').textContent = overview.utilization_rate + '%';
-    document.getElementById('kpi-orders').textContent = formatNumber(overview.total_interactions);
-    document.getElementById('kpi-satisfaction').textContent = overview.avg_satisfaction.toFixed(1) + '/5';
+    // Update values with animation
+    animateValue('kpi-revenue', formatCurrency(overview.total_revenue));
+    animateValue('kpi-utilization', overview.utilization_rate + '%');
+    animateValue('kpi-orders', formatNumber(overview.total_interactions));
+    animateValue('kpi-satisfaction', overview.avg_satisfaction.toFixed(1) + '/5');
+    
+    // Update trends (keep the same for now since they're relative)
+    // In a real app, these would be calculated based on previous period
+}
+
+function animateValue(elementId, newValue) {
+    const element = document.getElementById(elementId);
+    if (element) {
+        element.style.transition = 'opacity 0.3s';
+        element.style.opacity = '0.4';
+        
+        setTimeout(() => {
+            element.textContent = newValue;
+            element.style.opacity = '1';
+        }, 150);
+    }
 }
 
 // ============================================================================
-// 5. UPDATE MIRROR STATUS
+// 7. UPDATE MIRROR STATUS
 // ============================================================================
 
 function updateMirrorStatus(status) {
-    document.getElementById('mirrors-active').textContent = status.active;
-    document.getElementById('mirrors-inactive').textContent = status.inactive;
-    document.getElementById('mirrors-maintenance').textContent = status.maintenance;
+    // Calculate percentages
+    const activePercent = Math.round((status.active / status.total) * 100);
+    const inactivePercent = Math.round((status.inactive / status.total) * 100);
+    const maintenancePercent = Math.round((status.maintenance / status.total) * 100);
+    
+    // Update values with animation
+    animateValue('mirrors-active', status.active);
+    animateValue('mirrors-inactive', status.inactive);
+    animateValue('mirrors-maintenance', status.maintenance);
+    
+    // Update percentages in the labels
+    const activeLabel = document.querySelector('#mirrors-active').nextElementSibling;
+    const inactiveLabel = document.querySelector('#mirrors-inactive').nextElementSibling;
+    const maintenanceLabel = document.querySelector('#mirrors-maintenance').nextElementSibling;
+    
+    if (activeLabel) activeLabel.textContent = `Actifs (${activePercent}%)`;
+    if (inactiveLabel) inactiveLabel.textContent = `Inactifs (${inactivePercent}%)`;
+    if (maintenanceLabel) maintenanceLabel.textContent = `Maintenance (${maintenancePercent}%)`;
 }
 
 // ============================================================================
-// 6. CHART.JS CONFIGURATION
+// 8. CHART.JS CONFIGURATION
 // ============================================================================
 
 // Global Chart.js defaults
@@ -104,16 +201,26 @@ const chartColors = {
 };
 
 // ============================================================================
-// 7. CREATE REVENUE CHART (Line)
+// 9. CREATE REVENUE CHART (Line)
 // ============================================================================
 
-function createRevenueChart(revenueData) {
+function createRevenueChart(revenueData, period) {
     const ctx = document.getElementById('revenueChart');
     
-    new Chart(ctx, {
+    // Adjust labels based on period
+    let labelPrefix = 'Jour';
+    if (period === '24h') {
+        labelPrefix = 'Heure';
+    } else if (period === '7d') {
+        labelPrefix = 'Jour';
+    } else {
+        labelPrefix = 'Jour';
+    }
+    
+    return new Chart(ctx, {
         type: 'line',
         data: {
-            labels: revenueData.map(d => `Jour ${d.day}`),
+            labels: revenueData.map(d => `${labelPrefix} ${d.day}`),
             datasets: [{
                 label: 'Revenus (CAD)',
                 data: revenueData.map(d => d.revenue),
@@ -183,13 +290,13 @@ function createRevenueChart(revenueData) {
 }
 
 // ============================================================================
-// 8. CREATE CATEGORY CHART (Doughnut)
+// 10. CREATE CATEGORY CHART (Doughnut)
 // ============================================================================
 
 function createCategoryChart(categoryData) {
     const ctx = document.getElementById('categoryChart');
     
-    new Chart(ctx, {
+    return new Chart(ctx, {
         type: 'doughnut',
         data: {
             labels: categoryData.map(c => c.category),
@@ -269,10 +376,11 @@ function createCategoryChart(categoryData) {
 }
 
 // ============================================================================
-// 9. INIT
+// 11. INIT
 // ============================================================================
 
 document.addEventListener('DOMContentLoaded', () => {
     loadUserInfo();
-    loadAnalytics();
+    setupPeriodFilter();
+    loadAnalytics(currentPeriod);
 });

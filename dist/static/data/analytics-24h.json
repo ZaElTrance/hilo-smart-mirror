@@ -1,0 +1,160 @@
+{
+  "overview": {
+    "period": "24_hours",
+    "total_revenue": 1890,
+    "total_interactions": 124,
+    "total_orders": 58,
+    "utilization_rate": 67,
+    "avg_satisfaction": 4.4,
+    "trends": {
+      "revenue": 8,
+      "interactions": 15,
+      "orders": 12,
+      "satisfaction": 2.3
+    }
+  },
+  "revenue_by_category": [
+    {
+      "category": "Food & Beverage",
+      "revenue": 812,
+      "percentage": 43,
+      "orders": 26
+    },
+    {
+      "category": "Business Services",
+      "revenue": 321,
+      "percentage": 17,
+      "orders": 8
+    },
+    {
+      "category": "Fitness & Wellness",
+      "revenue": 142,
+      "percentage": 8,
+      "orders": 5
+    },
+    {
+      "category": "Hotel Services",
+      "revenue": 302,
+      "percentage": 16,
+      "orders": 12
+    },
+    {
+      "category": "Retail",
+      "revenue": 227,
+      "percentage": 12,
+      "orders": 5
+    },
+    {
+      "category": "Information",
+      "revenue": 86,
+      "percentage": 4,
+      "orders": 2
+    }
+  ],
+  "revenue_evolution": [
+    {"day": 1, "revenue": 1520},
+    {"day": 2, "revenue": 1640},
+    {"day": 3, "revenue": 1580},
+    {"day": 4, "revenue": 1710},
+    {"day": 5, "revenue": 1650},
+    {"day": 6, "revenue": 1720},
+    {"day": 7, "revenue": 1690},
+    {"day": 8, "revenue": 1780},
+    {"day": 9, "revenue": 1820},
+    {"day": 10, "revenue": 1750},
+    {"day": 11, "revenue": 1840},
+    {"day": 12, "revenue": 1790},
+    {"day": 13, "revenue": 1860},
+    {"day": 14, "revenue": 1810},
+    {"day": 15, "revenue": 1880},
+    {"day": 16, "revenue": 1850},
+    {"day": 17, "revenue": 1920},
+    {"day": 18, "revenue": 1870},
+    {"day": 19, "revenue": 1940},
+    {"day": 20, "revenue": 1900},
+    {"day": 21, "revenue": 1960},
+    {"day": 22, "revenue": 1920},
+    {"day": 23, "revenue": 1980},
+    {"day": 24, "revenue": 1890}
+  ],
+  "personas": [
+    {
+      "type": "Voyageur d'Affaires",
+      "percentage": 38,
+      "count": 38,
+      "avg_revenue": 14,
+      "satisfaction": 4.3
+    },
+    {
+      "type": "Touriste Loisir",
+      "percentage": 28,
+      "count": 28,
+      "avg_revenue": 26,
+      "satisfaction": 4.6
+    },
+    {
+      "type": "Famille",
+      "percentage": 15,
+      "count": 15,
+      "avg_revenue": 30,
+      "satisfaction": 4.7
+    },
+    {
+      "type": "Corporate/Groupe",
+      "percentage": 12,
+      "count": 12,
+      "avg_revenue": 16,
+      "satisfaction": 4.1
+    },
+    {
+      "type": "Senior/Retraité",
+      "percentage": 7,
+      "count": 7,
+      "avg_revenue": 9,
+      "satisfaction": 4.2
+    }
+  ],
+  "top_services": [
+    {
+      "id": 5,
+      "name": "Room Service - Dîner",
+      "orders": 12,
+      "revenue": 336,
+      "satisfaction": 4.7
+    },
+    {
+      "id": 2,
+      "name": "Bar/Bistro - Cocktails",
+      "orders": 10,
+      "revenue": 120,
+      "satisfaction": 4.6
+    },
+    {
+      "id": 1,
+      "name": "Restaurant sur place",
+      "orders": 8,
+      "revenue": 200,
+      "satisfaction": 4.5
+    },
+    {
+      "id": 4,
+      "name": "Room Service - Déjeuner",
+      "orders": 7,
+      "revenue": 154,
+      "satisfaction": 4.4
+    },
+    {
+      "id": 3,
+      "name": "Room Service - Petit-déjeuner",
+      "orders": 6,
+      "revenue": 108,
+      "satisfaction": 4.3
+    }
+  ],
+  "mirror_status": {
+    "total": 150,
+    "active": 100,
+    "inactive": 47,
+    "maintenance": 3
+  }
+}

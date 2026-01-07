@@ -1130,6 +1130,445 @@ app.get('/', (c) => {
   `)
 })
 
+// ==================== ADMIN: ROI & REVENUS ====================
+
+app.get('/admin/roi', (c) => {
+  return c.html(`
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROI & Revenus - Hilo Smart Mirror Admin</title>
+    <link rel="stylesheet" href="/static/admin.css">
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="dashboard-header">
+        <div class="logo-container">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <h2 style="color: #003D7A; margin: 0;">Best Western</h2>
+                <div class="divider"></div>
+                <span class="powered-by">Hilo Smart Mirror Analytics</span>
+            </div>
+        </div>
+        <div class="user-menu">
+            <div class="user-info">
+                <div class="user-name" id="user-name">Marie Leblanc</div>
+                <div class="user-role" id="user-role">Directrice Générale</div>
+            </div>
+            <button class="btn btn-sm btn-secondary" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+                Déconnexion
+            </button>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <ul class="sidebar-nav">
+            <li>
+                <a href="/admin/dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>Vue d'ensemble</span>
+                </a>
+            </li>
+            <li>
+                <a href="/admin/roi" class="active">
+                    <i class="fas fa-dollar-sign"></i>
+                    <span>ROI & Revenus</span>
+                </a>
+            </li>
+            <li>
+                <a href="/admin/analytics">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Analytics Clients</span>
+                </a>
+            </li>
+            <li>
+                <a href="/admin/services">
+                    <i class="fas fa-concierge-bell"></i>
+                    <span>Services Populaires</span>
+                </a>
+            </li>
+            <li>
+                <a href="/admin/satisfaction">
+                    <i class="fas fa-star"></i>
+                    <span>Satisfaction Client</span>
+                </a>
+            </li>
+            <li>
+                <a href="/admin/predictions">
+                    <i class="fas fa-brain"></i>
+                    <span>Prédictions & ML</span>
+                </a>
+            </li>
+            <li>
+                <a href="/admin/mirrors">
+                    <i class="fas fa-tablet-alt"></i>
+                    <span>Statut Miroirs</span>
+                </a>
+            </li>
+            <li>
+                <a href="/admin/users">
+                    <i class="fas fa-users"></i>
+                    <span>Utilisateurs</span>
+                </a>
+            </li>
+            <li>
+                <a href="/admin/settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Paramètres</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <h1>ROI & Revenus</h1>
+
+        <!-- Filtres de période -->
+        <div class="filter-bar">
+            <div class="filter-group">
+                <label>Période</label>
+                <select class="form-control" id="period-filter-roi">
+                    <option value="24h">Dernières 24h</option>
+                    <option value="7d">7 derniers jours</option>
+                    <option value="30d" selected>30 derniers jours</option>
+                    <option value="custom">Personnalisé</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Carte: Comparaison Avant/Après -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">
+                    <i class="fas fa-balance-scale"></i>
+                    Comparaison Avant/Après Hilo Smart Mirror
+                </h2>
+            </div>
+            <div class="card-body">
+                <div class="kpi-grid" style="grid-template-columns: repeat(3, 1fr);">
+                    <div style="text-align: center; padding: 24px; background: #F5F5F5; border-radius: 8px;">
+                        <div style="font-size: 14px; color: #666666; margin-bottom: 8px;">AVANT (sans miroir)</div>
+                        <div style="font-size: 36px; font-weight: bold; color: #DC3545;">38 000 $</div>
+                        <div style="font-size: 12px; color: #666666;">Revenus mensuels</div>
+                    </div>
+                    <div style="text-align: center; padding: 24px;">
+                        <div style="font-size: 14px; color: #666666; margin-bottom: 8px;">DIFFÉRENCE</div>
+                        <div style="font-size: 48px; font-weight: bold; color: #28A745;">
+                            +14 000 $
+                        </div>
+                        <div style="font-size: 16px; color: #28A745; font-weight: 600;">
+                            <i class="fas fa-arrow-up"></i> +36.8%
+                        </div>
+                    </div>
+                    <div style="text-align: center; padding: 24px; background: #E8F5E9; border-radius: 8px;">
+                        <div style="font-size: 14px; color: #666666; margin-bottom: 8px;">APRÈS (avec miroir)</div>
+                        <div style="font-size: 36px; font-weight: bold; color: #28A745;">52 000 $</div>
+                        <div style="font-size: 12px; color: #666666;">Revenus mensuels</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Carte: ROI Gauge -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">
+                    <i class="fas fa-tachometer-alt"></i>
+                    Retour sur Investissement (ROI)
+                </h2>
+            </div>
+            <div class="card-body">
+                <div style="text-align: center; padding: 32px;">
+                    <div style="font-size: 72px; font-weight: bold; color: #28A745; margin-bottom: 16px;">
+                        36.8%
+                    </div>
+                    <div style="font-size: 18px; color: #666666; margin-bottom: 24px;">
+                        Augmentation des revenus avec Hilo Smart Mirror
+                    </div>
+                    <div class="kpi-grid" style="grid-template-columns: repeat(3, 1fr); max-width: 800px; margin: 0 auto;">
+                        <div>
+                            <div style="font-size: 24px; font-weight: bold; color: #003D7A;">150</div>
+                            <div style="font-size: 14px; color: #666666;">Miroirs déployés</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 24px; font-weight: bold; color: #003D7A;">2 910</div>
+                            <div style="font-size: 14px; color: #666666;">Interactions/mois</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 24px; font-weight: bold; color: #003D7A;">18 $</div>
+                            <div style="font-size: 14px; color: #666666;">Revenu/chambre/jour</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Graphique: Revenus par Catégorie (Bar) -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">
+                    <i class="fas fa-chart-bar"></i>
+                    Revenus par Catégorie de Service
+                </h2>
+            </div>
+            <div class="card-body">
+                <div class="chart-container">
+                    <canvas id="revenueByCategoryBarChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Graphique: Évolution des Revenus (Area) -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">
+                    <i class="fas fa-chart-area"></i>
+                    Évolution des Revenus (30 derniers jours)
+                </h2>
+            </div>
+            <div class="card-body">
+                <div class="chart-container">
+                    <canvas id="revenueEvolutionChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+    // Auth check
+    function checkAuth() {
+        const currentUser = sessionStorage.getItem('currentUser');
+        if (!currentUser) {
+            window.location.href = '/login.html';
+            return null;
+        }
+        return JSON.parse(currentUser);
+    }
+
+    function logout() {
+        sessionStorage.removeItem('currentUser');
+        window.location.href = '/login.html';
+    }
+
+    // Load user info
+    function loadUserInfo() {
+        const user = checkAuth();
+        if (user) {
+            document.getElementById('user-name').textContent = user.full_name;
+            document.getElementById('user-role').textContent = user.position;
+        }
+    }
+
+    // Chart colors
+    const chartColors = {
+        primary: '#003D7A',
+        secondary: '#0078D4',
+        accent: '#FFB81C',
+        success: '#28A745',
+        warning: '#FFA500',
+        danger: '#DC3545',
+        neutral: '#E0E0E0'
+    };
+
+    // Global Chart.js defaults
+    Chart.defaults.font.family = 'Arial, Helvetica, sans-serif';
+    Chart.defaults.font.size = 14;
+    Chart.defaults.color = '#333333';
+
+    let currentCharts = {
+        categoryBar: null,
+        evolution: null
+    };
+
+    let currentPeriod = '30d';
+
+    // Load analytics data
+    async function loadROIData(period = '30d') {
+        try {
+            const fileMap = {
+                '24h': 'analytics-24h.json',
+                '7d': 'analytics-7d.json',
+                '30d': 'analytics-30d.json',
+                'custom': 'analytics-30d.json'
+            };
+            
+            const filename = fileMap[period] || 'analytics-30d.json';
+            const response = await fetch(\`/static/data/\${filename}\`);
+            const data = await response.json();
+            
+            // Destroy old charts
+            if (currentCharts.categoryBar) currentCharts.categoryBar.destroy();
+            if (currentCharts.evolution) currentCharts.evolution.destroy();
+            
+            // Create charts
+            currentCharts.categoryBar = createCategoryBarChart(data.revenue_by_category);
+            currentCharts.evolution = createEvolutionChart(data.revenue_evolution);
+            
+        } catch (error) {
+            console.error('Error loading ROI data:', error);
+        }
+    }
+
+    // Create Revenue by Category Bar Chart
+    function createCategoryBarChart(categoryData) {
+        const ctx = document.getElementById('revenueByCategoryBarChart');
+        
+        return new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: categoryData.map(c => c.category),
+                datasets: [{
+                    label: 'Revenus (CAD)',
+                    data: categoryData.map(c => c.revenue),
+                    backgroundColor: [
+                        chartColors.primary,
+                        chartColors.secondary,
+                        chartColors.accent,
+                        chartColors.success,
+                        chartColors.warning,
+                        chartColors.neutral
+                    ],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                        padding: 12,
+                        callbacks: {
+                            label: function(context) {
+                                const value = context.parsed.y;
+                                const percentage = categoryData[context.dataIndex].percentage;
+                                const orders = categoryData[context.dataIndex].orders;
+                                return [
+                                    \`Revenus: \${value.toLocaleString('fr-CA')} $\`,
+                                    \`Part: \${percentage}%\`,
+                                    \`Commandes: \${orders}\`
+                                ];
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return value.toLocaleString('fr-CA') + ' $';
+                            }
+                        },
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.05)'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    // Create Revenue Evolution Area Chart
+    function createEvolutionChart(revenueData) {
+        const ctx = document.getElementById('revenueEvolutionChart');
+        
+        return new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: revenueData.map(d => \`Jour \${d.day}\`),
+                datasets: [{
+                    label: 'Revenus (CAD)',
+                    data: revenueData.map(d => d.revenue),
+                    borderColor: chartColors.primary,
+                    backgroundColor: 'rgba(0, 61, 122, 0.1)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4,
+                    pointRadius: 3,
+                    pointHoverRadius: 6,
+                    pointBackgroundColor: chartColors.primary,
+                    pointBorderColor: '#FFFFFF',
+                    pointBorderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'bottom'
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                        padding: 12,
+                        callbacks: {
+                            label: function(context) {
+                                return 'Revenus: ' + context.parsed.y.toLocaleString('fr-CA') + ' $';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return value.toLocaleString('fr-CA') + ' $';
+                            }
+                        },
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.05)'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    // Setup period filter
+    function setupPeriodFilter() {
+        const periodFilter = document.getElementById('period-filter-roi');
+        
+        periodFilter.addEventListener('change', async (e) => {
+            currentPeriod = e.target.value;
+            await loadROIData(currentPeriod);
+        });
+    }
+
+    // Init
+    document.addEventListener('DOMContentLoaded', () => {
+        loadUserInfo();
+        setupPeriodFilter();
+        loadROIData(currentPeriod);
+    });
+    </script>
+</body>
+</html>
+  `)
+})
+
 // Helper function
 function getTimeOfDay() {
   const hour = new Date().getHours()
