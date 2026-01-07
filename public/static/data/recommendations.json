@@ -1,0 +1,551 @@
+{
+  "recommendations": [
+    {
+      "id": 1,
+      "type": "temporal",
+      "priority": "high",
+      "title": "Opportunité: Petit-déjeuner 7h-9h",
+      "description": "83% des clients commandent entre 7h-9h mais seulement 34% utilisent le miroir pour commander",
+      "current_value": "34%",
+      "target_value": "55%",
+      "potential_revenue": 2800,
+      "actions": [
+        "Afficher promo 'Petit-déj Express' à 6h45",
+        "Réduire temps de préparation à 12 min",
+        "Ajouter option 'Livraison à heure fixe'"
+      ],
+      "estimated_impact": "+2,800 CAD/mois",
+      "confidence": 87
+    },
+    {
+      "id": 2,
+      "type": "temporal",
+      "priority": "medium",
+      "title": "Opportunité: Bar/Cocktails 18h-22h",
+      "description": "Pic d'activité 19h-21h mais 45% des commandes via téléphone au lieu du miroir",
+      "current_value": "55%",
+      "target_value": "75%",
+      "potential_revenue": 1400,
+      "actions": [
+        "Notification push 'Happy Hour' à 18h30",
+        "Menu visuel avec photos cocktails",
+        "Programme fidélité visible"
+      ],
+      "estimated_impact": "+1,400 CAD/mois",
+      "confidence": 78
+    },
+    {
+      "id": 3,
+      "type": "temporal",
+      "priority": "low",
+      "title": "Opportunité: Room Service Dîner 18h-20h",
+      "description": "25% des clients ne commandent pas le soir (potentiel inexploité)",
+      "current_value": "75%",
+      "target_value": "85%",
+      "potential_revenue": 1200,
+      "actions": [
+        "Suggestion personnalisée à 17h30",
+        "Promo 'Duo Romantique' couples",
+        "Affichage calories et temps prep"
+      ],
+      "estimated_impact": "+1,200 CAD/mois",
+      "confidence": 72
+    },
+    {
+      "id": 4,
+      "type": "temporal",
+      "priority": "medium",
+      "title": "Opportunité: Gym 6h-8h et 17h-19h",
+      "description": "Pics d'utilisation mais seulement 23% réservent via miroir",
+      "current_value": "23%",
+      "target_value": "50%",
+      "potential_revenue": 0,
+      "actions": [
+        "Réservation créneaux depuis miroir",
+        "Afficher taux occupation en temps réel",
+        "Vidéos exercices disponibles"
+      ],
+      "estimated_impact": "Satisfaction +0.3 pts",
+      "confidence": 81
+    },
+    {
+      "id": 5,
+      "type": "menu_optimization",
+      "priority": "high",
+      "title": "Menu: Retirer 'Salade César'",
+      "description": "Seulement 8 commandes en 30 jours, satisfaction 3.2/5",
+      "current_value": "8 commandes",
+      "target_value": "Retrait",
+      "potential_revenue": -120,
+      "actions": [
+        "Retirer du menu immédiatement",
+        "Remplacer par 'Poke Bowl' (tendance)",
+        "Réduire coûts ingrédients -120 CAD/mois"
+      ],
+      "estimated_impact": "Réduction coûts -120 CAD/mois",
+      "confidence": 94
+    },
+    {
+      "id": 6,
+      "type": "menu_optimization",
+      "priority": "high",
+      "title": "Menu: Promouvoir 'Burger Signature'",
+      "description": "2ème plat le plus commandé (142 commandes) avec satisfaction 4.7/5",
+      "current_value": "142 commandes",
+      "target_value": "180 commandes",
+      "potential_revenue": 760,
+      "actions": [
+        "Afficher en 'Coup de cœur' sur miroir",
+        "Photo HD du plat",
+        "Combo Burger + Frites + Boisson à 22 CAD"
+      ],
+      "estimated_impact": "+760 CAD/mois",
+      "confidence": 89
+    },
+    {
+      "id": 7,
+      "type": "menu_optimization",
+      "priority": "medium",
+      "title": "Menu: Ajouter Options Végétaliennes",
+      "description": "18% des clients demandent options véganes (actuellement 2 choix seulement)",
+      "current_value": "2 options",
+      "target_value": "5 options",
+      "potential_revenue": 980,
+      "actions": [
+        "Ajouter 3 plats végétaliens",
+        "Étiquette 'Végan' visible sur miroir",
+        "Partenariat avec fournisseur local"
+      ],
+      "estimated_impact": "+980 CAD/mois",
+      "confidence": 76
+    },
+    {
+      "id": 8,
+      "type": "menu_optimization",
+      "priority": "low",
+      "title": "Menu: Desserts Maison",
+      "description": "Desserts commandés seulement 12% du temps (bas vs industrie 28%)",
+      "current_value": "12%",
+      "target_value": "22%",
+      "potential_revenue": 640,
+      "actions": [
+        "Photos desserts haute qualité",
+        "Section dédiée après commande principale",
+        "Promo 'Dessert à 5 CAD avec plat'"
+      ],
+      "estimated_impact": "+640 CAD/mois",
+      "confidence": 68
+    },
+    {
+      "id": 9,
+      "type": "underutilized",
+      "priority": "high",
+      "title": "Service: Business Center (en baisse)",
+      "description": "Utilisation -22% en 30 jours (23 vs 32 utilisations)",
+      "current_value": "23 utilisations",
+      "target_value": "40 utilisations",
+      "potential_revenue": 0,
+      "actions": [
+        "Repositionner comme 'Espace Co-Working'",
+        "Café gratuit + collations",
+        "Écrans conférence + Zoom"
+      ],
+      "estimated_impact": "Satisfaction +0.2 pts",
+      "confidence": 71
+    },
+    {
+      "id": 10,
+      "type": "underutilized",
+      "priority": "medium",
+      "title": "Service: Spa & Massage",
+      "description": "Seulement 8% des clients connaissent le service (selon sondage)",
+      "current_value": "8%",
+      "target_value": "25%",
+      "potential_revenue": 2100,
+      "actions": [
+        "Affichage proactif sur miroir",
+        "Vidéo promotionnelle 30 sec",
+        "Promo '1ère séance -20%'"
+      ],
+      "estimated_impact": "+2,100 CAD/mois",
+      "confidence": 82
+    },
+    {
+      "id": 11,
+      "type": "underutilized",
+      "priority": "medium",
+      "title": "Service: Boutique Cadeaux",
+      "description": "Trafic faible (97 visites/mois) mais marge élevée (42%)",
+      "current_value": "97 visites",
+      "target_value": "150 visites",
+      "potential_revenue": 850,
+      "actions": [
+        "Carrousel produits vedettes sur miroir",
+        "Codes promo exclusifs miroir",
+        "Livraison en chambre gratuite"
+      ],
+      "estimated_impact": "+850 CAD/mois",
+      "confidence": 74
+    },
+    {
+      "id": 12,
+      "type": "underutilized",
+      "priority": "low",
+      "title": "Service: Conciergerie Virtuelle",
+      "description": "Nouveau service mais seulement 34 utilisations en 30 jours",
+      "current_value": "34 utilisations",
+      "target_value": "80 utilisations",
+      "potential_revenue": 0,
+      "actions": [
+        "Tutoriel vidéo 15 secondes",
+        "Suggestion 'Demandez au concierge'",
+        "Intégration avec réservations restaurants"
+      ],
+      "estimated_impact": "Satisfaction +0.4 pts",
+      "confidence": 69
+    },
+    {
+      "id": 13,
+      "type": "operational",
+      "priority": "high",
+      "title": "Pattern: Délais Room Service Soirée",
+      "description": "38% des commandes soirée arrivent en 1h (pic 19h30-20h30), satisfaction 3.8/5",
+      "current_value": "45 min délai",
+      "target_value": "30 min délai",
+      "potential_revenue": 1200,
+      "actions": [
+        "Augmenter staff cuisine 19h-21h",
+        "Pré-préparer plats populaires",
+        "Système priorisation commandes"
+      ],
+      "estimated_impact": "+1,200 CAD/mois + Satisfaction +0.5 pts",
+      "confidence": 88
+    },
+    {
+      "id": 14,
+      "type": "operational",
+      "priority": "medium",
+      "title": "Pattern: Check-out Express (peu utilisé)",
+      "description": "Seulement 31% des clients utilisent check-out express malgré disponibilité",
+      "current_value": "31%",
+      "target_value": "60%",
+      "potential_revenue": 0,
+      "actions": [
+        "Rappel automatique veille du départ",
+        "Incitation: points fidélité bonus",
+        "Simplifier processus (1 clic)"
+      ],
+      "estimated_impact": "Réduction temps front desk -25%",
+      "confidence": 79
+    },
+    {
+      "id": 15,
+      "type": "operational",
+      "priority": "medium",
+      "title": "Pattern: Demandes Ménage (évitables)",
+      "description": "47% des demandes ménage sont pour articles oubliés (serviettes, papier toilette)",
+      "current_value": "47%",
+      "target_value": "20%",
+      "potential_revenue": 0,
+      "actions": [
+        "Checklist automatique ménage",
+        "Alert staff si stock bas",
+        "Demande proactive via miroir"
+      ],
+      "estimated_impact": "Réduction appels -35%",
+      "confidence": 84
+    },
+    {
+      "id": 16,
+      "type": "operational",
+      "priority": "low",
+      "title": "Pattern: Préférences Clients Récurrents",
+      "description": "23% des clients sont récurrents mais leurs préférences ne sont pas sauvegardées",
+      "current_value": "0%",
+      "target_value": "80%",
+      "potential_revenue": 450,
+      "actions": [
+        "Créer profil client automatique",
+        "Sauvegarder préférences (température, oreillers, etc.)",
+        "Message personnalisé à l'arrivée"
+      ],
+      "estimated_impact": "+450 CAD/mois + Fidélisation",
+      "confidence": 77
+    },
+    {
+      "id": 17,
+      "type": "revenue_segmentation",
+      "priority": "high",
+      "title": "Segment: Voyageurs Affaires (sous-monétisés)",
+      "description": "35% du flux clients mais revenus/séjour de 12 CAD (vs 24 CAD touristes)",
+      "current_value": "12 CAD/séjour",
+      "target_value": "18 CAD/séjour",
+      "potential_revenue": 6300,
+      "actions": [
+        "Package 'Business Express' 20 CAD",
+        "Upsell ciblé 6h-9h via miroir",
+        "Partenariats entreprises locales"
+      ],
+      "estimated_impact": "+6,300 CAD/mois",
+      "confidence": 86
+    },
+    {
+      "id": 18,
+      "type": "revenue_segmentation",
+      "priority": "high",
+      "title": "Segment: Familles (haut potentiel)",
+      "description": "15% des clients mais revenus/séjour de 28 CAD (le plus élevé)",
+      "current_value": "28 CAD/séjour",
+      "target_value": "35 CAD/séjour",
+      "potential_revenue": 2400,
+      "actions": [
+        "Package 'Famille Bonheur' avec activités enfants",
+        "Menu enfants avec dessert offert",
+        "Jeux/divertissement via miroir"
+      ],
+      "estimated_impact": "+2,400 CAD/mois",
+      "confidence": 81
+    },
+    {
+      "id": 19,
+      "type": "revenue_segmentation",
+      "priority": "medium",
+      "title": "Segment: Seniors (opportunité)",
+      "description": "10% des clients avec revenus/séjour bas (8 CAD) mais satisfaction élevée (4.3/5)",
+      "current_value": "8 CAD/séjour",
+      "target_value": "14 CAD/séjour",
+      "potential_revenue": 1100,
+      "actions": [
+        "Package 'Bien-Être Senior'",
+        "Services spa adaptés",
+        "Menu santé avec options diététiques"
+      ],
+      "estimated_impact": "+1,100 CAD/mois",
+      "confidence": 73
+    },
+    {
+      "id": 20,
+      "type": "revenue_segmentation",
+      "priority": "medium",
+      "title": "Segment: Groupes Corporate (volume)",
+      "description": "10% des clients, revenus moyens (15 CAD/séjour) mais volume élevé",
+      "current_value": "15 CAD/séjour",
+      "target_value": "20 CAD/séjour",
+      "potential_revenue": 1800,
+      "actions": [
+        "Forfaits groupe négociés",
+        "Salles réunion + pauses café",
+        "Facturation centralisée simplifiée"
+      ],
+      "estimated_impact": "+1,800 CAD/mois",
+      "confidence": 79
+    },
+    {
+      "id": 21,
+      "type": "marketing_roi",
+      "priority": "high",
+      "title": "Promo: 'Spa Détente' (succès)",
+      "description": "Promo 20% rabais spa en décembre: 47 réservations (+145%), ROI 290%",
+      "current_value": "1,100 CAD",
+      "target_value": "3,200 CAD",
+      "potential_revenue": 2100,
+      "actions": [
+        "Répéter promo mensuellement",
+        "Tester 'Massage Duo' couples",
+        "Budget promo: 200 CAD/mois"
+      ],
+      "estimated_impact": "+2,100 CAD/mois net",
+      "confidence": 92
+    },
+    {
+      "id": 22,
+      "type": "marketing_roi",
+      "priority": "medium",
+      "title": "Promo: 'Brunch Dimanche' (nouveau)",
+      "description": "Taux occupation dimanche faible (58%), opportunité brunch 10h-14h",
+      "current_value": "58%",
+      "target_value": "75%",
+      "potential_revenue": 1600,
+      "actions": [
+        "Lancer 'Brunch Familial' 25 CAD",
+        "Promotion via miroir vendredi-samedi",
+        "Activités enfants incluses"
+      ],
+      "estimated_impact": "+1,600 CAD/mois",
+      "confidence": 74
+    },
+    {
+      "id": 23,
+      "type": "marketing_roi",
+      "priority": "medium",
+      "title": "Promo: Programme Fidélité",
+      "description": "Seulement 12% des clients connaissent programme fidélité Best Western Rewards",
+      "current_value": "12%",
+      "target_value": "45%",
+      "potential_revenue": 980,
+      "actions": [
+        "Banner permanent sur miroir",
+        "Points bonus inscription via miroir",
+        "Avantages exclusifs miroir"
+      ],
+      "estimated_impact": "+980 CAD/mois + Fidélisation",
+      "confidence": 81
+    },
+    {
+      "id": 24,
+      "type": "alert",
+      "priority": "high",
+      "title": "Alerte: Satisfaction Bar en Baisse",
+      "description": "Satisfaction bar passée de 4.6/5 à 4.1/5 en 15 jours",
+      "current_value": "4.1/5",
+      "target_value": "4.5/5",
+      "potential_revenue": 0,
+      "actions": [
+        "Enquête satisfaction immédiate",
+        "Vérifier qualité produits & service",
+        "Formation staff si nécessaire"
+      ],
+      "estimated_impact": "Satisfaction +0.4 pts",
+      "confidence": 88
+    },
+    {
+      "id": 25,
+      "type": "alert",
+      "priority": "high",
+      "title": "Alerte: Miroirs Inactifs en Hausse",
+      "description": "50 miroirs inactifs actuellement (vs 42 il y a 7 jours)",
+      "current_value": "50 miroirs",
+      "target_value": "42 miroirs",
+      "potential_revenue": -840,
+      "actions": [
+        "Diagnostiquer causes techniques",
+        "Maintenance prioritaire",
+        "Vérifier connexions Wi-Fi chambres"
+      ],
+      "estimated_impact": "Récupérer -840 CAD/mois perdus",
+      "confidence": 91
+    },
+    {
+      "id": 26,
+      "type": "alert",
+      "priority": "medium",
+      "title": "Alerte: Temps Réponse Room Service",
+      "description": "Temps moyen passé de 35 min à 48 min en 10 jours",
+      "current_value": "48 min",
+      "target_value": "35 min",
+      "potential_revenue": 0,
+      "actions": [
+        "Augmenter staff temporairement",
+        "Analyser goulots d'étranglement",
+        "Optimiser flux cuisine"
+      ],
+      "estimated_impact": "Satisfaction +0.3 pts",
+      "confidence": 84
+    },
+    {
+      "id": 27,
+      "type": "alert",
+      "priority": "low",
+      "title": "Alerte: Taux Conversion Boutique",
+      "description": "Taux conversion boutique en baisse: 8% vs 12% mois dernier",
+      "current_value": "8%",
+      "target_value": "12%",
+      "potential_revenue": -340,
+      "actions": [
+        "Revoir merchandising",
+        "Améliorer présentation miroir",
+        "Ajuster prix si nécessaire"
+      ],
+      "estimated_impact": "Récupérer -340 CAD/mois",
+      "confidence": 72
+    },
+    {
+      "id": 28,
+      "type": "comparison",
+      "priority": "high",
+      "title": "Top Performer: Chambre 405 (456 CAD)",
+      "description": "Chambre la plus rentable sur 30 jours: famille, services Room Service + Boutique",
+      "current_value": "456 CAD",
+      "target_value": "N/A",
+      "potential_revenue": 0,
+      "actions": [
+        "Analyser profil client type",
+        "Reproduire setup sur autres chambres familiales",
+        "Packages similaires pour familles"
+      ],
+      "estimated_impact": "Insight stratégique",
+      "confidence": 95
+    },
+    {
+      "id": 29,
+      "type": "comparison",
+      "priority": "medium",
+      "title": "Sous-Performer: Chambre 398 (0 CAD)",
+      "description": "Miroir inactif depuis 18 jours, perte revenus estimée 540 CAD",
+      "current_value": "0 CAD",
+      "target_value": "30 CAD/jour",
+      "potential_revenue": 540,
+      "actions": [
+        "Maintenance urgente miroir",
+        "Vérification connexion réseau",
+        "Remplacement si nécessaire"
+      ],
+      "estimated_impact": "+540 CAD/mois récupérés",
+      "confidence": 97
+    },
+    {
+      "id": 30,
+      "type": "comparison",
+      "priority": "medium",
+      "title": "Pattern: Chambres Étages Supérieurs",
+      "description": "Chambres 5e étage génèrent +18% revenus vs autres étages",
+      "current_value": "+18%",
+      "target_value": "N/A",
+      "potential_revenue": 0,
+      "actions": [
+        "Analyser différences (vue, clientèle, etc.)",
+        "Ajuster pricing si justifié",
+        "Promouvoir chambres supérieures"
+      ],
+      "estimated_impact": "Insight pricing",
+      "confidence": 82
+    },
+    {
+      "id": 31,
+      "type": "comparison",
+      "priority": "low",
+      "title": "Pattern: Chambres Adjacentes Restaurant",
+      "description": "Chambres proches restaurant commandent 2.3x plus via miroir",
+      "current_value": "2.3x",
+      "target_value": "N/A",
+      "potential_revenue": 0,
+      "actions": [
+        "Mettre en avant proximité restaurant",
+        "Promotion 'Voisins du Chef'",
+        "Livraison ultra-rapide (<10 min)"
+      ],
+      "estimated_impact": "Insight expérience client",
+      "confidence": 76
+    }
+  ],
+  "summary": {
+    "total_recommendations": 31,
+    "by_type": {
+      "temporal": 4,
+      "menu_optimization": 4,
+      "underutilized": 4,
+      "operational": 4,
+      "revenue_segmentation": 4,
+      "marketing_roi": 3,
+      "alert": 4,
+      "comparison": 4
+    },
+    "by_priority": {
+      "high": 11,
+      "medium": 14,
+      "low": 6
+    },
+    "total_potential_revenue": 28500,
+    "avg_confidence": 80.5
+  }
+}
