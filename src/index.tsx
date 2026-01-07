@@ -886,74 +886,243 @@ app.get('/', (c) => {
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Hilo Smart Mirror - Demo</title>
-        <script src="https://cdn.tailwindcss.com"></script>
+        <title>Hilo Smart Mirror - Best Western</title>
+        <link rel="stylesheet" href="/static/admin.css">
         <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+        <style>
+            body {
+                font-family: Arial, Helvetica, sans-serif;
+                background: linear-gradient(135deg, #003D7A 0%, #0078D4 100%);
+                min-height: 100vh;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 24px;
+                margin: 0;
+            }
+            .home-container {
+                max-width: 1200px;
+                width: 100%;
+                background: white;
+                border-radius: 12px;
+                box-shadow: 0 8px 32px rgba(0, 61, 122, 0.2);
+                overflow: hidden;
+            }
+            .home-header {
+                background: #003D7A;
+                padding: 48px 32px;
+                text-align: center;
+                color: white;
+            }
+            .home-header h1 {
+                font-size: 48px;
+                font-weight: bold;
+                margin: 0 0 16px 0;
+                color: white;
+            }
+            .home-header .subtitle {
+                font-size: 20px;
+                color: #FFB81C;
+                font-weight: 600;
+            }
+            .home-header .description {
+                font-size: 16px;
+                color: rgba(255, 255, 255, 0.9);
+                margin-top: 12px;
+            }
+            .home-body {
+                padding: 48px 32px;
+            }
+            .demo-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 24px;
+                margin-bottom: 48px;
+            }
+            .demo-card {
+                background: white;
+                border: 2px solid #E0E0E0;
+                border-radius: 8px;
+                padding: 32px;
+                text-align: center;
+                transition: all 0.3s ease;
+                text-decoration: none;
+                color: inherit;
+            }
+            .demo-card:hover {
+                border-color: #003D7A;
+                box-shadow: 0 4px 16px rgba(0, 61, 122, 0.15);
+                transform: translateY(-4px);
+            }
+            .demo-card .icon {
+                font-size: 48px;
+                margin-bottom: 16px;
+            }
+            .demo-card.client .icon {
+                color: #0078D4;
+            }
+            .demo-card.admin .icon {
+                color: #FFB81C;
+            }
+            .demo-card h2 {
+                font-size: 24px;
+                font-weight: bold;
+                color: #003D7A;
+                margin: 0 0 12px 0;
+            }
+            .demo-card p {
+                font-size: 14px;
+                color: #666666;
+                margin: 0 0 24px 0;
+                line-height: 1.6;
+            }
+            .demo-card .btn {
+                display: inline-block;
+                background: #003D7A;
+                color: white;
+                padding: 12px 24px;
+                border-radius: 4px;
+                font-weight: 600;
+                font-size: 14px;
+                text-decoration: none;
+                transition: background 0.3s ease;
+            }
+            .demo-card .btn:hover {
+                background: #0078D4;
+            }
+            .demo-card.admin .btn {
+                background: #FFB81C;
+                color: #003D7A;
+            }
+            .demo-card.admin .btn:hover {
+                background: #FFA000;
+            }
+            .rooms-section {
+                background: #F5F5F5;
+                border-radius: 8px;
+                padding: 32px;
+            }
+            .rooms-section h3 {
+                font-size: 20px;
+                font-weight: bold;
+                color: #003D7A;
+                margin: 0 0 24px 0;
+                text-align: center;
+            }
+            .rooms-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+                gap: 16px;
+            }
+            .room-card {
+                background: white;
+                border: 1px solid #E0E0E0;
+                border-radius: 8px;
+                padding: 20px;
+                text-align: center;
+                text-decoration: none;
+                color: inherit;
+                transition: all 0.3s ease;
+            }
+            .room-card:hover {
+                border-color: #003D7A;
+                box-shadow: 0 2px 8px rgba(0, 61, 122, 0.1);
+            }
+            .room-card .icon {
+                font-size: 32px;
+                color: #003D7A;
+                margin-bottom: 8px;
+            }
+            .room-card .room-number {
+                font-size: 16px;
+                font-weight: bold;
+                color: #003D7A;
+                margin: 4px 0;
+            }
+            .room-card .guest-name {
+                font-size: 12px;
+                color: #666666;
+            }
+            .home-footer {
+                text-align: center;
+                padding: 24px;
+                color: #666666;
+                font-size: 14px;
+                border-top: 1px solid #E0E0E0;
+            }
+        </style>
     </head>
-    <body class="bg-gradient-to-br from-purple-700 via-indigo-800 to-blue-900 min-h-screen flex items-center justify-center p-6">
-        <div class="max-w-4xl w-full bg-white rounded-3xl shadow-2xl p-12">
-            <div class="text-center mb-12">
-                <div class="text-6xl mb-6">
-                    <i class="fas fa-sparkles text-purple-700"></i>
-                </div>
-                <h1 class="text-5xl font-bold text-gray-800 mb-4">Hilo Smart Mirror</h1>
-                <p class="text-xl text-gray-600">Solution intelligente pour hôtels de luxe</p>
+    <body>
+        <div class="home-container">
+            <!-- Header -->
+            <div class="home-header">
+                <h1>Best Western</h1>
+                <div class="subtitle">Hilo Smart Mirror Analytics</div>
+                <div class="description">Solution intelligente pour hôtels de luxe</div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
-                <div class="bg-gradient-to-br from-purple-600 to-purple-700 text-white rounded-2xl p-8 hover:shadow-xl transition">
-                    <i class="fas fa-user text-4xl mb-4"></i>
-                    <h2 class="text-2xl font-bold mb-3">Interface Client</h2>
-                    <p class="mb-6 opacity-90">Expérience immersive pour vos clients depuis leur chambre</p>
-                    <a href="/mirror/301" class="inline-block bg-white text-purple-700 px-6 py-3 rounded-xl font-semibold hover:bg-opacity-90 transition">
-                        Voir la démo <i class="fas fa-arrow-right ml-2"></i>
+            <!-- Body -->
+            <div class="home-body">
+                <!-- Demo Cards -->
+                <div class="demo-grid">
+                    <a href="/mirror/301" class="demo-card client">
+                        <div class="icon">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <h2>Interface Client</h2>
+                        <p>Expérience immersive pour vos clients depuis leur chambre d'hôtel</p>
+                        <span class="btn">
+                            Voir la démo <i class="fas fa-arrow-right"></i>
+                        </span>
+                    </a>
+
+                    <a href="/admin" class="demo-card admin">
+                        <div class="icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h2>Dashboard Administrateur</h2>
+                        <p>Analytics, KPIs et insights en temps réel pour optimiser vos revenus</p>
+                        <span class="btn">
+                            Accéder au dashboard <i class="fas fa-arrow-right"></i>
+                        </span>
                     </a>
                 </div>
 
-                <div class="bg-gradient-to-br from-indigo-600 to-indigo-700 text-white rounded-2xl p-8 hover:shadow-xl transition">
-                    <i class="fas fa-chart-line text-4xl mb-4"></i>
-                    <h2 class="text-2xl font-bold mb-3">Dashboard Admin</h2>
-                    <p class="mb-6 opacity-90">Analytics et KPIs en temps réel pour optimiser vos revenus</p>
-                    <a href="/admin" class="inline-block bg-white text-indigo-700 px-6 py-3 rounded-xl font-semibold hover:bg-opacity-90 transition">
-                        Accéder au dashboard <i class="fas fa-arrow-right ml-2"></i>
-                    </a>
+                <!-- Chambres de démonstration -->
+                <div class="rooms-section">
+                    <h3>
+                        <i class="fas fa-bed"></i>
+                        Chambres de démonstration
+                    </h3>
+                    <div class="rooms-grid">
+                        <a href="/mirror/301" class="room-card">
+                            <div class="icon"><i class="fas fa-door-open"></i></div>
+                            <div class="room-number">Chambre 301</div>
+                            <div class="guest-name">Sophie Martin</div>
+                        </a>
+                        <a href="/mirror/302" class="room-card">
+                            <div class="icon"><i class="fas fa-door-open"></i></div>
+                            <div class="room-number">Chambre 302</div>
+                            <div class="guest-name">John Smith</div>
+                        </a>
+                        <a href="/mirror/405" class="room-card">
+                            <div class="icon"><i class="fas fa-door-open"></i></div>
+                            <div class="room-number">Chambre 405</div>
+                            <div class="guest-name">David Johnson</div>
+                        </a>
+                        <a href="/mirror/501" class="room-card">
+                            <div class="icon"><i class="fas fa-door-open"></i></div>
+                            <div class="room-number">Chambre 501</div>
+                            <div class="guest-name">Michael Brown</div>
+                        </a>
+                    </div>
                 </div>
             </div>
 
-            <div class="bg-gray-50 rounded-2xl p-8">
-                <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">
-                    <i class="fas fa-star text-yellow-500 mr-2"></i>
-                    Chambres de démonstration
-                </h3>
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    <a href="/mirror/301" class="bg-white rounded-xl p-4 text-center hover:shadow-lg transition">
-                        <i class="fas fa-bed text-purple-600 text-2xl mb-2"></i>
-                        <p class="font-bold text-gray-800">Chambre 301</p>
-                        <p class="text-sm text-gray-500">Sophie Martin</p>
-                    </a>
-                    <a href="/mirror/302" class="bg-white rounded-xl p-4 text-center hover:shadow-lg transition">
-                        <i class="fas fa-bed text-purple-600 text-2xl mb-2"></i>
-                        <p class="font-bold text-gray-800">Chambre 302</p>
-                        <p class="text-sm text-gray-500">John Smith</p>
-                    </a>
-                    <a href="/mirror/405" class="bg-white rounded-xl p-4 text-center hover:shadow-lg transition">
-                        <i class="fas fa-bed text-purple-600 text-2xl mb-2"></i>
-                        <p class="font-bold text-gray-800">Chambre 405</p>
-                        <p class="text-sm text-gray-500">David Johnson</p>
-                    </a>
-                    <a href="/mirror/501" class="bg-white rounded-xl p-4 text-center hover:shadow-lg transition">
-                        <i class="fas fa-bed text-purple-600 text-2xl mb-2"></i>
-                        <p class="font-bold text-gray-800">Chambre 501</p>
-                        <p class="text-sm text-gray-500">Michael Brown</p>
-                    </a>
-                </div>
-            </div>
-
-            <div class="mt-8 text-center text-gray-500">
-                <p class="text-sm">
-                    <i class="fas fa-info-circle mr-2"></i>
-                    Mockup fonctionnel avec données fictives • Hilo Smart Mirror © 2026
-                </p>
+            <!-- Footer -->
+            <div class="home-footer">
+                <i class="fas fa-info-circle"></i>
+                Mockup fonctionnel avec données fictives • Hilo Smart Mirror © 2026
             </div>
         </div>
     </body>
