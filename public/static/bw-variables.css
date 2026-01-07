@@ -1,0 +1,152 @@
+/**
+ * ============================================================================
+ * BEST WESTERN - DESIGN SYSTEM VARIABLES
+ * Dashboard Administrateur Hilo Smart Mirror
+ * ============================================================================
+ * 
+ * Référence Cahier des Charges:
+ * - Section 4.1.1: Palette de Couleurs (lignes 308-327)
+ * - Section 4.1.2: Typographie (lignes 329-343)
+ * - Section 4.5: Mise en Page Layout (lignes 546-576)
+ */
+
+:root {
+  /* ============================================================================
+     COULEURS PRINCIPALES BEST WESTERN
+     Référence: Section 4.1.1 (lignes 311-320)
+     ============================================================================ */
+  
+  --bw-blue-primary: #003D7A;      /* Bleu foncé corporate - Couleur principale */
+  --bw-blue-secondary: #0078D4;    /* Bleu clair - Hover, accents */
+  --bw-gold: #FFB81C;              /* Or/Jaune - Accents, highlights */
+  --bw-white: #FFFFFF;             /* Blanc - Fond cartes, texte sur foncé */
+  --bw-gray-dark: #333333;         /* Gris foncé - Texte principal */
+  --bw-gray-medium: #666666;       /* Gris moyen - Texte secondaire */
+  --bw-gray-light: #F5F5F5;        /* Gris clair - Fond pages */
+  
+  /* ============================================================================
+     COULEURS FONCTIONNELLES
+     Référence: Section 4.1.1 (lignes 322-326)
+     ============================================================================ */
+  
+  --success-green: #28A745;        /* Succès, éléments actifs */
+  --warning-orange: #FFA500;       /* Attention, en attente, maintenance */
+  --danger-red: #DC3545;           /* Erreur, éléments inactifs */
+  --info-blue: #17A2B8;            /* Information, notices */
+  
+  /* ============================================================================
+     TYPOGRAPHIE
+     Référence: Section 4.1.2 (lignes 329-343)
+     ============================================================================ */
+  
+  /* Familles de polices */
+  --font-primary: Arial, Helvetica, sans-serif;
+  --font-bold: Arial Black, Arial, sans-serif;  /* Pour stats/nombres importants */
+  
+  /* Tailles de police */
+  --font-size-base: 14px;          /* Body text (ligne 340) */
+  --font-size-small: 12px;         /* Small text (ligne 341) */
+  --font-size-h1: 32px;            /* H1 (ligne 337) */
+  --font-size-h2: 24px;            /* H2 (ligne 338) */
+  --font-size-h3: 18px;            /* H3 (ligne 339) */
+  --font-size-stat-sm: 24px;       /* Stats petites (ligne 342) */
+  --font-size-stat-md: 36px;       /* Stats moyennes */
+  --font-size-stat-lg: 48px;       /* Stats grandes (ligne 342) */
+  
+  /* Poids de police */
+  --font-weight-regular: 400;
+  --font-weight-bold: 700;
+  --font-weight-black: 900;        /* Pour nombres de KPIs */
+  
+  /* Hauteurs de ligne */
+  --line-height-base: 1.5;
+  --line-height-heading: 1.2;
+  
+  /* ============================================================================
+     ESPACEMENTS
+     Référence: Cahier général + Section 4.5
+     ============================================================================ */
+  
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-xxl: 48px;
+  
+  /* ============================================================================
+     LAYOUT DASHBOARD
+     Référence: Section 4.5 (lignes 546-576)
+     ============================================================================ */
+  
+  --sidebar-width: 240px;          /* Sidebar fixe desktop (ligne 573) */
+  --sidebar-width-tablet: 200px;   /* Sidebar tablette (ligne 574) */
+  --header-height: 80px;           /* Header fixe (ligne 551) */
+  --content-max-width: 1400px;     /* Largeur max contenu */
+  
+  /* ============================================================================
+     BORDURES ET ARRONDIS
+     Référence: Section 4.3 (composants UI)
+     ============================================================================ */
+  
+  --border-radius-sm: 4px;         /* Boutons (ligne 462) */
+  --border-radius-md: 8px;         /* Cards (ligne 419) */
+  --border-radius-lg: 12px;        /* Modals, grandes cartes */
+  
+  --border-width: 1px;
+  --border-color: #E0E0E0;         /* Bordures subtiles */
+  --border-color-dark: #003D7A;    /* Bordures accentuées (ligne 505) */
+  
+  /* ============================================================================
+     OMBRES
+     Référence: Section 4.3.1 (ligne 421)
+     ============================================================================ */
+  
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);        /* Ombre subtile cards */
+  --shadow-md: 0 4px 8px rgba(0, 61, 122, 0.15);    /* Ombre hover (ligne 467) */
+  --shadow-lg: 0 8px 16px rgba(0, 61, 122, 0.2);    /* Ombre modals */
+  
+  /* ============================================================================
+     TRANSITIONS
+     Référence: Section 4.6 (lignes 578-591)
+     ============================================================================ */
+  
+  --transition-speed: 0.3s;        /* Transitions standards (ligne 580) */
+  --transition-timing: ease;       /* Timing function (ligne 580) */
+  
+  /* ============================================================================
+     CHART.JS PALETTE
+     Référence: Section 4.2.3 (lignes 382-395)
+     ============================================================================ */
+  
+  --chart-primary: #003D7A;        /* Bleu BW - Courbes principales */
+  --chart-secondary: #0078D4;      /* Bleu clair - Courbes secondaires */
+  --chart-accent: #FFB81C;         /* Or - Points d'accent */
+  --chart-success: #28A745;        /* Vert - Valeurs positives */
+  --chart-warning: #FFA500;        /* Orange - Alertes */
+  --chart-danger: #DC3545;         /* Rouge - Valeurs négatives */
+  --chart-neutral: #E0E0E0;        /* Gris clair - Backgrounds */
+  
+  /* ============================================================================
+     Z-INDEX LAYERS
+     Pour gérer les superpositions
+     ============================================================================ */
+  
+  --z-index-dropdown: 1000;
+  --z-index-sticky: 1020;
+  --z-index-fixed: 1030;
+  --z-index-modal-backdrop: 1040;
+  --z-index-modal: 1050;
+  --z-index-popover: 1060;
+  --z-index-tooltip: 1070;
+}
+
+/* ============================================================================
+   RESPONSIVE BREAKPOINTS
+   ============================================================================ */
+
+/* Desktop large (>1024px) - Layout par défaut avec sidebar */
+/* Tablet (768-1024px) - Sidebar réduite à 200px */
+/* Mobile (<768px) - Sidebar en hamburger menu */
+
+/* Note: Les media queries seront ajoutées dans le fichier principal admin.css */
