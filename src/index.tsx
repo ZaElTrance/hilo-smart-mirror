@@ -819,15 +819,15 @@ app.get('/admin/dashboard', (c) => {
                         <div style="font-size: 48px; color: #28A745; margin-bottom: 8px;">
                             <i class="fas fa-circle"></i>
                         </div>
-                        <div style="font-size: 32px; font-weight: bold; color: #003D7A;" id="mirrors-active">99</div>
-                        <div style="font-size: 14px; color: #666666;">Actifs (66%)</div>
+                        <div style="font-size: 32px; font-weight: bold; color: #003D7A;" id="mirrors-active">97</div>
+                        <div style="font-size: 14px; color: #666666;">Actifs (65%)</div>
                     </div>
                     <div style="text-align: center; padding: 24px;">
                         <div style="font-size: 48px; color: #666666; margin-bottom: 8px;">
                             <i class="fas fa-circle"></i>
                         </div>
-                        <div style="font-size: 32px; font-weight: bold; color: #003D7A;" id="mirrors-inactive">48</div>
-                        <div style="font-size: 14px; color: #666666;">Inactifs (32%)</div>
+                        <div style="font-size: 32px; font-weight: bold; color: #003D7A;" id="mirrors-inactive">50</div>
+                        <div style="font-size: 14px; color: #666666;">Inactifs (33%)</div>
                     </div>
                     <div style="text-align: center; padding: 24px;">
                         <div style="font-size: 48px; color: #FFA500; margin-bottom: 8px;">

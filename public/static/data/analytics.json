@@ -199,11 +199,11 @@
   ],
   "mirror_status": {
     "total": 150,
-    "active": 99,
-    "inactive": 48,
+    "active": 97,
+    "inactive": 50,
     "maintenance": 3,
-    "active_percentage": 66,
-    "inactive_percentage": 32,
+    "active_percentage": 65,
+    "inactive_percentage": 33,
     "maintenance_percentage": 2
   }
 }
