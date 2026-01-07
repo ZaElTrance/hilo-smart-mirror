@@ -526,18 +526,355 @@ app.get('/mirror/:room', (c) => {
 
 // ==================== ADMIN INTERFACE ====================
 
-// Serve static HTML pages for admin
-app.use('/login.html', serveStatic({ path: './public/login.html' }))
-app.use('/dashboard.html', serveStatic({ path: './public/dashboard.html' }))
-
-// Redirect /admin to login page
+// Admin Login Page
 app.get('/admin', (c) => {
-  return c.redirect('/login.html')
+  return c.html(`
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hilo Smart Mirror - Login Admin</title>
+    <link rel="stylesheet" href="/static/admin.css">
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div style="margin-bottom: 24px;">
+                <h2 style="color: #003D7A; margin-bottom: 8px;">Best Western</h2>
+                <h1 style="font-size: 24px; margin-bottom: 8px;">Hilo Smart Mirror</h1>
+                <p style="color: #666666; font-size: 14px;">Dashboard Administrateur</p>
+            </div>
+
+            <div id="error-message" class="error-message hidden"></div>
+
+            <form id="login-form" class="login-form">
+                <div class="form-group">
+                    <label for="username">Nom d'utilisateur</label>
+                    <input type="text" id="username" name="username" class="form-control" required autofocus>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Mot de passe</label>
+                    <input type="password" id="password" name="password" class="form-control" required>
+                </div>
+
+                <div class="form-group" style="flex-direction: row; align-items: center; gap: 8px;">
+                    <input type="checkbox" id="remember" name="remember" style="width: auto;">
+                    <label for="remember" style="margin: 0; font-weight: normal;">Se souvenir de moi</label>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Se connecter
+                </button>
+            </form>
+
+            <div style="margin-top: 24px; text-align: center; font-size: 12px; color: #666666;">
+                <p><strong>Pour démo:</strong> admin / admin</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Login logic
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorDiv = document.getElementById('error-message');
+
+            // Clear previous errors
+            errorDiv.classList.add('hidden');
+            errorDiv.textContent = '';
+
+            try {
+                // Fetch users from JSON
+                const response = await fetch('/static/data/users.json');
+                const data = await response.json();
+
+                // Find user
+                const user = data.users.find(u => 
+                    u.username === username && u.password === password && u.status === 'active'
+                );
+
+                if (user) {
+                    // Success - Store user in sessionStorage
+                    sessionStorage.setItem('currentUser', JSON.stringify(user));
+                    
+                    // Redirect to dashboard
+                    window.location.href = '/admin/dashboard';
+                } else {
+                    // Failed - Show error
+                    errorDiv.textContent = '❌ Identifiants invalides ou compte inactif';
+                    errorDiv.classList.remove('hidden');
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                errorDiv.textContent = '❌ Erreur de connexion. Veuillez réessayer.';
+                errorDiv.classList.remove('hidden');
+            }
+        });
+
+        // Check if already logged in
+        const currentUser = sessionStorage.getItem('currentUser');
+        if (currentUser) {
+            window.location.href = '/admin/dashboard';
+        }
+    </script>
+</body>
+</html>
+  `)
 })
 
-// Redirect /admin/dashboard to dashboard HTML
+// Admin Dashboard Page
 app.get('/admin/dashboard', (c) => {
-  return c.redirect('/dashboard.html')
+  return c.html(`
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Hilo Smart Mirror Admin</title>
+    <link rel="stylesheet" href="/static/admin.css">
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="dashboard-header">
+        <div class="logo-container">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <h2 style="color: #003D7A; margin: 0;">Best Western</h2>
+                <div class="divider"></div>
+                <span class="powered-by">Hilo Smart Mirror Analytics</span>
+            </div>
+        </div>
+        <div class="user-menu">
+            <div class="user-info">
+                <div class="user-name" id="user-name">Marie Leblanc</div>
+                <div class="user-role" id="user-role">Directrice Générale</div>
+            </div>
+            <button class="btn btn-sm btn-secondary" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+                Déconnexion
+            </button>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <ul class="sidebar-nav">
+            <li>
+                <a href="/admin/dashboard" class="active">
+                    <i class="fas fa-home"></i>
+                    <span>Vue d'ensemble</span>
+                </a>
+            </li>
+            <li>
+                <a href="/admin/roi">
+                    <i class="fas fa-dollar-sign"></i>
+                    <span>ROI & Revenus</span>
+                </a>
+            </li>
+            <li>
+                <a href="/admin/analytics">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Analytics Clients</span>
+                </a>
+            </li>
+            <li>
+                <a href="/admin/services">
+                    <i class="fas fa-concierge-bell"></i>
+                    <span>Services Populaires</span>
+                </a>
+            </li>
+            <li>
+                <a href="/admin/satisfaction">
+                    <i class="fas fa-star"></i>
+                    <span>Satisfaction Client</span>
+                </a>
+            </li>
+            <li>
+                <a href="/admin/predictions">
+                    <i class="fas fa-brain"></i>
+                    <span>Prédictions & ML</span>
+                </a>
+            </li>
+            <li>
+                <a href="/admin/mirrors">
+                    <i class="fas fa-tablet-alt"></i>
+                    <span>Statut Miroirs</span>
+                </a>
+            </li>
+            <li>
+                <a href="/admin/users">
+                    <i class="fas fa-users"></i>
+                    <span>Utilisateurs</span>
+                </a>
+            </li>
+            <li>
+                <a href="/admin/settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Paramètres</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <h1>Vue d'ensemble</h1>
+
+        <!-- Filtres de période -->
+        <div class="filter-bar">
+            <div class="filter-group">
+                <label>Période</label>
+                <select class="form-control" id="period-filter">
+                    <option value="24h">Dernières 24h</option>
+                    <option value="7d">7 derniers jours</option>
+                    <option value="30d" selected>30 derniers jours</option>
+                    <option value="custom">Personnalisé</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="kpi-grid">
+            <!-- KPI 1: Revenus -->
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <div class="kpi-icon blue">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                </div>
+                <div class="kpi-value" id="kpi-revenue">52 000 $</div>
+                <div class="kpi-label">Revenus Totaux (30j)</div>
+                <div class="kpi-trend positive">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>+12% vs période précédente</span>
+                </div>
+            </div>
+
+            <!-- KPI 2: Utilisation -->
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <div class="kpi-icon gold">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                </div>
+                <div class="kpi-value" id="kpi-utilization">65%</div>
+                <div class="kpi-label">Taux d'Utilisation</div>
+                <div class="kpi-trend positive">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>+5% vs période précédente</span>
+                </div>
+            </div>
+
+            <!-- KPI 3: Commandes -->
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <div class="kpi-icon green">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                </div>
+                <div class="kpi-value" id="kpi-orders">2 910</div>
+                <div class="kpi-label">Interactions Totales</div>
+                <div class="kpi-trend positive">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>+8% vs période précédente</span>
+                </div>
+            </div>
+
+            <!-- KPI 4: Satisfaction -->
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <div class="kpi-icon orange">
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                <div class="kpi-value" id="kpi-satisfaction">4.3/5</div>
+                <div class="kpi-label">Satisfaction Moyenne</div>
+                <div class="kpi-trend positive">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>+0.2 vs période précédente</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statut des Miroirs (NOUVEAU) -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">
+                    <i class="fas fa-tablet-alt"></i>
+                    Statut des Miroirs (Temps Réel)
+                </h2>
+                <a href="/admin/mirrors" class="btn btn-sm btn-primary">Voir tous les miroirs →</a>
+            </div>
+            <div class="card-body">
+                <div class="kpi-grid" style="grid-template-columns: repeat(3, 1fr);">
+                    <div style="text-align: center; padding: 24px;">
+                        <div style="font-size: 48px; color: #28A745; margin-bottom: 8px;">
+                            <i class="fas fa-circle"></i>
+                        </div>
+                        <div style="font-size: 32px; font-weight: bold; color: #003D7A;" id="mirrors-active">99</div>
+                        <div style="font-size: 14px; color: #666666;">Actifs (66%)</div>
+                    </div>
+                    <div style="text-align: center; padding: 24px;">
+                        <div style="font-size: 48px; color: #666666; margin-bottom: 8px;">
+                            <i class="fas fa-circle"></i>
+                        </div>
+                        <div style="font-size: 32px; font-weight: bold; color: #003D7A;" id="mirrors-inactive">48</div>
+                        <div style="font-size: 14px; color: #666666;">Inactifs (32%)</div>
+                    </div>
+                    <div style="text-align: center; padding: 24px;">
+                        <div style="font-size: 48px; color: #FFA500; margin-bottom: 8px;">
+                            <i class="fas fa-circle"></i>
+                        </div>
+                        <div style="font-size: 32px; font-weight: bold; color: #003D7A;" id="mirrors-maintenance">3</div>
+                        <div style="font-size: 14px; color: #666666;">Maintenance (2%)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Graphique: Revenus 30 jours -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">
+                    <i class="fas fa-chart-area"></i>
+                    Évolution des Revenus (30 derniers jours)
+                </h2>
+            </div>
+            <div class="card-body">
+                <div class="chart-container">
+                    <canvas id="revenueChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Graphique: Revenus par Catégorie -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">
+                    <i class="fas fa-chart-pie"></i>
+                    Répartition des Revenus par Catégorie
+                </h2>
+            </div>
+            <div class="card-body">
+                <div class="chart-container">
+                    <canvas id="categoryChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/static/dashboard.js"></script>
+</body>
+</html>
+  `)
 })
 
 // ==================== HOME PAGE ====================

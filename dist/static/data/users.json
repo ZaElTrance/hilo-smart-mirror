@@ -1,0 +1,84 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "username": "admin",
+      "password": "admin",
+      "full_name": "Marie Leblanc",
+      "email": "m.leblanc@bestwestern.com",
+      "role": "super_admin",
+      "position": "Directrice Générale",
+      "status": "active"
+    },
+    {
+      "id": 2,
+      "username": "jdupont",
+      "password": "demo123",
+      "full_name": "Jean Dupont",
+      "email": "j.dupont@bestwestern.com",
+      "role": "admin",
+      "position": "Directeur Opérations",
+      "status": "active"
+    },
+    {
+      "id": 3,
+      "username": "smartin",
+      "password": "demo123",
+      "full_name": "Sophie Martin",
+      "email": "s.martin@bestwestern.com",
+      "role": "manager",
+      "position": "Manager Front Desk",
+      "status": "active"
+    },
+    {
+      "id": 4,
+      "username": "pgagnon",
+      "password": "demo123",
+      "full_name": "Pierre Gagnon",
+      "email": "p.gagnon@bestwestern.com",
+      "role": "admin",
+      "position": "Chef Concierge",
+      "status": "active"
+    },
+    {
+      "id": 5,
+      "username": "iroy",
+      "password": "demo123",
+      "full_name": "Isabelle Roy",
+      "email": "i.roy@bestwestern.com",
+      "role": "manager",
+      "position": "Responsable Housekeeping",
+      "status": "active"
+    },
+    {
+      "id": 6,
+      "username": "mtremblay",
+      "password": "demo123",
+      "full_name": "Marc Tremblay",
+      "email": "m.tremblay@bestwestern.com",
+      "role": "admin",
+      "position": "IT Manager",
+      "status": "active"
+    },
+    {
+      "id": 7,
+      "username": "jfortin",
+      "password": "demo123",
+      "full_name": "Julie Fortin",
+      "email": "j.fortin@bestwestern.com",
+      "role": "manager",
+      "position": "Marketing Manager",
+      "status": "inactive"
+    },
+    {
+      "id": 8,
+      "username": "fcote",
+      "password": "demo123",
+      "full_name": "François Côté",
+      "email": "f.cote@bestwestern.com",
+      "role": "manager",
+      "position": "Revenue Manager",
+      "status": "active"
+    }
+  ]
+}
