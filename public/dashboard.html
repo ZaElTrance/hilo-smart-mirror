@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Hilo Smart Mirror Admin</title>
+    <link rel="stylesheet" href="/static/admin.css">
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="dashboard-header">
+        <div class="logo-container">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <h2 style="color: #003D7A; margin: 0;">Best Western</h2>
+                <div class="divider"></div>
+                <span class="powered-by">Hilo Smart Mirror Analytics</span>
+            </div>
+        </div>
+        <div class="user-menu">
+            <div class="user-info">
+                <div class="user-name" id="user-name">Marie Leblanc</div>
+                <div class="user-role" id="user-role">Directrice Générale</div>
+            </div>
+            <button class="btn btn-sm btn-secondary" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+                Déconnexion
+            </button>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <ul class="sidebar-nav">
+            <li>
+                <a href="/admin/dashboard" class="active">
+                    <i class="fas fa-home"></i>
+                    <span>Vue d'ensemble</span>
+                </a>
+            </li>
+            <li>
+                <a href="/admin/roi">
+                    <i class="fas fa-dollar-sign"></i>
+                    <span>ROI & Revenus</span>
+                </a>
+            </li>
+            <li>
+                <a href="/admin/analytics">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Analytics Clients</span>
+                </a>
+            </li>
+            <li>
+                <a href="/admin/services">
+                    <i class="fas fa-concierge-bell"></i>
+                    <span>Services Populaires</span>
+                </a>
+            </li>
+            <li>
+                <a href="/admin/satisfaction">
+                    <i class="fas fa-star"></i>
+                    <span>Satisfaction Client</span>
+                </a>
+            </li>
+            <li>
+                <a href="/admin/predictions">
+                    <i class="fas fa-brain"></i>
+                    <span>Prédictions & ML</span>
+                </a>
+            </li>
+            <li>
+                <a href="/admin/mirrors">
+                    <i class="fas fa-tablet-alt"></i>
+                    <span>Statut Miroirs</span>
+                </a>
+            </li>
+            <li>
+                <a href="/admin/users">
+                    <i class="fas fa-users"></i>
+                    <span>Utilisateurs</span>
+                </a>
+            </li>
+            <li>
+                <a href="/admin/settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Paramètres</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <h1>Vue d'ensemble</h1>
+
+        <!-- Filtres de période -->
+        <div class="filter-bar">
+            <div class="filter-group">
+                <label>Période</label>
+                <select class="form-control" id="period-filter">
+                    <option value="24h">Dernières 24h</option>
+                    <option value="7d">7 derniers jours</option>
+                    <option value="30d" selected>30 derniers jours</option>
+                    <option value="custom">Personnalisé</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="kpi-grid">
+            <!-- KPI 1: Revenus -->
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <div class="kpi-icon blue">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                </div>
+                <div class="kpi-value" id="kpi-revenue">52 000 $</div>
+                <div class="kpi-label">Revenus Totaux (30j)</div>
+                <div class="kpi-trend positive">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>+12% vs période précédente</span>
+                </div>
+            </div>
+
+            <!-- KPI 2: Utilisation -->
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <div class="kpi-icon gold">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                </div>
+                <div class="kpi-value" id="kpi-utilization">65%</div>
+                <div class="kpi-label">Taux d'Utilisation</div>
+                <div class="kpi-trend positive">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>+5% vs période précédente</span>
+                </div>
+            </div>
+
+            <!-- KPI 3: Commandes -->
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <div class="kpi-icon green">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                </div>
+                <div class="kpi-value" id="kpi-orders">2 910</div>
+                <div class="kpi-label">Interactions Totales</div>
+                <div class="kpi-trend positive">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>+8% vs période précédente</span>
+                </div>
+            </div>
+
+            <!-- KPI 4: Satisfaction -->
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <div class="kpi-icon orange">
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                <div class="kpi-value" id="kpi-satisfaction">4.3/5</div>
+                <div class="kpi-label">Satisfaction Moyenne</div>
+                <div class="kpi-trend positive">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>+0.2 vs période précédente</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statut des Miroirs (NOUVEAU) -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">
+                    <i class="fas fa-tablet-alt"></i>
+                    Statut des Miroirs (Temps Réel)
+                </h2>
+                <a href="/admin/mirrors" class="btn btn-sm btn-primary">Voir tous les miroirs →</a>
+            </div>
+            <div class="card-body">
+                <div class="kpi-grid" style="grid-template-columns: repeat(3, 1fr);">
+                    <div style="text-align: center; padding: 24px;">
+                        <div style="font-size: 48px; color: #28A745; margin-bottom: 8px;">
+                            <i class="fas fa-circle"></i>
+                        </div>
+                        <div style="font-size: 32px; font-weight: bold; color: #003D7A;" id="mirrors-active">99</div>
+                        <div style="font-size: 14px; color: #666666;">Actifs (66%)</div>
+                    </div>
+                    <div style="text-align: center; padding: 24px;">
+                        <div style="font-size: 48px; color: #666666; margin-bottom: 8px;">
+                            <i class="fas fa-circle"></i>
+                        </div>
+                        <div style="font-size: 32px; font-weight: bold; color: #003D7A;" id="mirrors-inactive">48</div>
+                        <div style="font-size: 14px; color: #666666;">Inactifs (32%)</div>
+                    </div>
+                    <div style="text-align: center; padding: 24px;">
+                        <div style="font-size: 48px; color: #FFA500; margin-bottom: 8px;">
+                            <i class="fas fa-circle"></i>
+                        </div>
+                        <div style="font-size: 32px; font-weight: bold; color: #003D7A;" id="mirrors-maintenance">3</div>
+                        <div style="font-size: 14px; color: #666666;">Maintenance (2%)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Graphique: Revenus 30 jours -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">
+                    <i class="fas fa-chart-area"></i>
+                    Évolution des Revenus (30 derniers jours)
+                </h2>
+            </div>
+            <div class="card-body">
+                <div class="chart-container">
+                    <canvas id="revenueChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Graphique: Revenus par Catégorie -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">
+                    <i class="fas fa-chart-pie"></i>
+                    Répartition des Revenus par Catégorie
+                </h2>
+            </div>
+            <div class="card-body">
+                <div class="chart-container">
+                    <canvas id="categoryChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/static/dashboard.js"></script>
+</body>
+</html>

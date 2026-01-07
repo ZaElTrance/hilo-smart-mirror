@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hilo Smart Mirror - Login Admin</title>
+    <link rel="stylesheet" href="/static/admin.css">
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div style="margin-bottom: 24px;">
+                <h2 style="color: #003D7A; margin-bottom: 8px;">Best Western</h2>
+                <h1 style="font-size: 24px; margin-bottom: 8px;">Hilo Smart Mirror</h1>
+                <p style="color: #666666; font-size: 14px;">Dashboard Administrateur</p>
+            </div>
+
+            <div id="error-message" class="error-message hidden"></div>
+
+            <form id="login-form" class="login-form">
+                <div class="form-group">
+                    <label for="username">Nom d'utilisateur</label>
+                    <input type="text" id="username" name="username" class="form-control" required autofocus>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Mot de passe</label>
+                    <input type="password" id="password" name="password" class="form-control" required>
+                </div>
+
+                <div class="form-group" style="flex-direction: row; align-items: center; gap: 8px;">
+                    <input type="checkbox" id="remember" name="remember" style="width: auto;">
+                    <label for="remember" style="margin: 0; font-weight: normal;">Se souvenir de moi</label>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Se connecter
+                </button>
+            </form>
+
+            <div style="margin-top: 24px; text-align: center; font-size: 12px; color: #666666;">
+                <p><strong>Pour démo:</strong> admin / admin</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Login logic
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorDiv = document.getElementById('error-message');
+
+            // Clear previous errors
+            errorDiv.classList.add('hidden');
+            errorDiv.textContent = '';
+
+            try {
+                // Fetch users from JSON
+                const response = await fetch('/static/data/users.json');
+                const data = await response.json();
+
+                // Find user
+                const user = data.users.find(u => 
+                    u.username === username && u.password === password && u.status === 'active'
+                );
+
+                if (user) {
+                    // Success - Store user in sessionStorage
+                    sessionStorage.setItem('currentUser', JSON.stringify(user));
+                    
+                    // Redirect to dashboard
+                    window.location.href = '/admin/dashboard';
+                } else {
+                    // Failed - Show error
+                    errorDiv.textContent = '❌ Identifiants invalides ou compte inactif';
+                    errorDiv.classList.remove('hidden');
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                errorDiv.textContent = '❌ Erreur de connexion. Veuillez réessayer.';
+                errorDiv.classList.remove('hidden');
+            }
+        });
+
+        // Check if already logged in
+        const currentUser = sessionStorage.getItem('currentUser');
+        if (currentUser) {
+            window.location.href = '/admin/dashboard';
+        }
+    </script>
+</body>
+</html>
