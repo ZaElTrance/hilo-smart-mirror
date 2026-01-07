@@ -1569,6 +1569,415 @@ app.get('/admin/roi', (c) => {
   `)
 })
 
+// ==================== ADMIN: ANALYTICS CLIENTS ====================
+
+app.get('/admin/analytics', (c) => {
+  return c.html(`
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Clients - Hilo Smart Mirror Admin</title>
+    <link rel="stylesheet" href="/static/admin.css">
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        .heatmap-container {
+            overflow-x: auto;
+            padding: 16px;
+        }
+        .heatmap-grid {
+            display: grid;
+            grid-template-columns: 60px repeat(24, 40px);
+            gap: 2px;
+            font-size: 12px;
+        }
+        .heatmap-cell {
+            width: 40px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        .heatmap-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #003D7A;
+        }
+        .table-container {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        table thead {
+            background: #003D7A;
+            color: white;
+        }
+        table th {
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+        table td {
+            padding: 12px;
+            border-bottom: 1px solid #E0E0E0;
+        }
+        table tbody tr:hover {
+            background: #F5F5F5;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="dashboard-header">
+        <div class="logo-container">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <h2 style="color: #003D7A; margin: 0;">Best Western</h2>
+                <div class="divider"></div>
+                <span class="powered-by">Hilo Smart Mirror Analytics</span>
+            </div>
+        </div>
+        <div class="user-menu">
+            <div class="user-info">
+                <div class="user-name" id="user-name">Marie Leblanc</div>
+                <div class="user-role" id="user-role">Directrice Générale</div>
+            </div>
+            <button class="btn btn-sm btn-secondary" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+                Déconnexion
+            </button>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <ul class="sidebar-nav">
+            <li>
+                <a href="/admin/dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>Vue d'ensemble</span>
+                </a>
+            </li>
+            <li>
+                <a href="/admin/roi">
+                    <i class="fas fa-dollar-sign"></i>
+                    <span>ROI & Revenus</span>
+                </a>
+            </li>
+            <li>
+                <a href="/admin/analytics" class="active">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Analytics Clients</span>
+                </a>
+            </li>
+            <li>
+                <a href="/admin/services">
+                    <i class="fas fa-concierge-bell"></i>
+                    <span>Services Populaires</span>
+                </a>
+            </li>
+            <li>
+                <a href="/admin/satisfaction">
+                    <i class="fas fa-star"></i>
+                    <span>Satisfaction Client</span>
+                </a>
+            </li>
+            <li>
+                <a href="/admin/predictions">
+                    <i class="fas fa-brain"></i>
+                    <span>Prédictions & ML</span>
+                </a>
+            </li>
+            <li>
+                <a href="/admin/mirrors">
+                    <i class="fas fa-tablet-alt"></i>
+                    <span>Statut Miroirs</span>
+                </a>
+            </li>
+            <li>
+                <a href="/admin/users">
+                    <i class="fas fa-users"></i>
+                    <span>Utilisateurs</span>
+                </a>
+            </li>
+            <li>
+                <a href="/admin/settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Paramètres</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <h1>Analytics Clients</h1>
+
+        <!-- Graphique: Répartition des Personas (Pie) -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">
+                    <i class="fas fa-user-friends"></i>
+                    Répartition des 5 Personas
+                </h2>
+            </div>
+            <div class="card-body">
+                <div class="chart-container" style="max-height: 400px;">
+                    <canvas id="personasChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Heatmap: Utilisation par Heure/Jour -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">
+                    <i class="fas fa-th"></i>
+                    Heatmap: Utilisation par Heure/Jour
+                </h2>
+            </div>
+            <div class="card-body">
+                <div class="heatmap-container" id="heatmap-container"></div>
+            </div>
+        </div>
+
+        <!-- Table: Top 10 Clients -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">
+                    <i class="fas fa-trophy"></i>
+                    Top 10 Clients (Revenus)
+                </h2>
+            </div>
+            <div class="card-body">
+                <div class="table-container">
+                    <table id="top-clients-table">
+                        <thead>
+                            <tr>
+                                <th>Rang</th>
+                                <th>Chambre</th>
+                                <th>Persona</th>
+                                <th>Interactions</th>
+                                <th>Revenus</th>
+                                <th>Durée Séjour</th>
+                            </tr>
+                        </thead>
+                        <tbody id="top-clients-tbody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+    // Auth check
+    function checkAuth() {
+        const currentUser = sessionStorage.getItem('currentUser');
+        if (!currentUser) {
+            window.location.href = '/login.html';
+            return null;
+        }
+        return JSON.parse(currentUser);
+    }
+
+    function logout() {
+        sessionStorage.removeItem('currentUser');
+        window.location.href = '/login.html';
+    }
+
+    // Load user info
+    function loadUserInfo() {
+        const user = checkAuth();
+        if (user) {
+            document.getElementById('user-name').textContent = user.full_name;
+            document.getElementById('user-role').textContent = user.position;
+        }
+    }
+
+    // Chart colors
+    const chartColors = {
+        primary: '#003D7A',
+        secondary: '#0078D4',
+        accent: '#FFB81C',
+        success: '#28A745',
+        warning: '#FFA500',
+        danger: '#DC3545',
+        neutral: '#E0E0E0'
+    };
+
+    // Global Chart.js defaults
+    Chart.defaults.font.family = 'Arial, Helvetica, sans-serif';
+    Chart.defaults.font.size = 14;
+    Chart.defaults.color = '#333333';
+
+    // Load analytics data
+    async function loadAnalyticsClientsData() {
+        try {
+            // Load personas from analytics-30d.json
+            const response1 = await fetch('/static/data/analytics-30d.json');
+            const data1 = await response1.json();
+            
+            // Load heatmap and top clients
+            const response2 = await fetch('/static/data/analytics-clients.json');
+            const data2 = await response2.json();
+            
+            // Create visualizations
+            createPersonasChart(data1.personas);
+            createHeatmap(data2.heatmap);
+            populateTopClientsTable(data2.top_clients);
+            
+        } catch (error) {
+            console.error('Error loading analytics clients data:', error);
+        }
+    }
+
+    // Create Personas Pie Chart
+    function createPersonasChart(personasData) {
+        const ctx = document.getElementById('personasChart');
+        
+        new Chart(ctx, {
+            type: 'pie',
+            data: {
+                labels: personasData.map(p => p.type),
+                datasets: [{
+                    data: personasData.map(p => p.percentage),
+                    backgroundColor: [
+                        chartColors.primary,
+                        chartColors.secondary,
+                        chartColors.accent,
+                        chartColors.success,
+                        chartColors.warning
+                    ],
+                    borderWidth: 2,
+                    borderColor: '#FFFFFF'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'right',
+                        labels: {
+                            padding: 15,
+                            font: { size: 14 },
+                            generateLabels: function(chart) {
+                                const data = chart.data;
+                                return data.labels.map((label, i) => {
+                                    const percentage = data.datasets[0].data[i];
+                                    const count = personasData[i].count;
+                                    return {
+                                        text: \`\${label}: \${percentage}% (\${count} clients/jour)\`,
+                                        fillStyle: data.datasets[0].backgroundColor[i],
+                                        hidden: false,
+                                        index: i
+                                    };
+                                });
+                            }
+                        }
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                        padding: 12,
+                        callbacks: {
+                            label: function(context) {
+                                const label = context.label;
+                                const percentage = context.parsed;
+                                const persona = personasData[context.dataIndex];
+                                return [
+                                    \`\${label}: \${percentage}%\`,
+                                    \`Clients: \${persona.count}/jour\`,
+                                    \`Revenu moyen: \${persona.avg_revenue} $/séjour\`,
+                                    \`Satisfaction: \${persona.satisfaction}/5\`
+                                ];
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    // Create Heatmap
+    function createHeatmap(heatmapData) {
+        const container = document.getElementById('heatmap-container');
+        
+        let html = '<div class="heatmap-grid">';
+        
+        // Header row (empty corner + hours)
+        html += '<div class="heatmap-label"></div>';
+        for (let hour = 0; hour < 24; hour++) {
+            html += \`<div class="heatmap-label">\${hour}h</div>\`;
+        }
+        
+        // Data rows
+        heatmapData.days.forEach((day, dayIdx) => {
+            html += \`<div class="heatmap-label">\${day}</div>\`;
+            
+            heatmapData.data[dayIdx].forEach(value => {
+                const intensity = Math.min(value / 65, 1); // Normalize to 0-1
+                const bgColor = getHeatmapColor(intensity);
+                const textColor = intensity > 0.5 ? '#FFFFFF' : '#003D7A';
+                
+                html += \`<div class="heatmap-cell" style="background-color: \${bgColor}; color: \${textColor};">\${value}</div>\`;
+            });
+        });
+        
+        html += '</div>';
+        container.innerHTML = html;
+    }
+
+    // Get heatmap color based on intensity
+    function getHeatmapColor(intensity) {
+        // Blue gradient: light blue → dark blue
+        const r = Math.round(0 + (173 - 0) * (1 - intensity));
+        const g = Math.round(61 + (216 - 61) * (1 - intensity));
+        const b = Math.round(122 + (230 - 122) * (1 - intensity));
+        return \`rgb(\${r}, \${g}, \${b})\`;
+    }
+
+    // Populate Top Clients Table
+    function populateTopClientsTable(topClients) {
+        const tbody = document.getElementById('top-clients-tbody');
+        
+        let html = '';
+        topClients.forEach((client, idx) => {
+            html += \`
+                <tr>
+                    <td><strong>#\${idx + 1}</strong></td>
+                    <td><strong>\${client.room}</strong></td>
+                    <td>\${client.persona}</td>
+                    <td>\${client.interactions}</td>
+                    <td><strong>\${client.revenue} $</strong></td>
+                    <td>\${client.stay_days} jours</td>
+                </tr>
+            \`;
+        });
+        
+        tbody.innerHTML = html;
+    }
+
+    // Init
+    document.addEventListener('DOMContentLoaded', () => {
+        loadUserInfo();
+        loadAnalyticsClientsData();
+    });
+    </script>
+</body>
+</html>
+  `)
+})
+
 // Helper function
 function getTimeOfDay() {
   const hour = new Date().getHours()
