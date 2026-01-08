@@ -2039,6 +2039,19 @@ app.get('/admin/services', (c) => {
     <main class="main-content">
         <h1>Services Populaires</h1>
 
+        <!-- Filtres de période -->
+        <div class="filter-bar">
+            <div class="filter-group">
+                <label>Période</label>
+                <select class="form-control" id="period-filter-services">
+                    <option value="24h">Dernières 24h</option>
+                    <option value="7d">7 derniers jours</option>
+                    <option value="30d" selected>30 derniers jours</option>
+                    <option value="custom">Personnalisé</option>
+                </select>
+            </div>
+        </div>
+
         <!-- KPI Cards Summary -->
         <div class="kpi-grid" style="grid-template-columns: repeat(4, 1fr); margin-bottom: 24px;">
             <div class="kpi-card">
@@ -2169,14 +2182,34 @@ app.get('/admin/services', (c) => {
         danger: '#DC3545'
     };
 
+    let currentCharts = {
+        orders: null,
+        revenue: null
+    };
+
+    let currentPeriod = '30d';
+
     // Load services data
-    async function loadServicesData() {
+    async function loadServicesData(period = '30d') {
         try {
-            const response = await fetch('/static/data/services.json');
+            const fileMap = {
+                '24h': 'services-24h.json',
+                '7d': 'services-7d.json',
+                '30d': 'services-30d.json',
+                'custom': 'services-30d.json'
+            };
+            
+            const filename = fileMap[period] || 'services-30d.json';
+            const response = await fetch(\`/static/data/\${filename}\`);
             const data = await response.json();
             
-            createOrdersChart(data.top_services);
-            createRevenueChart(data.top_services);
+            // Destroy old charts
+            if (currentCharts.orders) currentCharts.orders.destroy();
+            if (currentCharts.revenue) currentCharts.revenue.destroy();
+            
+            // Create new charts
+            currentCharts.orders = createOrdersChart(data.top_services);
+            currentCharts.revenue = createRevenueChart(data.top_services);
             populateServicesTable(data.top_services);
             updateKPIs(data.top_services);
             
@@ -2207,7 +2240,7 @@ app.get('/admin/services', (c) => {
             'Retail': chartColors.warning
         };
         
-        new Chart(ctx, {
+        return new Chart(ctx, {
             type: 'bar',
             data: {
                 labels: services.map(s => s.name),
@@ -2279,7 +2312,7 @@ app.get('/admin/services', (c) => {
             'Retail': chartColors.warning
         };
         
-        new Chart(ctx, {
+        return new Chart(ctx, {
             type: 'bar',
             data: {
                 labels: paidServices.map(s => s.name),
@@ -2372,9 +2405,20 @@ app.get('/admin/services', (c) => {
         tbody.innerHTML = html;
     }
 
+    // Setup period filter
+    function setupPeriodFilter() {
+        const periodFilter = document.getElementById('period-filter-services');
+        
+        periodFilter.addEventListener('change', async (e) => {
+            currentPeriod = e.target.value;
+            await loadServicesData(currentPeriod);
+        });
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
         loadUserInfo();
-        loadServicesData();
+        setupPeriodFilter();
+        loadServicesData(currentPeriod);
     });
     </script>
 </body>

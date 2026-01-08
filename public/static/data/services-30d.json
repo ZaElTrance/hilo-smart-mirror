@@ -1,0 +1,84 @@
+{
+  "top_services": [
+    {
+      "name": "Room Service - Dinner",
+      "category": "Food & Beverage",
+      "orders": 284,
+      "revenue": 7952,
+      "avg_price": 28,
+      "icon": "utensils"
+    },
+    {
+      "name": "Bar/Bistro 1242",
+      "category": "Food & Beverage",
+      "orders": 247,
+      "revenue": 2964,
+      "avg_price": 12,
+      "icon": "glass-martini"
+    },
+    {
+      "name": "Restaurant On-Site",
+      "category": "Food & Beverage",
+      "orders": 198,
+      "revenue": 4950,
+      "avg_price": 25,
+      "icon": "restaurant"
+    },
+    {
+      "name": "Room Service - Lunch",
+      "category": "Food & Beverage",
+      "orders": 176,
+      "revenue": 3872,
+      "avg_price": 22,
+      "icon": "utensils"
+    },
+    {
+      "name": "Room Service - Breakfast",
+      "category": "Food & Beverage",
+      "orders": 163,
+      "revenue": 2934,
+      "avg_price": 18,
+      "icon": "coffee"
+    },
+    {
+      "name": "Exercise Facility",
+      "category": "Fitness & Wellness",
+      "orders": 142,
+      "revenue": 0,
+      "avg_price": 0,
+      "icon": "dumbbell"
+    },
+    {
+      "name": "Express Checkout",
+      "category": "Hotel Services",
+      "orders": 128,
+      "revenue": 0,
+      "avg_price": 0,
+      "icon": "credit-card"
+    },
+    {
+      "name": "Gift Shop/Newsstand",
+      "category": "Retail",
+      "orders": 97,
+      "revenue": 1455,
+      "avg_price": 15,
+      "icon": "shopping-bag"
+    },
+    {
+      "name": "Meeting Rooms",
+      "category": "Business Services",
+      "orders": 48,
+      "revenue": 7200,
+      "avg_price": 150,
+      "icon": "briefcase"
+    },
+    {
+      "name": "Copy/Print/Fax",
+      "category": "Business Services",
+      "orders": 43,
+      "revenue": 645,
+      "avg_price": 15,
+      "icon": "print"
+    }
+  ]
+}
