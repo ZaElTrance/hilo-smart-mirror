@@ -2079,17 +2079,63 @@ app.get('/admin/services', (c) => {
             </div>
         </div>
 
-        <!-- Graphique: Top 10 Services -->
+        <!-- Graphique: Top 10 par Commandes -->
         <div class="card">
             <div class="card-header">
                 <h2 class="card-title">
-                    <i class="fas fa-chart-bar"></i>
-                    Top 10 Services les Plus Populaires
+                    <i class="fas fa-shopping-cart"></i>
+                    Top 10 Services par Nombre de Commandes
                 </h2>
             </div>
             <div class="card-body">
-                <div class="chart-container" style="height: 600px;">
-                    <canvas id="servicesChart"></canvas>
+                <div class="chart-container" style="height: 500px;">
+                    <canvas id="ordersChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Graphique: Top 10 par Revenus -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">
+                    <i class="fas fa-dollar-sign"></i>
+                    Top 10 Services par Revenus Générés
+                </h2>
+            </div>
+            <div class="card-body">
+                <div class="chart-container" style="height: 500px;">
+                    <canvas id="revenueChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table détaillée -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">
+                    <i class="fas fa-table"></i>
+                    Tableau Détaillé des Services
+                </h2>
+            </div>
+            <div class="card-body">
+                <div style="overflow-x: auto;">
+                    <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+                        <thead style="background: #003D7A; color: white;">
+                            <tr>
+                                <th style="padding: 12px; text-align: left;">Rang</th>
+                                <th style="padding: 12px; text-align: left;">Service</th>
+                                <th style="padding: 12px; text-align: left;">Catégorie</th>
+                                <th style="padding: 12px; text-align: right;">Commandes</th>
+                                <th style="padding: 12px; text-align: right;">Revenus</th>
+                                <th style="padding: 12px; text-align: right;">Prix Moyen</th>
+                            </tr>
+                        </thead>
+                        <tbody id="services-table-body" style="background: white;">
+                            <tr>
+                                <td colspan="6" style="text-align: center; padding: 24px; color: #666;">Chargement...</td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>
@@ -2129,7 +2175,9 @@ app.get('/admin/services', (c) => {
             const response = await fetch('/static/data/services.json');
             const data = await response.json();
             
-            createServicesChart(data.top_services);
+            createOrdersChart(data.top_services);
+            createRevenueChart(data.top_services);
+            populateServicesTable(data.top_services);
             updateKPIs(data.top_services);
             
         } catch (error) {
@@ -2147,10 +2195,10 @@ app.get('/admin/services', (c) => {
         document.getElementById('avg-basket').textContent = avgBasket.toFixed(1) + ' $';
     }
 
-    function createServicesChart(services) {
-        const ctx = document.getElementById('servicesChart');
+    // Chart 1: Top 10 by Orders
+    function createOrdersChart(services) {
+        const ctx = document.getElementById('ordersChart');
         
-        // Category colors
         const categoryColors = {
             'Food & Beverage': chartColors.primary,
             'Business Services': chartColors.accent,
@@ -2163,24 +2211,12 @@ app.get('/admin/services', (c) => {
             type: 'bar',
             data: {
                 labels: services.map(s => s.name),
-                datasets: [
-                    {
-                        label: 'Commandes',
-                        data: services.map(s => s.orders),
-                        backgroundColor: services.map(s => categoryColors[s.category]),
-                        borderWidth: 0,
-                        yAxisID: 'y'
-                    },
-                    {
-                        label: 'Revenus (CAD)',
-                        data: services.map(s => s.revenue),
-                        backgroundColor: 'rgba(40, 167, 69, 0.5)',
-                        borderColor: chartColors.success,
-                        borderWidth: 2,
-                        type: 'line',
-                        yAxisID: 'y1'
-                    }
-                ]
+                datasets: [{
+                    label: 'Nombre de Commandes',
+                    data: services.map(s => s.orders),
+                    backgroundColor: services.map(s => categoryColors[s.category]),
+                    borderWidth: 0
+                }]
             },
             options: {
                 indexAxis: 'y',
@@ -2188,8 +2224,7 @@ app.get('/admin/services', (c) => {
                 maintainAspectRatio: false,
                 plugins: {
                     legend: {
-                        display: true,
-                        position: 'top'
+                        display: false
                     },
                     tooltip: {
                         backgroundColor: 'rgba(0, 0, 0, 0.8)',
@@ -2197,16 +2232,10 @@ app.get('/admin/services', (c) => {
                         callbacks: {
                             label: function(context) {
                                 const service = services[context.dataIndex];
-                                if (context.dataset.label === 'Commandes') {
-                                    return [
-                                        \`Commandes: \${service.orders}\`,
-                                        \`Revenus: \${service.revenue.toLocaleString('fr-CA')} $\`,
-                                        \`Prix moyen: \${service.avg_price} $\`,
-                                        \`Catégorie: \${service.category}\`
-                                    ];
-                                } else {
-                                    return \`Revenus: \${context.parsed.x.toLocaleString('fr-CA')} $\`;
-                                }
+                                return [
+                                    \`Commandes: \${service.orders}\`,
+                                    \`Catégorie: \${service.category}\`
+                                ];
                             }
                         }
                     }
@@ -2214,9 +2243,87 @@ app.get('/admin/services', (c) => {
                 scales: {
                     x: {
                         beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Nombre de Commandes',
+                            font: { size: 14, weight: 'bold' }
+                        },
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.05)'
+                        }
+                    },
+                    y: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    // Chart 2: Top 10 by Revenue (exclude free services)
+    function createRevenueChart(services) {
+        const ctx = document.getElementById('revenueChart');
+        
+        // Filter out free services and sort by revenue
+        const paidServices = services
+            .filter(s => s.revenue > 0)
+            .sort((a, b) => b.revenue - a.revenue);
+        
+        const categoryColors = {
+            'Food & Beverage': chartColors.primary,
+            'Business Services': chartColors.accent,
+            'Fitness & Wellness': chartColors.success,
+            'Hotel Services': chartColors.secondary,
+            'Retail': chartColors.warning
+        };
+        
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: paidServices.map(s => s.name),
+                datasets: [{
+                    label: 'Revenus (CAD)',
+                    data: paidServices.map(s => s.revenue),
+                    backgroundColor: chartColors.success,
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                        padding: 12,
+                        callbacks: {
+                            label: function(context) {
+                                const service = paidServices[context.dataIndex];
+                                return [
+                                    \`Revenus: \${service.revenue.toLocaleString('fr-CA')} $\`,
+                                    \`Commandes: \${service.orders}\`,
+                                    \`Prix moyen: \${service.avg_price} $\`
+                                ];
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Revenus (CAD)',
+                            font: { size: 14, weight: 'bold' }
+                        },
                         ticks: {
                             callback: function(value) {
-                                return value.toLocaleString('fr-CA');
+                                return value.toLocaleString('fr-CA') + ' $';
                             }
                         },
                         grid: {
@@ -2227,22 +2334,42 @@ app.get('/admin/services', (c) => {
                         grid: {
                             display: false
                         }
-                    },
-                    y1: {
-                        position: 'right',
-                        beginAtZero: true,
-                        ticks: {
-                            callback: function(value) {
-                                return value.toLocaleString('fr-CA') + ' $';
-                            }
-                        },
-                        grid: {
-                            drawOnChartArea: false
-                        }
                     }
                 }
             }
         });
+    }
+
+    // Populate table
+    function populateServicesTable(services) {
+        const tbody = document.getElementById('services-table-body');
+        
+        const html = services.map((service, index) => {
+            const isFree = service.revenue === 0;
+            return \`
+                <tr style="border-bottom: 1px solid #ddd; \${index % 2 === 0 ? 'background: #f9f9f9;' : ''}">
+                    <td style="padding: 12px; font-weight: 600; color: #003D7A;">\${index + 1}</td>
+                    <td style="padding: 12px; font-weight: 600;">
+                        <i class="fas fa-\${service.icon}" style="color: #666; margin-right: 8px;"></i>
+                        \${service.name}
+                    </td>
+                    <td style="padding: 12px; color: #666;">
+                        <span style="background: #f0f0f0; padding: 4px 8px; border-radius: 4px; font-size: 12px;">
+                            \${service.category}
+                        </span>
+                    </td>
+                    <td style="padding: 12px; text-align: right; font-weight: 600;">\${service.orders}</td>
+                    <td style="padding: 12px; text-align: right; font-weight: 600; color: \${isFree ? '#666' : '#28A745'};">
+                        \${isFree ? 'Gratuit' : service.revenue.toLocaleString('fr-CA') + ' $'}
+                    </td>
+                    <td style="padding: 12px; text-align: right; color: #666;">
+                        \${isFree ? '-' : service.avg_price + ' $'}
+                    </td>
+                </tr>
+            \`;
+        }).join('');
+        
+        tbody.innerHTML = html;
     }
 
     document.addEventListener('DOMContentLoaded', () => {
