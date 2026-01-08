@@ -1,15 +1,30 @@
 {
   "users": [
     {
+      "id": 0,
+      "username": "admin",
+      "password": "admin",
+      "full_name": "Administrateur Système",
+      "email": "admin@bestwestern-hilo.com",
+      "position": "Administrateur Système",
+      "role": "Super Admin",
+      "department": "IT",
+      "phone": "+1 (514) 555-0100",
+      "status": "active",
+      "last_login": "2026-01-08 10:30",
+      "created_at": "2024-01-01"
+    },
+    {
       "id": 1,
       "username": "marie.leblanc",
+      "password": "admin",
       "full_name": "Marie Leblanc",
       "email": "marie.leblanc@bestwestern-hilo.com",
       "position": "Directrice Générale",
       "role": "Super Admin",
       "department": "Direction",
       "phone": "+1 (514) 555-0101",
-      "status": "Actif",
+      "status": "active",
       "last_login": "2026-01-08 09:15",
       "created_at": "2024-03-15"
     },
@@ -22,9 +37,10 @@
       "role": "Admin",
       "department": "Opérations",
       "phone": "+1 (514) 555-0102",
-      "status": "Actif",
+      "status": "active",
       "last_login": "2026-01-08 08:45",
-      "created_at": "2024-04-20"
+      "created_at": "2024-04-20",
+      "password": "admin"
     },
     {
       "id": 3,
@@ -35,9 +51,10 @@
       "role": "Admin",
       "department": "Finance",
       "phone": "+1 (514) 555-0103",
-      "status": "Actif",
+      "status": "active",
       "last_login": "2026-01-07 16:30",
-      "created_at": "2024-05-10"
+      "created_at": "2024-05-10",
+      "password": "admin"
     },
     {
       "id": 4,
@@ -48,9 +65,10 @@
       "role": "Admin",
       "department": "Technologie",
       "phone": "+1 (514) 555-0104",
-      "status": "Actif",
+      "status": "active",
       "last_login": "2026-01-08 10:20",
-      "created_at": "2024-03-22"
+      "created_at": "2024-03-22",
+      "password": "admin"
     },
     {
       "id": 5,
@@ -61,9 +79,10 @@
       "role": "Manager",
       "department": "Service Client",
       "phone": "+1 (514) 555-0105",
-      "status": "Actif",
+      "status": "active",
       "last_login": "2026-01-08 07:00",
-      "created_at": "2024-06-01"
+      "created_at": "2024-06-01",
+      "password": "admin"
     },
     {
       "id": 6,
@@ -74,9 +93,10 @@
       "role": "Manager",
       "department": "Réception",
       "phone": "+1 (514) 555-0106",
-      "status": "Actif",
+      "status": "active",
       "last_login": "2026-01-07 22:15",
-      "created_at": "2024-07-15"
+      "created_at": "2024-07-15",
+      "password": "admin"
     },
     {
       "id": 7,
@@ -87,9 +107,10 @@
       "role": "Manager",
       "department": "Marketing",
       "phone": "+1 (514) 555-0107",
-      "status": "Actif",
+      "status": "active",
       "last_login": "2026-01-08 09:00",
-      "created_at": "2024-08-05"
+      "created_at": "2024-08-05",
+      "password": "admin"
     },
     {
       "id": 8,
@@ -100,9 +121,10 @@
       "role": "Manager",
       "department": "Analytics",
       "phone": "+1 (514) 555-0108",
-      "status": "Actif",
+      "status": "active",
       "last_login": "2026-01-08 08:30",
-      "created_at": "2024-09-12"
+      "created_at": "2024-09-12",
+      "password": "admin"
     },
     {
       "id": 9,
@@ -113,9 +135,10 @@
       "role": "Manager",
       "department": "Food & Beverage",
       "phone": "+1 (514) 555-0109",
-      "status": "Actif",
+      "status": "active",
       "last_login": "2026-01-07 18:45",
-      "created_at": "2024-04-28"
+      "created_at": "2024-04-28",
+      "password": "admin"
     },
     {
       "id": 10,
@@ -126,9 +149,10 @@
       "role": "Manager",
       "department": "Maintenance",
       "phone": "+1 (514) 555-0110",
-      "status": "Actif",
+      "status": "active",
       "last_login": "2026-01-08 06:00",
-      "created_at": "2024-03-30"
+      "created_at": "2024-03-30",
+      "password": "admin"
     },
     {
       "id": 11,
@@ -139,9 +163,10 @@
       "role": "Admin",
       "department": "Ressources Humaines",
       "phone": "+1 (514) 555-0111",
-      "status": "Actif",
+      "status": "active",
       "last_login": "2026-01-07 15:20",
-      "created_at": "2024-05-18"
+      "created_at": "2024-05-18",
+      "password": "admin"
     },
     {
       "id": 12,
@@ -152,9 +177,10 @@
       "role": "Manager",
       "department": "Technologie",
       "phone": "+1 (514) 555-0112",
-      "status": "Actif",
+      "status": "active",
       "last_login": "2026-01-08 10:45",
-      "created_at": "2025-01-10"
+      "created_at": "2025-01-10",
+      "password": "admin"
     },
     {
       "id": 13,
@@ -165,9 +191,10 @@
       "role": "Manager",
       "department": "Qualité",
       "phone": "+1 (514) 555-0113",
-      "status": "Actif",
+      "status": "active",
       "last_login": "2026-01-07 14:00",
-      "created_at": "2024-10-02"
+      "created_at": "2024-10-02",
+      "password": "admin"
     },
     {
       "id": 14,
@@ -178,9 +205,10 @@
       "role": "Utilisateur",
       "department": "Sécurité",
       "phone": "+1 (514) 555-0114",
-      "status": "Actif",
+      "status": "active",
       "last_login": "2026-01-08 00:30",
-      "created_at": "2024-11-15"
+      "created_at": "2024-11-15",
+      "password": "admin"
     },
     {
       "id": 15,
@@ -191,9 +219,10 @@
       "role": "Manager",
       "department": "Événements",
       "phone": "+1 (514) 555-0115",
-      "status": "Actif",
+      "status": "active",
       "last_login": "2026-01-07 17:30",
-      "created_at": "2024-06-20"
+      "created_at": "2024-06-20",
+      "password": "admin"
     },
     {
       "id": 16,
@@ -204,9 +233,10 @@
       "role": "Utilisateur",
       "department": "IT",
       "phone": "+1 (514) 555-9999",
-      "status": "Inactif",
+      "status": "inactive",
       "last_login": "2025-12-15 10:00",
-      "created_at": "2024-03-01"
+      "created_at": "2024-03-01",
+      "password": "admin"
     }
   ],
   "stats": {
