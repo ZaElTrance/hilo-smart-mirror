@@ -2314,18 +2314,58 @@ app.get('/admin/mirrors', (c) => {
         <div class="card" style="margin-top: 24px;">
             <div class="card-header">
                 <h2 class="card-title"><i class="fas fa-list"></i> 150 Miroirs Total</h2>
-                <a href="#" class="btn btn-sm btn-primary">Voir Liste Complète</a>
+                <button class="btn btn-sm btn-primary" onclick="toggleMirrorList()">
+                    <span id="toggle-text">Voir Liste Complète</span>
+                </button>
             </div>
-            <div class="card-body" style="text-align: center; padding: 32px;">
-                <div style="font-size: 16px; color: #666666;">Données disponibles dans mirrors.json (150 entrées)</div>
+            <div id="mirror-list-container" style="display: none;">
+                <div class="card-body">
+                    <div style="margin-bottom: 16px; display: flex; gap: 16px; align-items: center;">
+                        <input type="text" id="search-mirror" placeholder="Rechercher par chambre, IP, device ID..." style="flex: 1; padding: 8px 12px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px;">
+                        <select id="filter-status" style="padding: 8px 12px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px;">
+                            <option value="all">Tous les statuts</option>
+                            <option value="active">Actifs uniquement</option>
+                            <option value="inactive">Inactifs uniquement</option>
+                            <option value="maintenance">Maintenance uniquement</option>
+                        </select>
+                    </div>
+                    <div style="overflow-x: auto;">
+                        <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+                            <thead style="background: #003D7A; color: white;">
+                                <tr>
+                                    <th style="padding: 12px; text-align: left;">Chambre</th>
+                                    <th style="padding: 12px; text-align: left;">Device ID</th>
+                                    <th style="padding: 12px; text-align: left;">IP</th>
+                                    <th style="padding: 12px; text-align: center;">Statut</th>
+                                    <th style="padding: 12px; text-align: right;">Interactions</th>
+                                    <th style="padding: 12px; text-align: right;">Revenus</th>
+                                    <th style="padding: 12px; text-align: left;">Firmware</th>
+                                    <th style="padding: 12px; text-align: left;">Dernier Ping</th>
+                                </tr>
+                            </thead>
+                            <tbody id="mirror-table-body" style="background: white;">
+                                <tr>
+                                    <td colspan="8" style="text-align: center; padding: 24px; color: #666;">Chargement des données...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div id="mirror-count" style="margin-top: 16px; text-align: center; color: #666; font-size: 14px;">
+                        Affichage de 0 miroirs sur 150
+                    </div>
+                </div>
             </div>
         </div>
     </main>
     <script>
+    let allMirrors = [];
+    let listVisible = false;
+
     function logout() {
         sessionStorage.removeItem('currentUser');
         window.location.href = '/login.html';
     }
+    
     function loadUserInfo() {
         const currentUser = sessionStorage.getItem('currentUser');
         if (!currentUser) {
@@ -2336,7 +2376,113 @@ app.get('/admin/mirrors', (c) => {
         document.getElementById('user-name').textContent = user.full_name;
         document.getElementById('user-role').textContent = user.position;
     }
-    document.addEventListener('DOMContentLoaded', loadUserInfo);
+
+    async function loadMirrors() {
+        try {
+            const response = await fetch('/static/data/mirrors.json');
+            allMirrors = await response.json();
+            renderMirrors(allMirrors);
+        } catch (error) {
+            console.error('Erreur chargement miroirs:', error);
+            document.getElementById('mirror-table-body').innerHTML = '<tr><td colspan="8" style="text-align: center; padding: 24px; color: #DC3545;">Erreur de chargement des données</td></tr>';
+        }
+    }
+
+    function toggleMirrorList() {
+        listVisible = !listVisible;
+        const container = document.getElementById('mirror-list-container');
+        const toggleText = document.getElementById('toggle-text');
+        
+        if (listVisible) {
+            container.style.display = 'block';
+            toggleText.textContent = 'Masquer Liste';
+            if (allMirrors.length === 0) {
+                loadMirrors();
+            }
+        } else {
+            container.style.display = 'none';
+            toggleText.textContent = 'Voir Liste Complète';
+        }
+    }
+
+    function getStatusBadge(status) {
+        const badges = {
+            active: '<span style="background: #28A745; color: white; padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: 600;">Actif</span>',
+            inactive: '<span style="background: #666666; color: white; padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: 600;">Inactif</span>',
+            maintenance: '<span style="background: #FFA500; color: white; padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: 600;">Maintenance</span>'
+        };
+        return badges[status] || status;
+    }
+
+    function formatDate(dateStr) {
+        if (!dateStr) return '-';
+        const date = new Date(dateStr);
+        return date.toLocaleString('fr-CA', { 
+            year: 'numeric', 
+            month: '2-digit', 
+            day: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit'
+        });
+    }
+
+    function renderMirrors(mirrors) {
+        const tbody = document.getElementById('mirror-table-body');
+        const countDiv = document.getElementById('mirror-count');
+        
+        if (mirrors.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; padding: 24px; color: #666;">Aucun miroir trouvé</td></tr>';
+            countDiv.textContent = 'Affichage de 0 miroirs sur 150';
+            return;
+        }
+
+        const html = mirrors.map((mirror, index) => \`
+            <tr style="border-bottom: 1px solid #ddd; \${index % 2 === 0 ? 'background: #f9f9f9;' : ''}">
+                <td style="padding: 12px; font-weight: 600;">\${mirror.room_number}</td>
+                <td style="padding: 12px; color: #666; font-family: monospace; font-size: 12px;">\${mirror.device_id}</td>
+                <td style="padding: 12px; color: #666; font-family: monospace; font-size: 12px;">\${mirror.ip_address}</td>
+                <td style="padding: 12px; text-align: center;">\${getStatusBadge(mirror.status)}</td>
+                <td style="padding: 12px; text-align: right;">\${mirror.total_interactions}</td>
+                <td style="padding: 12px; text-align: right; font-weight: 600;">\${mirror.total_revenue} $</td>
+                <td style="padding: 12px; color: #666;">\${mirror.firmware_version}</td>
+                <td style="padding: 12px; color: #666; font-size: 12px;">\${formatDate(mirror.last_ping)}</td>
+            </tr>
+        \`).join('');
+        
+        tbody.innerHTML = html;
+        countDiv.textContent = \`Affichage de \${mirrors.length} miroirs sur 150\`;
+    }
+
+    function filterMirrors() {
+        const searchTerm = document.getElementById('search-mirror').value.toLowerCase();
+        const statusFilter = document.getElementById('filter-status').value;
+        
+        let filtered = allMirrors;
+        
+        // Filter by status
+        if (statusFilter !== 'all') {
+            filtered = filtered.filter(m => m.status === statusFilter);
+        }
+        
+        // Filter by search term
+        if (searchTerm) {
+            filtered = filtered.filter(m => 
+                m.room_number.toString().includes(searchTerm) ||
+                m.device_id.toLowerCase().includes(searchTerm) ||
+                m.ip_address.includes(searchTerm)
+            );
+        }
+        
+        renderMirrors(filtered);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        loadUserInfo();
+        
+        // Add event listeners for search and filter
+        document.getElementById('search-mirror').addEventListener('input', filterMirrors);
+        document.getElementById('filter-status').addEventListener('change', filterMirrors);
+    });
     </script>
 </body>
 </html>
