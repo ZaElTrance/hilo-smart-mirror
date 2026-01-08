@@ -18,103 +18,103 @@ app.use('/static/*', serveStatic({ root: './public' }))
 
 // Get guest by room number
 app.get('/api/guest/:room', async (c) => {
-  const { DB } = c.env
   const room = c.req.param('room')
   
-  try {
-    const guest = await DB.prepare(`
-      SELECT * FROM guests 
-      WHERE room_number = ? 
-      AND date(check_out) >= date('now')
-      ORDER BY check_in DESC LIMIT 1
-    `).bind(room).first()
-    
-    if (!guest) {
-      return c.json({ error: 'Guest not found' }, 404)
+  // Mock guest data (sans base de données)
+  const mockGuests: Record<string, any> = {
+    '301': {
+      id: 1,
+      room_number: '301',
+      first_name: 'Jean',
+      last_name: 'Tremblay',
+      email: 'jean.tremblay@email.com',
+      persona: 'Voyageur d\'Affaires',
+      check_in: '2026-01-06',
+      check_out: '2026-01-10',
+      language: 'fr'
+    },
+    '405': {
+      id: 2,
+      room_number: '405',
+      first_name: 'Marie-Claude',
+      last_name: 'Dubois',
+      email: 'mc.dubois@email.com',
+      persona: 'Famille',
+      check_in: '2026-01-05',
+      check_out: '2026-01-12',
+      language: 'fr'
+    },
+    '512': {
+      id: 3,
+      room_number: '512',
+      first_name: 'Pierre',
+      last_name: 'Gagnon',
+      email: 'pierre.gagnon@email.com',
+      persona: 'Touriste',
+      check_in: '2026-01-07',
+      check_out: '2026-01-09',
+      language: 'fr'
     }
-    
-    return c.json(guest)
-  } catch (error) {
-    return c.json({ error: 'Database error' }, 500)
   }
+  
+  const guest = mockGuests[room] || mockGuests['301']
+  return c.json(guest)
 })
 
 // Get services by category and time
 app.get('/api/services', async (c) => {
-  const { DB } = c.env
   const category = c.req.query('category')
-  const timeOfDay = c.req.query('time') // morning, afternoon, evening, night
   
-  try {
-    let query = `SELECT * FROM services WHERE is_active = 1`
-    const params = []
-    
-    if (category && category !== 'all') {
-      query += ` AND category = ?`
-      params.push(category)
-    }
-    
-    query += ` ORDER BY category, name_fr`
-    
-    const stmt = params.length > 0 
-      ? DB.prepare(query).bind(...params)
-      : DB.prepare(query)
-    
-    const { results } = await stmt.all()
-    
-    return c.json(results || [])
-  } catch (error) {
-    return c.json({ error: 'Database error' }, 500)
-  }
+  // Mock services data
+  const mockServices = [
+    { id: 1, name_fr: 'Room Service - Petit-déjeuner', description_fr: 'Menu complet servi en chambre', category: 'food', price: 18, icon: 'fa-coffee', is_active: 1 },
+    { id: 2, name_fr: 'Room Service - Déjeuner', description_fr: 'Plats chauds et froids', category: 'food', price: 22, icon: 'fa-utensils', is_active: 1 },
+    { id: 3, name_fr: 'Room Service - Dîner', description_fr: 'Menu gastronomique', category: 'food', price: 28, icon: 'fa-hamburger', is_active: 1 },
+    { id: 4, name_fr: 'Bar/Bistro', description_fr: 'Cocktails et snacks', category: 'food', price: 12, icon: 'fa-wine-glass', is_active: 1 },
+    { id: 5, name_fr: 'Restaurant On-Site', description_fr: 'Table au restaurant', category: 'food', price: 25, icon: 'fa-concierge-bell', is_active: 1 },
+    { id: 6, name_fr: 'Centre de Fitness', description_fr: 'Accès 24/7', category: 'wellness', price: 0, icon: 'fa-dumbbell', is_active: 1 },
+    { id: 7, name_fr: 'Spa & Massage', description_fr: 'Soins relaxants', category: 'wellness', price: 80, icon: 'fa-spa', is_active: 1 },
+    { id: 8, name_fr: 'Piscine Intérieure', description_fr: 'Chauffée toute l\'année', category: 'wellness', price: 0, icon: 'fa-swimming-pool', is_active: 1 },
+    { id: 9, name_fr: 'Express Checkout', description_fr: 'Départ rapide', category: 'facilities', price: 0, icon: 'fa-door-open', is_active: 1 },
+    { id: 10, name_fr: 'Salles de Réunion', description_fr: 'Équipées & modernes', category: 'facilities', price: 150, icon: 'fa-users', is_active: 1 },
+    { id: 11, name_fr: 'Services d\'Affaires', description_fr: 'Impression, fax, scan', category: 'facilities', price: 5, icon: 'fa-print', is_active: 1 },
+    { id: 12, name_fr: 'Boutique Cadeaux', description_fr: 'Souvenirs et essentiels', category: 'facilities', price: 0, icon: 'fa-gift', is_active: 1 },
+    { id: 13, name_fr: 'Informations Touristiques', description_fr: 'Attractions locales', category: 'info', price: 0, icon: 'fa-info-circle', is_active: 1 },
+    { id: 14, name_fr: 'Transport & Taxi', description_fr: 'Réservation taxi', category: 'info', price: 0, icon: 'fa-taxi', is_active: 1 },
+    { id: 15, name_fr: 'Météo & Actualités', description_fr: 'Infos en temps réel', category: 'info', price: 0, icon: 'fa-cloud-sun', is_active: 1 }
+  ]
+  
+  // Filter by category if specified
+  const filtered = category && category !== 'all' 
+    ? mockServices.filter(s => s.category === category)
+    : mockServices
+  
+  return c.json(filtered)
 })
 
 // Create order
 app.post('/api/orders', async (c) => {
-  const { DB } = c.env
   const { guest_id, service_id, quantity, special_requests } = await c.req.json()
   
-  try {
-    // Get service price
-    const service = await DB.prepare(`
-      SELECT price FROM services WHERE id = ?
-    `).bind(service_id).first()
-    
-    if (!service) {
-      return c.json({ error: 'Service not found' }, 404)
-    }
-    
-    const total_price = service.price * (quantity || 1)
-    
-    // Create order
-    const result = await DB.prepare(`
-      INSERT INTO orders (guest_id, service_id, quantity, total_price, status, special_requests)
-      VALUES (?, ?, ?, ?, 'pending', ?)
-    `).bind(guest_id, service_id, quantity || 1, total_price, special_requests || null).run()
-    
-    // Log interaction
-    await DB.prepare(`
-      INSERT INTO interactions (guest_id, service_id, action_type, time_of_day)
-      VALUES (?, ?, 'order', ?)
-    `).bind(guest_id, service_id, getTimeOfDay()).run()
-    
-    return c.json({ 
-      success: true, 
-      order_id: result.meta.last_row_id,
-      total_price 
-    })
-  } catch (error) {
-    console.error('Order error:', error)
-    return c.json({ error: 'Failed to create order' }, 500)
-  }
+  // Mock order creation (returns success)
+  const mockOrderId = Math.floor(Math.random() * 1000) + 1
+  const mockPrice = 25.00 * (quantity || 1)
+  
+  return c.json({ 
+    success: true, 
+    order_id: mockOrderId,
+    total_price: mockPrice,
+    message: 'Commande reçue avec succès'
+  })
 })
 
 // Log interaction
 app.post('/api/interactions', async (c) => {
-  const { DB } = c.env
   const { guest_id, service_id, action_type } = await c.req.json()
   
-  try {
-    await DB.prepare(`
+  // Mock interaction logging (returns success)
+  return c.json({ success: true, logged: true })
+})
       INSERT INTO interactions (guest_id, service_id, action_type, time_of_day)
       VALUES (?, ?, ?, ?)
     `).bind(guest_id, service_id || null, action_type, getTimeOfDay()).run()
