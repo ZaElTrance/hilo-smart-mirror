@@ -1865,16 +1865,10 @@ app.get('/admin/analytics', (c) => {
         new Chart(ctx, {
             type: 'pie',
             data: {
-                labels: personasData.map(p => p.type),
+                labels: personasData.map(p => p.name),
                 datasets: [{
                     data: personasData.map(p => p.percentage),
-                    backgroundColor: [
-                        chartColors.primary,
-                        chartColors.secondary,
-                        chartColors.accent,
-                        chartColors.success,
-                        chartColors.warning
-                    ],
+                    backgroundColor: personasData.map(p => p.color),
                     borderWidth: 2,
                     borderColor: '#FFFFFF'
                 }]
