@@ -2751,9 +2751,30 @@ app.get('/admin/predictions', (c) => {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prédictions & ML - Hilo Smart Mirror Admin</title>
+    <title>Prédictions & Machine Learning - Hilo Smart Mirror Admin</title>
     <link rel="stylesheet" href="/static/admin.css">
     <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        .ml-badge { display: inline-block; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+        .ml-badge.critical { background: #FFEBEE; color: #C62828; }
+        .ml-badge.high { background: #FFF3E0; color: #E65100; }
+        .ml-badge.medium { background: #E3F2FD; color: #1565C0; }
+        .ml-badge.low { background: #F5F5F5; color: #616161; }
+        .rec-card { border: 1px solid #E0E0E0; border-radius: 8px; padding: 20px; margin-bottom: 16px; background: #FFFFFF; transition: all 0.2s; }
+        .rec-card:hover { box-shadow: 0 4px 12px rgba(0,61,122,0.15); border-color: #003D7A; }
+        .rec-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+        .rec-title { font-size: 17px; font-weight: 600; color: #003D7A; margin-bottom: 4px; }
+        .rec-meta { display: flex; gap: 12px; align-items: center; font-size: 13px; color: #666666; }
+        .rec-explanation { color: #333333; line-height: 1.6; font-size: 14px; margin-bottom: 12px; background: #F8F9FA; padding: 12px; border-radius: 4px; border-left: 3px solid #003D7A; }
+        .rec-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid #F0F0F0; }
+        .confidence-bar { height: 6px; background: #E0E0E0; border-radius: 3px; overflow: hidden; flex: 1; max-width: 100px; }
+        .confidence-fill { height: 100%; background: linear-gradient(90deg, #28A745, #FFB81C, #DC3545); transition: width 0.3s; }
+        .filter-tabs { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
+        .filter-tab { padding: 8px 16px; border-radius: 20px; background: #F5F5F5; color: #666666; border: none; cursor: pointer; font-size: 14px; font-weight: 500; transition: all 0.2s; }
+        .filter-tab.active { background: #003D7A; color: #FFFFFF; }
+        .filter-tab:hover { background: #003D7A; color: #FFFFFF; }
+    </style>
 </head>
 <body>
     <header class="dashboard-header">
@@ -2789,38 +2810,96 @@ app.get('/admin/predictions', (c) => {
         </ul>
     </nav>
     <main class="main-content">
-        <h1>Prédictions & Machine Learning</h1>
+        <h1><i class="fas fa-brain" style="margin-right: 12px;"></i>Prédictions & Machine Learning</h1>
+        
+        <!-- ML Summary -->
         <div class="card">
-            <div class="card-body" style="text-align: center; padding: 48px;">
-                <i class="fas fa-brain" style="font-size: 72px; color: #003D7A; margin-bottom: 24px;"></i>
-                <div style="font-size: 32px; font-weight: bold; color: #003D7A; margin-bottom: 12px;">31 Recommandations ML</div>
-                <div style="font-size: 18px; color: #666666; margin-bottom: 32px;">Potentiel de revenus: +28 500 $ / mois</div>
-                <div class="kpi-grid" style="grid-template-columns: repeat(4, 1fr); max-width: 900px; margin: 0 auto;">
+            <div class="card-body" style="text-align: center; padding: 32px;">
+                <div style="font-size: 48px; font-weight: bold; color: #003D7A; margin-bottom: 8px;" id="total-recs">31</div>
+                <div style="font-size: 18px; color: #666666; margin-bottom: 24px;">Recommandations Machine Learning Actives</div>
+                <div class="kpi-grid" style="grid-template-columns: repeat(4, 1fr); max-width: 1000px; margin: 0 auto;">
                     <div>
-                        <div style="font-size: 20px; font-weight: bold; color: #DC3545;">11</div>
-                        <div style="font-size: 14px; color: #666666;">Priorité Haute</div>
+                        <div style="font-size: 32px; font-weight: bold; color: #28A745;" id="potential-revenue">+28 500 $</div>
+                        <div style="font-size: 13px; color: #666666;">Potentiel Mensuel</div>
                     </div>
                     <div>
-                        <div style="font-size: 20px; font-weight: bold; color: #FFA500;">14</div>
-                        <div style="font-size: 14px; color: #666666;">Priorité Moyenne</div>
+                        <div style="font-size: 32px; font-weight: bold; color: #003D7A;" id="avg-confidence">85.3%</div>
+                        <div style="font-size: 13px; color: #666666;">Confiance Moyenne</div>
                     </div>
                     <div>
-                        <div style="font-size: 20px; font-weight: bold; color: #666666;">6</div>
-                        <div style="font-size: 14px; color: #666666;">Priorité Basse</div>
+                        <div style="font-size: 32px; font-weight: bold; color: #FFB81C;" id="models-count">4</div>
+                        <div style="font-size: 13px; color: #666666;">Modèles Actifs</div>
                     </div>
                     <div>
-                        <div style="font-size: 20px; font-weight: bold; color: #003D7A;">80.5%</div>
-                        <div style="font-size: 14px; color: #666666;">Confiance Moyenne</div>
+                        <div style="font-size: 32px; font-weight: bold; color: #0078D4;" id="dataset-size">125K</div>
+                        <div style="font-size: 13px; color: #666666;">Points de Données</div>
                     </div>
                 </div>
             </div>
         </div>
+
+        <!-- Revenue Forecast Chart -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title"><i class="fas fa-chart-line"></i> Prévision Revenus (6 Mois)</h2>
+            </div>
+            <div class="card-body">
+                <canvas id="forecastChart" height="80"></canvas>
+            </div>
+        </div>
+
+        <!-- Churn Risk Alert -->
+        <div class="card" style="border-left: 4px solid #DC3545;">
+            <div class="card-header" style="background: #FFEBEE;">
+                <h2 class="card-title" style="color: #C62828;"><i class="fas fa-exclamation-triangle"></i> Alertes Risque de Churn (Temps Réel)</h2>
+            </div>
+            <div class="card-body">
+                <div id="churn-alerts"></div>
+            </div>
+        </div>
+
+        <!-- Recommendation Filters -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title"><i class="fas fa-filter"></i> 31 Recommandations Stratégiques</h2>
+            </div>
+            <div class="card-body">
+                <div class="filter-tabs">
+                    <button class="filter-tab active" data-filter="all">Toutes (31)</button>
+                    <button class="filter-tab" data-filter="Revenue Optimization">Revenue Optimization</button>
+                    <button class="filter-tab" data-filter="Churn Prevention">Churn Prevention</button>
+                    <button class="filter-tab" data-filter="Personalization">Personalization</button>
+                    <button class="filter-tab" data-filter="Operational Efficiency">Operational Efficiency</button>
+                    <button class="filter-tab" data-filter="Customer Experience">Customer Experience</button>
+                    <button class="filter-tab" data-filter="Strategic Planning">Strategic Planning</button>
+                </div>
+                <div id="recommendations-container"></div>
+            </div>
+        </div>
     </main>
+    
     <script>
+    const chartColors = {
+        primary: '#003D7A',
+        secondary: '#0078D4',
+        accent: '#FFB81C',
+        success: '#28A745',
+        warning: '#FFA500',
+        danger: '#DC3545'
+    };
+
+    Chart.defaults.font.family = 'Arial, Helvetica, sans-serif';
+    Chart.defaults.font.size = 14;
+    Chart.defaults.color = '#333333';
+
+    let allRecommendations = [];
+    let forecastChart = null;
+
     function logout() {
         sessionStorage.removeItem('currentUser');
         window.location.href = '/login.html';
     }
+
     function loadUserInfo() {
         const currentUser = sessionStorage.getItem('currentUser');
         if (!currentUser) {
@@ -2831,7 +2910,240 @@ app.get('/admin/predictions', (c) => {
         document.getElementById('user-name').textContent = user.full_name;
         document.getElementById('user-role').textContent = user.position;
     }
-    document.addEventListener('DOMContentLoaded', loadUserInfo);
+
+    function getPriorityBadge(priority) {
+        const classes = {
+            'Critique': 'critical',
+            'Élevée': 'high',
+            'Moyenne': 'medium',
+            'Faible': 'low'
+        };
+        return \`<span class="ml-badge \${classes[priority]}">\${priority}</span>\`;
+    }
+
+    function formatCurrency(amount) {
+        return new Intl.NumberFormat('fr-CA', { style: 'currency', currency: 'CAD', minimumFractionDigits: 0 }).format(amount);
+    }
+
+    function createForecastChart(forecastData) {
+        const ctx = document.getElementById('forecastChart');
+        
+        if (forecastChart) {
+            forecastChart.destroy();
+        }
+
+        const months = forecastData.map(d => d.month);
+        const predictions = forecastData.map(d => d.predicted);
+        const confidence = forecastData.map(d => d.confidence);
+
+        forecastChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: months,
+                datasets: [{
+                    label: 'Revenus Prédits (CAD)',
+                    data: predictions,
+                    borderColor: chartColors.primary,
+                    backgroundColor: 'rgba(0, 61, 122, 0.1)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4,
+                    pointRadius: 6,
+                    pointHoverRadius: 8,
+                    pointBackgroundColor: chartColors.primary,
+                    pointBorderColor: '#FFFFFF',
+                    pointBorderWidth: 2
+                }, {
+                    label: 'Confiance (%)',
+                    data: confidence,
+                    borderColor: chartColors.accent,
+                    backgroundColor: 'rgba(255, 184, 28, 0.1)',
+                    borderWidth: 2,
+                    fill: false,
+                    tension: 0.4,
+                    pointRadius: 4,
+                    pointHoverRadius: 6,
+                    yAxisID: 'y1'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'top'
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                        padding: 12,
+                        titleFont: { size: 14, weight: 'bold' },
+                        bodyFont: { size: 13 },
+                        callbacks: {
+                            label: function(context) {
+                                if (context.datasetIndex === 0) {
+                                    return 'Revenus: ' + formatCurrency(context.parsed.y);
+                                } else {
+                                    return 'Confiance: ' + context.parsed.y + '%';
+                                }
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        type: 'linear',
+                        position: 'left',
+                        beginAtZero: false,
+                        ticks: {
+                            callback: function(value) {
+                                return formatCurrency(value);
+                            }
+                        },
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.05)'
+                        }
+                    },
+                    y1: {
+                        type: 'linear',
+                        position: 'right',
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: {
+                            callback: function(value) {
+                                return value + '%';
+                            }
+                        },
+                        grid: {
+                            display: false
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    function renderChurnAlerts(churnData) {
+        const container = document.getElementById('churn-alerts');
+        container.innerHTML = churnData.high_risk_rooms.map(room => \`
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px; background: #FFF3E0; border-radius: 8px; margin-bottom: 12px; border-left: 4px solid #DC3545;">
+                <div style="flex: 1;">
+                    <div style="font-weight: 600; color: #C62828; font-size: 16px; margin-bottom: 4px;">
+                        <i class="fas fa-bed"></i> Chambre \${room.room} - Risque Élevé
+                    </div>
+                    <div style="font-size: 13px; color: #666666; margin-bottom: 8px;">
+                        <i class="fas fa-calendar-times"></i> Checkout prédit: \${new Date(room.predicted_checkout).toLocaleDateString('fr-CA')}
+                    </div>
+                    <div style="font-size: 14px; color: #333333;">
+                        <i class="fas fa-info-circle"></i> \${room.reason}
+                    </div>
+                </div>
+                <div style="text-align: center; min-width: 100px;">
+                    <div style="font-size: 28px; font-weight: bold; color: #DC3545;">\${(room.risk_score * 100).toFixed(0)}%</div>
+                    <div style="font-size: 12px; color: #666666;">Score Risque</div>
+                </div>
+            </div>
+        \`).join('') + \`
+        <div style="margin-top: 16px; padding: 12px; background: #E8F5E9; border-radius: 6px; border-left: 3px solid #28A745;">
+            <div style="font-weight: 600; color: #2E7D32; margin-bottom: 8px;"><i class="fas fa-lightbulb"></i> Actions de Rétention Suggérées:</div>
+            <ul style="margin: 0; padding-left: 20px; color: #333333;">
+                \${churnData.retention_actions.map(action => \`<li style="margin-bottom: 4px;">\${action}</li>\`).join('')}
+            </ul>
+        </div>
+        \`;
+    }
+
+    function renderRecommendations(recommendations) {
+        const container = document.getElementById('recommendations-container');
+        container.innerHTML = recommendations.map(rec => \`
+            <div class="rec-card" data-category="\${rec.category}" data-priority="\${rec.priority}">
+                <div class="rec-header">
+                    <div style="flex: 1;">
+                        <div class="rec-title">\${rec.id}. \${rec.title}</div>
+                        <div class="rec-meta">
+                            \${getPriorityBadge(rec.priority)}
+                            <span><i class="fas fa-tag"></i> \${rec.category}</span>
+                            <span><i class="fas fa-chart-bar"></i> Confiance: \${rec.confidence}%</span>
+                        </div>
+                    </div>
+                    <div style="text-align: right; min-width: 120px;">
+                        <div style="font-size: 20px; font-weight: bold; color: #28A745;">\${rec.potential_revenue > 0 ? formatCurrency(rec.potential_revenue) : 'N/A'}</div>
+                        <div style="font-size: 12px; color: #666666;">Potentiel/mois</div>
+                    </div>
+                </div>
+                <div class="rec-explanation">
+                    <strong>Analyse IA:</strong> \${rec.explanation}
+                </div>
+                <div class="rec-footer">
+                    <div style="flex: 1;">
+                        <div style="font-size: 12px; color: #666666; margin-bottom: 4px;"><i class="fas fa-cogs"></i> Implémentation</div>
+                        <div style="font-size: 13px; color: #333333;">\${rec.implementation}</div>
+                    </div>
+                    <div style="min-width: 150px; text-align: right;">
+                        <div style="font-size: 11px; color: #666666; margin-bottom: 4px;">Modèle ML</div>
+                        <div style="font-size: 12px; color: #003D7A; font-weight: 600;">\${rec.model.split('(')[0].trim()}</div>
+                    </div>
+                </div>
+            </div>
+        \`).join('');
+    }
+
+    function filterRecommendations(category) {
+        const cards = document.querySelectorAll('.rec-card');
+        cards.forEach(card => {
+            if (category === 'all' || card.dataset.category === category) {
+                card.style.display = 'block';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+
+    async function loadMLData() {
+        try {
+            const response = await fetch('/static/data/ml-predictions.json');
+            const data = await response.json();
+
+            // Update summary KPIs
+            document.getElementById('total-recs').textContent = data.summary.total_recommendations;
+            document.getElementById('potential-revenue').textContent = formatCurrency(data.summary.potential_revenue_increase);
+            document.getElementById('avg-confidence').textContent = data.summary.average_confidence.toFixed(1) + '%';
+            document.getElementById('models-count').textContent = data.summary.models_used.length;
+            document.getElementById('dataset-size').textContent = (data.summary.dataset_size / 1000).toFixed(0) + 'K';
+
+            // Create forecast chart
+            createForecastChart(data.revenue_forecast.predicted_6_months);
+
+            // Render churn alerts
+            renderChurnAlerts(data.churn_risk);
+
+            // Store and render recommendations
+            allRecommendations = data.recommendations;
+            renderRecommendations(allRecommendations);
+
+            // Setup filters
+            document.querySelectorAll('.filter-tab').forEach(tab => {
+                tab.addEventListener('click', (e) => {
+                    document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+                    e.target.classList.add('active');
+                    filterRecommendations(e.target.dataset.filter);
+                });
+            });
+
+        } catch (error) {
+            console.error('Error loading ML predictions data:', error);
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        loadUserInfo();
+        loadMLData();
+    });
     </script>
 </body>
 </html>
