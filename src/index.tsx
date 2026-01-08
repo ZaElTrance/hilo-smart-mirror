@@ -115,15 +115,6 @@ app.post('/api/interactions', async (c) => {
   // Mock interaction logging (returns success)
   return c.json({ success: true, logged: true })
 })
-      INSERT INTO interactions (guest_id, service_id, action_type, time_of_day)
-      VALUES (?, ?, ?, ?)
-    `).bind(guest_id, service_id || null, action_type, getTimeOfDay()).run()
-    
-    return c.json({ success: true })
-  } catch (error) {
-    return c.json({ error: 'Failed to log interaction' }, 500)
-  }
-})
 
 // ==================== ADMIN API ROUTES ====================
 
