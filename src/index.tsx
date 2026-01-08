@@ -1058,7 +1058,7 @@ app.get('/', (c) => {
             <div class="home-header">
                 <h1>Best Western</h1>
                 <div class="subtitle">Hilo Smart Mirror Analytics</div>
-                <div class="description">Solution intelligente pour hôtels de luxe</div>
+                <div class="description">Solution intelligente pour hôtels</div>
             </div>
 
             <!-- Body -->
