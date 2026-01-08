@@ -2038,19 +2038,70 @@ app.get('/admin/services', (c) => {
     </nav>
     <main class="main-content">
         <h1>Services Populaires</h1>
+
+        <!-- KPI Cards Summary -->
+        <div class="kpi-grid" style="grid-template-columns: repeat(4, 1fr); margin-bottom: 24px;">
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background: rgba(0, 61, 122, 0.1);">
+                    <i class="fas fa-concierge-bell" style="color: #003D7A;"></i>
+                </div>
+                <div class="kpi-content">
+                    <div class="kpi-label">Total Commandes</div>
+                    <div class="kpi-value" id="total-orders">1,265</div>
+                </div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background: rgba(40, 167, 69, 0.1);">
+                    <i class="fas fa-dollar-sign" style="color: #28A745;"></i>
+                </div>
+                <div class="kpi-content">
+                    <div class="kpi-label">Revenus Totaux</div>
+                    <div class="kpi-value" id="total-revenue">31,972 $</div>
+                </div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background: rgba(255, 184, 28, 0.1);">
+                    <i class="fas fa-utensils" style="color: #FFB81C;"></i>
+                </div>
+                <div class="kpi-content">
+                    <div class="kpi-label">Top Catégorie</div>
+                    <div class="kpi-value" style="font-size: 20px;">Food & Beverage</div>
+                </div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background: rgba(0, 120, 212, 0.1);">
+                    <i class="fas fa-chart-line" style="color: #0078D4;"></i>
+                </div>
+                <div class="kpi-content">
+                    <div class="kpi-label">Panier Moyen</div>
+                    <div class="kpi-value" id="avg-basket">25.3 $</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Graphique: Top 10 Services -->
         <div class="card">
-            <div class="card-body" style="text-align: center; padding: 48px;">
-                <i class="fas fa-concierge-bell" style="font-size: 72px; color: #003D7A; margin-bottom: 24px;"></i>
-                <div style="font-size: 32px; font-weight: bold; color: #003D7A; margin-bottom: 12px;">Top 10 Services</div>
-                <div style="font-size: 18px; color: #666666;">Données disponibles - En construction</div>
+            <div class="card-header">
+                <h2 class="card-title">
+                    <i class="fas fa-chart-bar"></i>
+                    Top 10 Services les Plus Populaires
+                </h2>
+            </div>
+            <div class="card-body">
+                <div class="chart-container" style="height: 600px;">
+                    <canvas id="servicesChart"></canvas>
+                </div>
             </div>
         </div>
     </main>
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
     <script>
     function logout() {
         sessionStorage.removeItem('currentUser');
         window.location.href = '/login.html';
     }
+    
     function loadUserInfo() {
         const currentUser = sessionStorage.getItem('currentUser');
         if (!currentUser) {
@@ -2061,7 +2112,143 @@ app.get('/admin/services', (c) => {
         document.getElementById('user-name').textContent = user.full_name;
         document.getElementById('user-role').textContent = user.position;
     }
-    document.addEventListener('DOMContentLoaded', loadUserInfo);
+
+    // Chart colors
+    const chartColors = {
+        primary: '#003D7A',
+        secondary: '#0078D4',
+        accent: '#FFB81C',
+        success: '#28A745',
+        warning: '#FFA500',
+        danger: '#DC3545'
+    };
+
+    // Load services data
+    async function loadServicesData() {
+        try {
+            const response = await fetch('/static/data/services.json');
+            const data = await response.json();
+            
+            createServicesChart(data.top_services);
+            updateKPIs(data.top_services);
+            
+        } catch (error) {
+            console.error('Error loading services data:', error);
+        }
+    }
+
+    function updateKPIs(services) {
+        const totalOrders = services.reduce((sum, s) => sum + s.orders, 0);
+        const totalRevenue = services.reduce((sum, s) => sum + s.revenue, 0);
+        const avgBasket = totalRevenue / totalOrders;
+        
+        document.getElementById('total-orders').textContent = totalOrders.toLocaleString('fr-CA');
+        document.getElementById('total-revenue').textContent = totalRevenue.toLocaleString('fr-CA') + ' $';
+        document.getElementById('avg-basket').textContent = avgBasket.toFixed(1) + ' $';
+    }
+
+    function createServicesChart(services) {
+        const ctx = document.getElementById('servicesChart');
+        
+        // Category colors
+        const categoryColors = {
+            'Food & Beverage': chartColors.primary,
+            'Business Services': chartColors.accent,
+            'Fitness & Wellness': chartColors.success,
+            'Hotel Services': chartColors.secondary,
+            'Retail': chartColors.warning
+        };
+        
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: services.map(s => s.name),
+                datasets: [
+                    {
+                        label: 'Commandes',
+                        data: services.map(s => s.orders),
+                        backgroundColor: services.map(s => categoryColors[s.category]),
+                        borderWidth: 0,
+                        yAxisID: 'y'
+                    },
+                    {
+                        label: 'Revenus (CAD)',
+                        data: services.map(s => s.revenue),
+                        backgroundColor: 'rgba(40, 167, 69, 0.5)',
+                        borderColor: chartColors.success,
+                        borderWidth: 2,
+                        type: 'line',
+                        yAxisID: 'y1'
+                    }
+                ]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'top'
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                        padding: 12,
+                        callbacks: {
+                            label: function(context) {
+                                const service = services[context.dataIndex];
+                                if (context.dataset.label === 'Commandes') {
+                                    return [
+                                        \`Commandes: \${service.orders}\`,
+                                        \`Revenus: \${service.revenue.toLocaleString('fr-CA')} $\`,
+                                        \`Prix moyen: \${service.avg_price} $\`,
+                                        \`Catégorie: \${service.category}\`
+                                    ];
+                                } else {
+                                    return \`Revenus: \${context.parsed.x.toLocaleString('fr-CA')} $\`;
+                                }
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return value.toLocaleString('fr-CA');
+                            }
+                        },
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.05)'
+                        }
+                    },
+                    y: {
+                        grid: {
+                            display: false
+                        }
+                    },
+                    y1: {
+                        position: 'right',
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return value.toLocaleString('fr-CA') + ' $';
+                            }
+                        },
+                        grid: {
+                            drawOnChartArea: false
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        loadUserInfo();
+        loadServicesData();
+    });
     </script>
 </body>
 </html>
