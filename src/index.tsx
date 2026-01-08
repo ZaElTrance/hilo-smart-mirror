@@ -1978,6 +1978,559 @@ app.get('/admin/analytics', (c) => {
   `)
 })
 
+// ==================== ADMIN: SERVICES POPULAIRES ====================
+
+app.get('/admin/services', (c) => {
+  return c.html(`
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services Populaires - Hilo Smart Mirror Admin</title>
+    <link rel="stylesheet" href="/static/admin.css">
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="dashboard-header">
+        <div class="logo-container">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <h2 style="color: #003D7A; margin: 0;">Best Western</h2>
+                <div class="divider"></div>
+                <span class="powered-by">Hilo Smart Mirror Analytics</span>
+            </div>
+        </div>
+        <div class="user-menu">
+            <div class="user-info">
+                <div class="user-name" id="user-name">Marie Leblanc</div>
+                <div class="user-role" id="user-role">Directrice Générale</div>
+            </div>
+            <button class="btn btn-sm btn-secondary" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+                Déconnexion
+            </button>
+        </div>
+    </header>
+    <nav class="sidebar">
+        <ul class="sidebar-nav">
+            <li><a href="/admin/dashboard"><i class="fas fa-home"></i><span>Vue d'ensemble</span></a></li>
+            <li><a href="/admin/roi"><i class="fas fa-dollar-sign"></i><span>ROI & Revenus</span></a></li>
+            <li><a href="/admin/analytics"><i class="fas fa-chart-line"></i><span>Analytics Clients</span></a></li>
+            <li><a href="/admin/services" class="active"><i class="fas fa-concierge-bell"></i><span>Services Populaires</span></a></li>
+            <li><a href="/admin/satisfaction"><i class="fas fa-star"></i><span>Satisfaction Client</span></a></li>
+            <li><a href="/admin/predictions"><i class="fas fa-brain"></i><span>Prédictions & ML</span></a></li>
+            <li><a href="/admin/mirrors"><i class="fas fa-tablet-alt"></i><span>Statut Miroirs</span></a></li>
+            <li><a href="/admin/users"><i class="fas fa-users"></i><span>Utilisateurs</span></a></li>
+            <li><a href="/admin/settings"><i class="fas fa-cog"></i><span>Paramètres</span></a></li>
+        </ul>
+    </nav>
+    <main class="main-content">
+        <h1>Services Populaires</h1>
+        <div class="card">
+            <div class="card-body" style="text-align: center; padding: 48px;">
+                <i class="fas fa-concierge-bell" style="font-size: 72px; color: #003D7A; margin-bottom: 24px;"></i>
+                <div style="font-size: 32px; font-weight: bold; color: #003D7A; margin-bottom: 12px;">Top 10 Services</div>
+                <div style="font-size: 18px; color: #666666;">Données disponibles - En construction</div>
+            </div>
+        </div>
+    </main>
+    <script>
+    function logout() {
+        sessionStorage.removeItem('currentUser');
+        window.location.href = '/login.html';
+    }
+    function loadUserInfo() {
+        const currentUser = sessionStorage.getItem('currentUser');
+        if (!currentUser) {
+            window.location.href = '/login.html';
+            return;
+        }
+        const user = JSON.parse(currentUser);
+        document.getElementById('user-name').textContent = user.full_name;
+        document.getElementById('user-role').textContent = user.position;
+    }
+    document.addEventListener('DOMContentLoaded', loadUserInfo);
+    </script>
+</body>
+</html>
+  `)
+})
+
+// ==================== ADMIN: SATISFACTION CLIENT ====================
+
+app.get('/admin/satisfaction', (c) => {
+  return c.html(`
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Satisfaction Client - Hilo Smart Mirror Admin</title>
+    <link rel="stylesheet" href="/static/admin.css">
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="dashboard-header">
+        <div class="logo-container">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <h2 style="color: #003D7A; margin: 0;">Best Western</h2>
+                <div class="divider"></div>
+                <span class="powered-by">Hilo Smart Mirror Analytics</span>
+            </div>
+        </div>
+        <div class="user-menu">
+            <div class="user-info">
+                <div class="user-name" id="user-name">Marie Leblanc</div>
+                <div class="user-role" id="user-role">Directrice Générale</div>
+            </div>
+            <button class="btn btn-sm btn-secondary" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+                Déconnexion
+            </button>
+        </div>
+    </header>
+    <nav class="sidebar">
+        <ul class="sidebar-nav">
+            <li><a href="/admin/dashboard"><i class="fas fa-home"></i><span>Vue d'ensemble</span></a></li>
+            <li><a href="/admin/roi"><i class="fas fa-dollar-sign"></i><span>ROI & Revenus</span></a></li>
+            <li><a href="/admin/analytics"><i class="fas fa-chart-line"></i><span>Analytics Clients</span></a></li>
+            <li><a href="/admin/services"><i class="fas fa-concierge-bell"></i><span>Services Populaires</span></a></li>
+            <li><a href="/admin/satisfaction" class="active"><i class="fas fa-star"></i><span>Satisfaction Client</span></a></li>
+            <li><a href="/admin/predictions"><i class="fas fa-brain"></i><span>Prédictions & ML</span></a></li>
+            <li><a href="/admin/mirrors"><i class="fas fa-tablet-alt"></i><span>Statut Miroirs</span></a></li>
+            <li><a href="/admin/users"><i class="fas fa-users"></i><span>Utilisateurs</span></a></li>
+            <li><a href="/admin/settings"><i class="fas fa-cog"></i><span>Paramètres</span></a></li>
+        </ul>
+    </nav>
+    <main class="main-content">
+        <h1>Satisfaction Client</h1>
+        <div class="card">
+            <div class="card-body" style="text-align: center; padding: 48px;">
+                <div style="font-size: 72px; font-weight: bold; color: #28A745; margin-bottom: 16px;">4.3/5</div>
+                <div style="font-size: 24px; color: #666666; margin-bottom: 32px;">Satisfaction Moyenne (30 jours)</div>
+                <div class="kpi-grid" style="grid-template-columns: repeat(3, 1fr); max-width: 800px; margin: 0 auto;">
+                    <div>
+                        <div style="font-size: 20px; font-weight: bold; color: #003D7A;">2 910</div>
+                        <div style="font-size: 14px; color: #666666;">Évaluations</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 20px; font-weight: bold; color: #28A745;">+0.2</div>
+                        <div style="font-size: 14px; color: #666666;">vs période précédente</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 20px; font-weight: bold; color: #003D7A;">92%</div>
+                        <div style="font-size: 14px; color: #666666;">Taux de réponse</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script>
+    function logout() {
+        sessionStorage.removeItem('currentUser');
+        window.location.href = '/login.html';
+    }
+    function loadUserInfo() {
+        const currentUser = sessionStorage.getItem('currentUser');
+        if (!currentUser) {
+            window.location.href = '/login.html';
+            return;
+        }
+        const user = JSON.parse(currentUser);
+        document.getElementById('user-name').textContent = user.full_name;
+        document.getElementById('user-role').textContent = user.position;
+    }
+    document.addEventListener('DOMContentLoaded', loadUserInfo);
+    </script>
+</body>
+</html>
+  `)
+})
+
+// ==================== ADMIN: PRÉDICTIONS & ML ====================
+
+app.get('/admin/predictions', (c) => {
+  return c.html(`
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prédictions & ML - Hilo Smart Mirror Admin</title>
+    <link rel="stylesheet" href="/static/admin.css">
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="dashboard-header">
+        <div class="logo-container">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <h2 style="color: #003D7A; margin: 0;">Best Western</h2>
+                <div class="divider"></div>
+                <span class="powered-by">Hilo Smart Mirror Analytics</span>
+            </div>
+        </div>
+        <div class="user-menu">
+            <div class="user-info">
+                <div class="user-name" id="user-name">Marie Leblanc</div>
+                <div class="user-role" id="user-role">Directrice Générale</div>
+            </div>
+            <button class="btn btn-sm btn-secondary" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+                Déconnexion
+            </button>
+        </div>
+    </header>
+    <nav class="sidebar">
+        <ul class="sidebar-nav">
+            <li><a href="/admin/dashboard"><i class="fas fa-home"></i><span>Vue d'ensemble</span></a></li>
+            <li><a href="/admin/roi"><i class="fas fa-dollar-sign"></i><span>ROI & Revenus</span></a></li>
+            <li><a href="/admin/analytics"><i class="fas fa-chart-line"></i><span>Analytics Clients</span></a></li>
+            <li><a href="/admin/services"><i class="fas fa-concierge-bell"></i><span>Services Populaires</span></a></li>
+            <li><a href="/admin/satisfaction"><i class="fas fa-star"></i><span>Satisfaction Client</span></a></li>
+            <li><a href="/admin/predictions" class="active"><i class="fas fa-brain"></i><span>Prédictions & ML</span></a></li>
+            <li><a href="/admin/mirrors"><i class="fas fa-tablet-alt"></i><span>Statut Miroirs</span></a></li>
+            <li><a href="/admin/users"><i class="fas fa-users"></i><span>Utilisateurs</span></a></li>
+            <li><a href="/admin/settings"><i class="fas fa-cog"></i><span>Paramètres</span></a></li>
+        </ul>
+    </nav>
+    <main class="main-content">
+        <h1>Prédictions & Machine Learning</h1>
+        <div class="card">
+            <div class="card-body" style="text-align: center; padding: 48px;">
+                <i class="fas fa-brain" style="font-size: 72px; color: #003D7A; margin-bottom: 24px;"></i>
+                <div style="font-size: 32px; font-weight: bold; color: #003D7A; margin-bottom: 12px;">31 Recommandations ML</div>
+                <div style="font-size: 18px; color: #666666; margin-bottom: 32px;">Potentiel de revenus: +28 500 $ / mois</div>
+                <div class="kpi-grid" style="grid-template-columns: repeat(4, 1fr); max-width: 900px; margin: 0 auto;">
+                    <div>
+                        <div style="font-size: 20px; font-weight: bold; color: #DC3545;">11</div>
+                        <div style="font-size: 14px; color: #666666;">Priorité Haute</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 20px; font-weight: bold; color: #FFA500;">14</div>
+                        <div style="font-size: 14px; color: #666666;">Priorité Moyenne</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 20px; font-weight: bold; color: #666666;">6</div>
+                        <div style="font-size: 14px; color: #666666;">Priorité Basse</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 20px; font-weight: bold; color: #003D7A;">80.5%</div>
+                        <div style="font-size: 14px; color: #666666;">Confiance Moyenne</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script>
+    function logout() {
+        sessionStorage.removeItem('currentUser');
+        window.location.href = '/login.html';
+    }
+    function loadUserInfo() {
+        const currentUser = sessionStorage.getItem('currentUser');
+        if (!currentUser) {
+            window.location.href = '/login.html';
+            return;
+        }
+        const user = JSON.parse(currentUser);
+        document.getElementById('user-name').textContent = user.full_name;
+        document.getElementById('user-role').textContent = user.position;
+    }
+    document.addEventListener('DOMContentLoaded', loadUserInfo);
+    </script>
+</body>
+</html>
+  `)
+})
+
+// ==================== ADMIN: STATUT MIROIRS ====================
+
+app.get('/admin/mirrors', (c) => {
+  return c.html(`
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statut Miroirs - Hilo Smart Mirror Admin</title>
+    <link rel="stylesheet" href="/static/admin.css">
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="dashboard-header">
+        <div class="logo-container">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <h2 style="color: #003D7A; margin: 0;">Best Western</h2>
+                <div class="divider"></div>
+                <span class="powered-by">Hilo Smart Mirror Analytics</span>
+            </div>
+        </div>
+        <div class="user-menu">
+            <div class="user-info">
+                <div class="user-name" id="user-name">Marie Leblanc</div>
+                <div class="user-role" id="user-role">Directrice Générale</div>
+            </div>
+            <button class="btn btn-sm btn-secondary" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+                Déconnexion
+            </button>
+        </div>
+    </header>
+    <nav class="sidebar">
+        <ul class="sidebar-nav">
+            <li><a href="/admin/dashboard"><i class="fas fa-home"></i><span>Vue d'ensemble</span></a></li>
+            <li><a href="/admin/roi"><i class="fas fa-dollar-sign"></i><span>ROI & Revenus</span></a></li>
+            <li><a href="/admin/analytics"><i class="fas fa-chart-line"></i><span>Analytics Clients</span></a></li>
+            <li><a href="/admin/services"><i class="fas fa-concierge-bell"></i><span>Services Populaires</span></a></li>
+            <li><a href="/admin/satisfaction"><i class="fas fa-star"></i><span>Satisfaction Client</span></a></li>
+            <li><a href="/admin/predictions"><i class="fas fa-brain"></i><span>Prédictions & ML</span></a></li>
+            <li><a href="/admin/mirrors" class="active"><i class="fas fa-tablet-alt"></i><span>Statut Miroirs</span></a></li>
+            <li><a href="/admin/users"><i class="fas fa-users"></i><span>Utilisateurs</span></a></li>
+            <li><a href="/admin/settings"><i class="fas fa-cog"></i><span>Paramètres</span></a></li>
+        </ul>
+    </nav>
+    <main class="main-content">
+        <h1>Statut des Miroirs (Temps Réel)</h1>
+        <div class="kpi-grid" style="grid-template-columns: repeat(3, 1fr);">
+            <div style="text-align: center; padding: 32px; background: #E8F5E9; border-radius: 8px;">
+                <div style="font-size: 56px; color: #28A745; margin-bottom: 16px;"><i class="fas fa-circle"></i></div>
+                <div style="font-size: 42px; font-weight: bold; color: #003D7A; margin-bottom: 8px;">97</div>
+                <div style="font-size: 18px; color: #666666; margin-bottom: 4px;">Actifs</div>
+                <div style="font-size: 16px; font-weight: 600; color: #28A745;">65% du parc</div>
+            </div>
+            <div style="text-align: center; padding: 32px; background: #F5F5F5; border-radius: 8px;">
+                <div style="font-size: 56px; color: #666666; margin-bottom: 16px;"><i class="fas fa-circle"></i></div>
+                <div style="font-size: 42px; font-weight: bold; color: #003D7A; margin-bottom: 8px;">50</div>
+                <div style="font-size: 18px; color: #666666; margin-bottom: 4px;">Inactifs</div>
+                <div style="font-size: 16px; font-weight: 600; color: #666666;">33% du parc</div>
+            </div>
+            <div style="text-align: center; padding: 32px; background: #FFF3E0; border-radius: 8px;">
+                <div style="font-size: 56px; color: #FFA500; margin-bottom: 16px;"><i class="fas fa-circle"></i></div>
+                <div style="font-size: 42px; font-weight: bold; color: #003D7A; margin-bottom: 8px;">3</div>
+                <div style="font-size: 18px; color: #666666; margin-bottom: 4px;">Maintenance</div>
+                <div style="font-size: 16px; font-weight: 600; color: #FFA500;">2% du parc</div>
+            </div>
+        </div>
+        <div class="card" style="margin-top: 24px;">
+            <div class="card-header">
+                <h2 class="card-title"><i class="fas fa-list"></i> 150 Miroirs Total</h2>
+                <a href="#" class="btn btn-sm btn-primary">Voir Liste Complète</a>
+            </div>
+            <div class="card-body" style="text-align: center; padding: 32px;">
+                <div style="font-size: 16px; color: #666666;">Données disponibles dans mirrors.json (150 entrées)</div>
+            </div>
+        </div>
+    </main>
+    <script>
+    function logout() {
+        sessionStorage.removeItem('currentUser');
+        window.location.href = '/login.html';
+    }
+    function loadUserInfo() {
+        const currentUser = sessionStorage.getItem('currentUser');
+        if (!currentUser) {
+            window.location.href = '/login.html';
+            return;
+        }
+        const user = JSON.parse(currentUser);
+        document.getElementById('user-name').textContent = user.full_name;
+        document.getElementById('user-role').textContent = user.position;
+    }
+    document.addEventListener('DOMContentLoaded', loadUserInfo);
+    </script>
+</body>
+</html>
+  `)
+})
+
+// ==================== ADMIN: UTILISATEURS ====================
+
+app.get('/admin/users', (c) => {
+  return c.html(`
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Utilisateurs - Hilo Smart Mirror Admin</title>
+    <link rel="stylesheet" href="/static/admin.css">
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="dashboard-header">
+        <div class="logo-container">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <h2 style="color: #003D7A; margin: 0;">Best Western</h2>
+                <div class="divider"></div>
+                <span class="powered-by">Hilo Smart Mirror Analytics</span>
+            </div>
+        </div>
+        <div class="user-menu">
+            <div class="user-info">
+                <div class="user-name" id="user-name">Marie Leblanc</div>
+                <div class="user-role" id="user-role">Directrice Générale</div>
+            </div>
+            <button class="btn btn-sm btn-secondary" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+                Déconnexion
+            </button>
+        </div>
+    </header>
+    <nav class="sidebar">
+        <ul class="sidebar-nav">
+            <li><a href="/admin/dashboard"><i class="fas fa-home"></i><span>Vue d'ensemble</span></a></li>
+            <li><a href="/admin/roi"><i class="fas fa-dollar-sign"></i><span>ROI & Revenus</span></a></li>
+            <li><a href="/admin/analytics"><i class="fas fa-chart-line"></i><span>Analytics Clients</span></a></li>
+            <li><a href="/admin/services"><i class="fas fa-concierge-bell"></i><span>Services Populaires</span></a></li>
+            <li><a href="/admin/satisfaction"><i class="fas fa-star"></i><span>Satisfaction Client</span></a></li>
+            <li><a href="/admin/predictions"><i class="fas fa-brain"></i><span>Prédictions & ML</span></a></li>
+            <li><a href="/admin/mirrors"><i class="fas fa-tablet-alt"></i><span>Statut Miroirs</span></a></li>
+            <li><a href="/admin/users" class="active"><i class="fas fa-users"></i><span>Utilisateurs</span></a></li>
+            <li><a href="/admin/settings"><i class="fas fa-cog"></i><span>Paramètres</span></a></li>
+        </ul>
+    </nav>
+    <main class="main-content">
+        <h1>Gestion des Utilisateurs Admin</h1>
+        <div class="card">
+            <div class="card-body" style="text-align: center; padding: 48px;">
+                <i class="fas fa-users" style="font-size: 72px; color: #003D7A; margin-bottom: 24px;"></i>
+                <div style="font-size: 32px; font-weight: bold; color: #003D7A; margin-bottom: 12px;">8 Utilisateurs Admin</div>
+                <div style="font-size: 18px; color: #666666; margin-bottom: 32px;">Accès au dashboard administrateur</div>
+                <div class="kpi-grid" style="grid-template-columns: repeat(4, 1fr); max-width: 800px; margin: 0 auto;">
+                    <div>
+                        <div style="font-size: 20px; font-weight: bold; color: #003D7A;">1</div>
+                        <div style="font-size: 14px; color: #666666;">Super Admin</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 20px; font-weight: bold; color: #003D7A;">3</div>
+                        <div style="font-size: 14px; color: #666666;">Admin</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 20px; font-weight: bold; color: #003D7A;">4</div>
+                        <div style="font-size: 14px; color: #666666;">Manager</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 20px; font-weight: bold; color: #28A745;">7</div>
+                        <div style="font-size: 14px; color: #666666;">Actifs</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script>
+    function logout() {
+        sessionStorage.removeItem('currentUser');
+        window.location.href = '/login.html';
+    }
+    function loadUserInfo() {
+        const currentUser = sessionStorage.getItem('currentUser');
+        if (!currentUser) {
+            window.location.href = '/login.html';
+            return;
+        }
+        const user = JSON.parse(currentUser);
+        document.getElementById('user-name').textContent = user.full_name;
+        document.getElementById('user-role').textContent = user.position;
+    }
+    document.addEventListener('DOMContentLoaded', loadUserInfo);
+    </script>
+</body>
+</html>
+  `)
+})
+
+// ==================== ADMIN: PARAMÈTRES ====================
+
+app.get('/admin/settings', (c) => {
+  return c.html(`
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paramètres - Hilo Smart Mirror Admin</title>
+    <link rel="stylesheet" href="/static/admin.css">
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="dashboard-header">
+        <div class="logo-container">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <h2 style="color: #003D7A; margin: 0;">Best Western</h2>
+                <div class="divider"></div>
+                <span class="powered-by">Hilo Smart Mirror Analytics</span>
+            </div>
+        </div>
+        <div class="user-menu">
+            <div class="user-info">
+                <div class="user-name" id="user-name">Marie Leblanc</div>
+                <div class="user-role" id="user-role">Directrice Générale</div>
+            </div>
+            <button class="btn btn-sm btn-secondary" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+                Déconnexion
+            </button>
+        </div>
+    </header>
+    <nav class="sidebar">
+        <ul class="sidebar-nav">
+            <li><a href="/admin/dashboard"><i class="fas fa-home"></i><span>Vue d'ensemble</span></a></li>
+            <li><a href="/admin/roi"><i class="fas fa-dollar-sign"></i><span>ROI & Revenus</span></a></li>
+            <li><a href="/admin/analytics"><i class="fas fa-chart-line"></i><span>Analytics Clients</span></a></li>
+            <li><a href="/admin/services"><i class="fas fa-concierge-bell"></i><span>Services Populaires</span></a></li>
+            <li><a href="/admin/satisfaction"><i class="fas fa-star"></i><span>Satisfaction Client</span></a></li>
+            <li><a href="/admin/predictions"><i class="fas fa-brain"></i><span>Prédictions & ML</span></a></li>
+            <li><a href="/admin/mirrors"><i class="fas fa-tablet-alt"></i><span>Statut Miroirs</span></a></li>
+            <li><a href="/admin/users"><i class="fas fa-users"></i><span>Utilisateurs</span></a></li>
+            <li><a href="/admin/settings" class="active"><i class="fas fa-cog"></i><span>Paramètres</span></a></li>
+        </ul>
+    </nav>
+    <main class="main-content">
+        <h1>Paramètres Système</h1>
+        <div class="card">
+            <div class="card-body" style="text-align: center; padding: 48px;">
+                <i class="fas fa-cog" style="font-size: 72px; color: #003D7A; margin-bottom: 24px;"></i>
+                <div style="font-size: 32px; font-weight: bold; color: #003D7A; margin-bottom: 12px;">Configuration Système</div>
+                <div style="font-size: 18px; color: #666666; margin-bottom: 32px;">Gestion des paramètres globaux</div>
+                <div class="kpi-grid" style="grid-template-columns: repeat(3, 1fr); max-width: 700px; margin: 0 auto;">
+                    <div>
+                        <div style="font-size: 20px; font-weight: bold; color: #003D7A;">v2.4.1</div>
+                        <div style="font-size: 14px; color: #666666;">Version Firmware</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 20px; font-weight: bold; color: #28A745;">99.8%</div>
+                        <div style="font-size: 14px; color: #666666;">Uptime</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 20px; font-weight: bold; color: #003D7A;">150</div>
+                        <div style="font-size: 14px; color: #666666;">Devices Connectés</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script>
+    function logout() {
+        sessionStorage.removeItem('currentUser');
+        window.location.href = '/login.html';
+    }
+    function loadUserInfo() {
+        const currentUser = sessionStorage.getItem('currentUser');
+        if (!currentUser) {
+            window.location.href = '/login.html';
+            return;
+        }
+        const user = JSON.parse(currentUser);
+        document.getElementById('user-name').textContent = user.full_name;
+        document.getElementById('user-role').textContent = user.position;
+    }
+    document.addEventListener('DOMContentLoaded', loadUserInfo);
+    </script>
+</body>
+</html>
+  `)
+})
+
 // Helper function
 function getTimeOfDay() {
   const hour = new Date().getHours()
