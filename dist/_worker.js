@@ -1,26 +1,26 @@
-var bt=Object.defineProperty;var Le=e=>{throw TypeError(e)};var xt=(e,t,s)=>t in e?bt(e,t,{enumerable:!0,configurable:!0,writable:!0,value:s}):e[t]=s;var h=(e,t,s)=>xt(e,typeof t!="symbol"?t+"":t,s),Me=(e,t,s)=>t.has(e)||Le("Cannot "+s);var o=(e,t,s)=>(Me(e,t,"read from private field"),s?s.call(e):t.get(e)),m=(e,t,s)=>t.has(e)?Le("Cannot add the same private member more than once"):t instanceof WeakSet?t.add(e):t.set(e,s),f=(e,t,s,i)=>(Me(e,t,"write to private field"),i?i.call(e,s):t.set(e,s),s),g=(e,t,s)=>(Me(e,t,"access private method"),s);var $e=(e,t,s,i)=>({set _(r){f(e,t,r,s)},get _(){return o(e,t,i)}});var He=(e,t,s)=>(i,r)=>{let a=-1;return n(0);async function n(c){if(c<=a)throw new Error("next() called multiple times");a=c;let d,l=!1,p;if(e[c]?(p=e[c][0][0],i.req.routeIndex=c):p=c===e.length&&r||void 0,p)try{d=await p(i,()=>n(c+1))}catch(u){if(u instanceof Error&&t)i.error=u,d=await t(u,i),l=!0;else throw u}else i.finalized===!1&&s&&(d=await s(i));return d&&(i.finalized===!1||l)&&(i.res=d),i}},wt=Symbol(),Ct=async(e,t=Object.create(null))=>{const{all:s=!1,dot:i=!1}=t,a=(e instanceof it?e.raw.headers:e.headers).get("Content-Type");return a!=null&&a.startsWith("multipart/form-data")||a!=null&&a.startsWith("application/x-www-form-urlencoded")?Et(e,{all:s,dot:i}):{}};async function Et(e,t){const s=await e.formData();return s?St(s,t):{}}function St(e,t){const s=Object.create(null);return e.forEach((i,r)=>{t.all||r.endsWith("[]")?At(s,r,i):s[r]=i}),t.dot&&Object.entries(s).forEach(([i,r])=>{i.includes(".")&&(Dt(s,i,r),delete s[i])}),s}var At=(e,t,s)=>{e[t]!==void 0?Array.isArray(e[t])?e[t].push(s):e[t]=[e[t],s]:t.endsWith("[]")?e[t]=[s]:e[t]=s},Dt=(e,t,s)=>{let i=e;const r=t.split(".");r.forEach((a,n)=>{n===r.length-1?i[a]=s:((!i[a]||typeof i[a]!="object"||Array.isArray(i[a])||i[a]instanceof File)&&(i[a]=Object.create(null)),i=i[a])})},Xe=e=>{const t=e.split("/");return t[0]===""&&t.shift(),t},Rt=e=>{const{groups:t,path:s}=It(e),i=Xe(s);return kt(i,t)},It=e=>{const t=[];return e=e.replace(/\{[^}]+\}/g,(s,i)=>{const r=`@${i}`;return t.push([r,s]),r}),{groups:t,path:e}},kt=(e,t)=>{for(let s=t.length-1;s>=0;s--){const[i]=t[s];for(let r=e.length-1;r>=0;r--)if(e[r].includes(i)){e[r]=e[r].replace(i,t[s][1]);break}}return e},Ae={},Ft=(e,t)=>{if(e==="*")return"*";const s=e.match(/^\:([^\{\}]+)(?:\{(.+)\})?$/);if(s){const i=`${e}#${t}`;return Ae[i]||(s[2]?Ae[i]=t&&t[0]!==":"&&t[0]!=="*"?[i,s[1],new RegExp(`^${s[2]}(?=/${t})`)]:[e,s[1],new RegExp(`^${s[2]}$`)]:Ae[i]=[e,s[1],!0]),Ae[i]}return null},Be=(e,t)=>{try{return t(e)}catch{return e.replace(/(?:%[0-9A-Fa-f]{2})+/g,s=>{try{return t(s)}catch{return s}})}},jt=e=>Be(e,decodeURI),Qe=e=>{const t=e.url,s=t.indexOf("/",t.indexOf(":")+4);let i=s;for(;i<t.length;i++){const r=t.charCodeAt(i);if(r===37){const a=t.indexOf("?",i),n=t.slice(s,a===-1?void 0:a);return jt(n.includes("%25")?n.replace(/%25/g,"%2525"):n)}else if(r===63)break}return t.slice(s,i)},Ot=e=>{const t=Qe(e);return t.length>1&&t.at(-1)==="/"?t.slice(0,-1):t},ie=(e,t,...s)=>(s.length&&(t=ie(t,...s)),`${(e==null?void 0:e[0])==="/"?"":"/"}${e}${t==="/"?"":`${(e==null?void 0:e.at(-1))==="/"?"":"/"}${(t==null?void 0:t[0])==="/"?t.slice(1):t}`}`),et=e=>{if(e.charCodeAt(e.length-1)!==63||!e.includes(":"))return null;const t=e.split("/"),s=[];let i="";return t.forEach(r=>{if(r!==""&&!/\:/.test(r))i+="/"+r;else if(/\:/.test(r))if(/\?/.test(r)){s.length===0&&i===""?s.push("/"):s.push(i);const a=r.replace("?","");i+="/"+a,s.push(i)}else i+="/"+r}),s.filter((r,a,n)=>n.indexOf(r)===a)},Te=e=>/[%+]/.test(e)?(e.indexOf("+")!==-1&&(e=e.replace(/\+/g," ")),e.indexOf("%")!==-1?Be(e,st):e):e,tt=(e,t,s)=>{let i;if(!s&&t&&!/[%+]/.test(t)){let n=e.indexOf("?",8);if(n===-1)return;for(e.startsWith(t,n+1)||(n=e.indexOf(`&${t}`,n+1));n!==-1;){const c=e.charCodeAt(n+t.length+1);if(c===61){const d=n+t.length+2,l=e.indexOf("&",d);return Te(e.slice(d,l===-1?void 0:l))}else if(c==38||isNaN(c))return"";n=e.indexOf(`&${t}`,n+1)}if(i=/[%+]/.test(e),!i)return}const r={};i??(i=/[%+]/.test(e));let a=e.indexOf("?",8);for(;a!==-1;){const n=e.indexOf("&",a+1);let c=e.indexOf("=",a);c>n&&n!==-1&&(c=-1);let d=e.slice(a+1,c===-1?n===-1?void 0:n:c);if(i&&(d=Te(d)),a=n,d==="")continue;let l;c===-1?l="":(l=e.slice(c+1,n===-1?void 0:n),i&&(l=Te(l))),s?(r[d]&&Array.isArray(r[d])||(r[d]=[]),r[d].push(l)):r[d]??(r[d]=l)}return t?r[t]:r},Mt=tt,Tt=(e,t)=>tt(e,t,!0),st=decodeURIComponent,Ue=e=>Be(e,st),ne,I,L,rt,at,_e,U,We,it=(We=class{constructor(e,t="/",s=[[]]){m(this,L);h(this,"raw");m(this,ne);m(this,I);h(this,"routeIndex",0);h(this,"path");h(this,"bodyCache",{});m(this,U,e=>{const{bodyCache:t,raw:s}=this,i=t[e];if(i)return i;const r=Object.keys(t)[0];return r?t[r].then(a=>(r==="json"&&(a=JSON.stringify(a)),new Response(a)[e]())):t[e]=s[e]()});this.raw=e,this.path=t,f(this,I,s),f(this,ne,{})}param(e){return e?g(this,L,rt).call(this,e):g(this,L,at).call(this)}query(e){return Mt(this.url,e)}queries(e){return Tt(this.url,e)}header(e){if(e)return this.raw.headers.get(e)??void 0;const t={};return this.raw.headers.forEach((s,i)=>{t[i]=s}),t}async parseBody(e){var t;return(t=this.bodyCache).parsedBody??(t.parsedBody=await Ct(this,e))}json(){return o(this,U).call(this,"text").then(e=>JSON.parse(e))}text(){return o(this,U).call(this,"text")}arrayBuffer(){return o(this,U).call(this,"arrayBuffer")}blob(){return o(this,U).call(this,"blob")}formData(){return o(this,U).call(this,"formData")}addValidatedData(e,t){o(this,ne)[e]=t}valid(e){return o(this,ne)[e]}get url(){return this.raw.url}get method(){return this.raw.method}get[wt](){return o(this,I)}get matchedRoutes(){return o(this,I)[0].map(([[,e]])=>e)}get routePath(){return o(this,I)[0].map(([[,e]])=>e)[this.routeIndex].path}},ne=new WeakMap,I=new WeakMap,L=new WeakSet,rt=function(e){const t=o(this,I)[0][this.routeIndex][1][e],s=g(this,L,_e).call(this,t);return s&&/\%/.test(s)?Ue(s):s},at=function(){const e={},t=Object.keys(o(this,I)[0][this.routeIndex][1]);for(const s of t){const i=g(this,L,_e).call(this,o(this,I)[0][this.routeIndex][1][s]);i!==void 0&&(e[s]=/\%/.test(i)?Ue(i):i)}return e},_e=function(e){return o(this,I)[1]?o(this,I)[1][e]:e},U=new WeakMap,We),Pt={Stringify:1},nt=async(e,t,s,i,r)=>{typeof e=="object"&&!(e instanceof String)&&(e instanceof Promise||(e=e.toString()),e instanceof Promise&&(e=await e));const a=e.callbacks;return a!=null&&a.length?(r?r[0]+=e:r=[e],Promise.all(a.map(c=>c({phase:t,buffer:r,context:i}))).then(c=>Promise.all(c.filter(Boolean).map(d=>nt(d,t,!1,i,r))).then(()=>r[0]))):Promise.resolve(e)},_t="text/plain; charset=UTF-8",Pe=(e,t)=>({"Content-Type":e,...t}),ge,ye,P,oe,_,R,be,le,de,J,xe,we,N,re,Ve,Bt=(Ve=class{constructor(e,t){m(this,N);m(this,ge);m(this,ye);h(this,"env",{});m(this,P);h(this,"finalized",!1);h(this,"error");m(this,oe);m(this,_);m(this,R);m(this,be);m(this,le);m(this,de);m(this,J);m(this,xe);m(this,we);h(this,"render",(...e)=>(o(this,le)??f(this,le,t=>this.html(t)),o(this,le).call(this,...e)));h(this,"setLayout",e=>f(this,be,e));h(this,"getLayout",()=>o(this,be));h(this,"setRenderer",e=>{f(this,le,e)});h(this,"header",(e,t,s)=>{this.finalized&&f(this,R,new Response(o(this,R).body,o(this,R)));const i=o(this,R)?o(this,R).headers:o(this,J)??f(this,J,new Headers);t===void 0?i.delete(e):s!=null&&s.append?i.append(e,t):i.set(e,t)});h(this,"status",e=>{f(this,oe,e)});h(this,"set",(e,t)=>{o(this,P)??f(this,P,new Map),o(this,P).set(e,t)});h(this,"get",e=>o(this,P)?o(this,P).get(e):void 0);h(this,"newResponse",(...e)=>g(this,N,re).call(this,...e));h(this,"body",(e,t,s)=>g(this,N,re).call(this,e,t,s));h(this,"text",(e,t,s)=>!o(this,J)&&!o(this,oe)&&!t&&!s&&!this.finalized?new Response(e):g(this,N,re).call(this,e,t,Pe(_t,s)));h(this,"json",(e,t,s)=>g(this,N,re).call(this,JSON.stringify(e),t,Pe("application/json",s)));h(this,"html",(e,t,s)=>{const i=r=>g(this,N,re).call(this,r,t,Pe("text/html; charset=UTF-8",s));return typeof e=="object"?nt(e,Pt.Stringify,!1,{}).then(i):i(e)});h(this,"redirect",(e,t)=>{const s=String(e);return this.header("Location",/[^\x00-\xFF]/.test(s)?encodeURI(s):s),this.newResponse(null,t??302)});h(this,"notFound",()=>(o(this,de)??f(this,de,()=>new Response),o(this,de).call(this,this)));f(this,ge,e),t&&(f(this,_,t.executionCtx),this.env=t.env,f(this,de,t.notFoundHandler),f(this,we,t.path),f(this,xe,t.matchResult))}get req(){return o(this,ye)??f(this,ye,new it(o(this,ge),o(this,we),o(this,xe))),o(this,ye)}get event(){if(o(this,_)&&"respondWith"in o(this,_))return o(this,_);throw Error("This context has no FetchEvent")}get executionCtx(){if(o(this,_))return o(this,_);throw Error("This context has no ExecutionContext")}get res(){return o(this,R)||f(this,R,new Response(null,{headers:o(this,J)??f(this,J,new Headers)}))}set res(e){if(o(this,R)&&e){e=new Response(e.body,e);for(const[t,s]of o(this,R).headers.entries())if(t!=="content-type")if(t==="set-cookie"){const i=o(this,R).headers.getSetCookie();e.headers.delete("set-cookie");for(const r of i)e.headers.append("set-cookie",r)}else e.headers.set(t,s)}f(this,R,e),this.finalized=!0}get var(){return o(this,P)?Object.fromEntries(o(this,P)):{}}},ge=new WeakMap,ye=new WeakMap,P=new WeakMap,oe=new WeakMap,_=new WeakMap,R=new WeakMap,be=new WeakMap,le=new WeakMap,de=new WeakMap,J=new WeakMap,xe=new WeakMap,we=new WeakMap,N=new WeakSet,re=function(e,t,s){const i=o(this,R)?new Headers(o(this,R).headers):o(this,J)??new Headers;if(typeof t=="object"&&"headers"in t){const a=t.headers instanceof Headers?t.headers:new Headers(t.headers);for(const[n,c]of a)n.toLowerCase()==="set-cookie"?i.append(n,c):i.set(n,c)}if(s)for(const[a,n]of Object.entries(s))if(typeof n=="string")i.set(a,n);else{i.delete(a);for(const c of n)i.append(a,c)}const r=typeof t=="number"?t:(t==null?void 0:t.status)??o(this,oe);return new Response(e,{status:r,headers:i})},Ve),w="ALL",zt="all",Lt=["get","post","put","delete","options","patch"],ot="Can not add a route since the matcher is already built.",lt=class extends Error{},$t="__COMPOSED_HANDLER",Ht=e=>e.text("404 Not Found",404),Ne=(e,t)=>{if("getResponse"in e){const s=e.getResponse();return t.newResponse(s.body,s)}return console.error(e),t.text("Internal Server Error",500)},k,C,dt,F,K,De,Re,ce,Ut=(ce=class{constructor(t={}){m(this,C);h(this,"get");h(this,"post");h(this,"put");h(this,"delete");h(this,"options");h(this,"patch");h(this,"all");h(this,"on");h(this,"use");h(this,"router");h(this,"getPath");h(this,"_basePath","/");m(this,k,"/");h(this,"routes",[]);m(this,F,Ht);h(this,"errorHandler",Ne);h(this,"onError",t=>(this.errorHandler=t,this));h(this,"notFound",t=>(f(this,F,t),this));h(this,"fetch",(t,...s)=>g(this,C,Re).call(this,t,s[1],s[0],t.method));h(this,"request",(t,s,i,r)=>t instanceof Request?this.fetch(s?new Request(t,s):t,i,r):(t=t.toString(),this.fetch(new Request(/^https?:\/\//.test(t)?t:`http://localhost${ie("/",t)}`,s),i,r)));h(this,"fire",()=>{addEventListener("fetch",t=>{t.respondWith(g(this,C,Re).call(this,t.request,t,void 0,t.request.method))})});[...Lt,zt].forEach(a=>{this[a]=(n,...c)=>(typeof n=="string"?f(this,k,n):g(this,C,K).call(this,a,o(this,k),n),c.forEach(d=>{g(this,C,K).call(this,a,o(this,k),d)}),this)}),this.on=(a,n,...c)=>{for(const d of[n].flat()){f(this,k,d);for(const l of[a].flat())c.map(p=>{g(this,C,K).call(this,l.toUpperCase(),o(this,k),p)})}return this},this.use=(a,...n)=>(typeof a=="string"?f(this,k,a):(f(this,k,"*"),n.unshift(a)),n.forEach(c=>{g(this,C,K).call(this,w,o(this,k),c)}),this);const{strict:i,...r}=t;Object.assign(this,r),this.getPath=i??!0?t.getPath??Qe:Ot}route(t,s){const i=this.basePath(t);return s.routes.map(r=>{var n;let a;s.errorHandler===Ne?a=r.handler:(a=async(c,d)=>(await He([],s.errorHandler)(c,()=>r.handler(c,d))).res,a[$t]=r.handler),g(n=i,C,K).call(n,r.method,r.path,a)}),this}basePath(t){const s=g(this,C,dt).call(this);return s._basePath=ie(this._basePath,t),s}mount(t,s,i){let r,a;i&&(typeof i=="function"?a=i:(a=i.optionHandler,i.replaceRequest===!1?r=d=>d:r=i.replaceRequest));const n=a?d=>{const l=a(d);return Array.isArray(l)?l:[l]}:d=>{let l;try{l=d.executionCtx}catch{}return[d.env,l]};r||(r=(()=>{const d=ie(this._basePath,t),l=d==="/"?0:d.length;return p=>{const u=new URL(p.url);return u.pathname=u.pathname.slice(l)||"/",new Request(u,p)}})());const c=async(d,l)=>{const p=await s(r(d.req.raw),...n(d));if(p)return p;await l()};return g(this,C,K).call(this,w,ie(t,"*"),c),this}},k=new WeakMap,C=new WeakSet,dt=function(){const t=new ce({router:this.router,getPath:this.getPath});return t.errorHandler=this.errorHandler,f(t,F,o(this,F)),t.routes=this.routes,t},F=new WeakMap,K=function(t,s,i){t=t.toUpperCase(),s=ie(this._basePath,s);const r={basePath:this._basePath,path:s,method:t,handler:i};this.router.add(t,s,[i,r]),this.routes.push(r)},De=function(t,s){if(t instanceof Error)return this.errorHandler(t,s);throw t},Re=function(t,s,i,r){if(r==="HEAD")return(async()=>new Response(null,await g(this,C,Re).call(this,t,s,i,"GET")))();const a=this.getPath(t,{env:i}),n=this.router.match(r,a),c=new Bt(t,{path:a,matchResult:n,env:i,executionCtx:s,notFoundHandler:o(this,F)});if(n[0].length===1){let l;try{l=n[0][0][0][0](c,async()=>{c.res=await o(this,F).call(this,c)})}catch(p){return g(this,C,De).call(this,p,c)}return l instanceof Promise?l.then(p=>p||(c.finalized?c.res:o(this,F).call(this,c))).catch(p=>g(this,C,De).call(this,p,c)):l??o(this,F).call(this,c)}const d=He(n[0],this.errorHandler,o(this,F));return(async()=>{try{const l=await d(c);if(!l.finalized)throw new Error("Context is not finalized. Did you forget to return a Response object or `await next()`?");return l.res}catch(l){return g(this,C,De).call(this,l,c)}})()},ce),ct=[];function Nt(e,t){const s=this.buildAllMatchers(),i=((r,a)=>{const n=s[r]||s[w],c=n[2][a];if(c)return c;const d=a.match(n[0]);if(!d)return[[],ct];const l=d.indexOf("",1);return[n[1][l],d]});return this.match=i,i(e,t)}var ke="[^/]+",me=".*",ve="(?:|/.*)",ae=Symbol(),qt=new Set(".\\+*[^]$()");function Gt(e,t){return e.length===1?t.length===1?e<t?-1:1:-1:t.length===1||e===me||e===ve?1:t===me||t===ve?-1:e===ke?1:t===ke?-1:e.length===t.length?e<t?-1:1:t.length-e.length}var Z,X,j,te,Wt=(te=class{constructor(){m(this,Z);m(this,X);m(this,j,Object.create(null))}insert(t,s,i,r,a){if(t.length===0){if(o(this,Z)!==void 0)throw ae;if(a)return;f(this,Z,s);return}const[n,...c]=t,d=n==="*"?c.length===0?["","",me]:["","",ke]:n==="/*"?["","",ve]:n.match(/^\:([^\{\}]+)(?:\{(.+)\})?$/);let l;if(d){const p=d[1];let u=d[2]||ke;if(p&&d[2]&&(u===".*"||(u=u.replace(/^\((?!\?:)(?=[^)]+\)$)/,"(?:"),/\((?!\?:)/.test(u))))throw ae;if(l=o(this,j)[u],!l){if(Object.keys(o(this,j)).some(v=>v!==me&&v!==ve))throw ae;if(a)return;l=o(this,j)[u]=new te,p!==""&&f(l,X,r.varIndex++)}!a&&p!==""&&i.push([p,o(l,X)])}else if(l=o(this,j)[n],!l){if(Object.keys(o(this,j)).some(p=>p.length>1&&p!==me&&p!==ve))throw ae;if(a)return;l=o(this,j)[n]=new te}l.insert(c,s,i,r,a)}buildRegExpStr(){const s=Object.keys(o(this,j)).sort(Gt).map(i=>{const r=o(this,j)[i];return(typeof o(r,X)=="number"?`(${i})@${o(r,X)}`:qt.has(i)?`\\${i}`:i)+r.buildRegExpStr()});return typeof o(this,Z)=="number"&&s.unshift(`#${o(this,Z)}`),s.length===0?"":s.length===1?s[0]:"(?:"+s.join("|")+")"}},Z=new WeakMap,X=new WeakMap,j=new WeakMap,te),Fe,Ce,Ke,Vt=(Ke=class{constructor(){m(this,Fe,{varIndex:0});m(this,Ce,new Wt)}insert(e,t,s){const i=[],r=[];for(let n=0;;){let c=!1;if(e=e.replace(/\{[^}]+\}/g,d=>{const l=`@\\${n}`;return r[n]=[l,d],n++,c=!0,l}),!c)break}const a=e.match(/(?::[^\/]+)|(?:\/\*$)|./g)||[];for(let n=r.length-1;n>=0;n--){const[c]=r[n];for(let d=a.length-1;d>=0;d--)if(a[d].indexOf(c)!==-1){a[d]=a[d].replace(c,r[n][1]);break}}return o(this,Ce).insert(a,t,i,o(this,Fe),s),i}buildRegExp(){let e=o(this,Ce).buildRegExpStr();if(e==="")return[/^$/,[],[]];let t=0;const s=[],i=[];return e=e.replace(/#(\d+)|@(\d+)|\.\*\$/g,(r,a,n)=>a!==void 0?(s[++t]=Number(a),"$()"):(n!==void 0&&(i[Number(n)]=++t),"")),[new RegExp(`^${e}`),s,i]}},Fe=new WeakMap,Ce=new WeakMap,Ke),Kt=[/^$/,[],Object.create(null)],Ie=Object.create(null);function pt(e){return Ie[e]??(Ie[e]=new RegExp(e==="*"?"":`^${e.replace(/\/\*$|([.\\+*[^\]$()])/g,(t,s)=>s?`\\${s}`:"(?:|/.*)")}$`))}function Yt(){Ie=Object.create(null)}function Jt(e){var l;const t=new Vt,s=[];if(e.length===0)return Kt;const i=e.map(p=>[!/\*|\/:/.test(p[0]),...p]).sort(([p,u],[v,b])=>p?1:v?-1:u.length-b.length),r=Object.create(null);for(let p=0,u=-1,v=i.length;p<v;p++){const[b,E,O]=i[p];b?r[E]=[O.map(([S])=>[S,Object.create(null)]),ct]:u++;let y;try{y=t.insert(E,u,b)}catch(S){throw S===ae?new lt(E):S}b||(s[u]=O.map(([S,$])=>{const Ee=Object.create(null);for($-=1;$>=0;$--){const[Se,M]=y[$];Ee[Se]=M}return[S,Ee]}))}const[a,n,c]=t.buildRegExp();for(let p=0,u=s.length;p<u;p++)for(let v=0,b=s[p].length;v<b;v++){const E=(l=s[p][v])==null?void 0:l[1];if(!E)continue;const O=Object.keys(E);for(let y=0,S=O.length;y<S;y++)E[O[y]]=c[E[O[y]]]}const d=[];for(const p in n)d[p]=s[n[p]];return[a,d,r]}function se(e,t){if(e){for(const s of Object.keys(e).sort((i,r)=>r.length-i.length))if(pt(s).test(t))return[...e[s]]}}var q,G,je,ut,Ye,Zt=(Ye=class{constructor(){m(this,je);h(this,"name","RegExpRouter");m(this,q);m(this,G);h(this,"match",Nt);f(this,q,{[w]:Object.create(null)}),f(this,G,{[w]:Object.create(null)})}add(e,t,s){var c;const i=o(this,q),r=o(this,G);if(!i||!r)throw new Error(ot);i[e]||[i,r].forEach(d=>{d[e]=Object.create(null),Object.keys(d[w]).forEach(l=>{d[e][l]=[...d[w][l]]})}),t==="/*"&&(t="*");const a=(t.match(/\/:/g)||[]).length;if(/\*$/.test(t)){const d=pt(t);e===w?Object.keys(i).forEach(l=>{var p;(p=i[l])[t]||(p[t]=se(i[l],t)||se(i[w],t)||[])}):(c=i[e])[t]||(c[t]=se(i[e],t)||se(i[w],t)||[]),Object.keys(i).forEach(l=>{(e===w||e===l)&&Object.keys(i[l]).forEach(p=>{d.test(p)&&i[l][p].push([s,a])})}),Object.keys(r).forEach(l=>{(e===w||e===l)&&Object.keys(r[l]).forEach(p=>d.test(p)&&r[l][p].push([s,a]))});return}const n=et(t)||[t];for(let d=0,l=n.length;d<l;d++){const p=n[d];Object.keys(r).forEach(u=>{var v;(e===w||e===u)&&((v=r[u])[p]||(v[p]=[...se(i[u],p)||se(i[w],p)||[]]),r[u][p].push([s,a-l+d+1]))})}}buildAllMatchers(){const e=Object.create(null);return Object.keys(o(this,G)).concat(Object.keys(o(this,q))).forEach(t=>{e[t]||(e[t]=g(this,je,ut).call(this,t))}),f(this,q,f(this,G,void 0)),Yt(),e}},q=new WeakMap,G=new WeakMap,je=new WeakSet,ut=function(e){const t=[];let s=e===w;return[o(this,q),o(this,G)].forEach(i=>{const r=i[e]?Object.keys(i[e]).map(a=>[a,i[e][a]]):[];r.length!==0?(s||(s=!0),t.push(...r)):e!==w&&t.push(...Object.keys(i[w]).map(a=>[a,i[w][a]]))}),s?Jt(t):null},Ye),W,B,Je,Xt=(Je=class{constructor(e){h(this,"name","SmartRouter");m(this,W,[]);m(this,B,[]);f(this,W,e.routers)}add(e,t,s){if(!o(this,B))throw new Error(ot);o(this,B).push([e,t,s])}match(e,t){if(!o(this,B))throw new Error("Fatal error");const s=o(this,W),i=o(this,B),r=s.length;let a=0,n;for(;a<r;a++){const c=s[a];try{for(let d=0,l=i.length;d<l;d++)c.add(...i[d]);n=c.match(e,t)}catch(d){if(d instanceof lt)continue;throw d}this.match=c.match.bind(c),f(this,W,[c]),f(this,B,void 0);break}if(a===r)throw new Error("Fatal error");return this.name=`SmartRouter + ${this.activeRouter.name}`,n}get activeRouter(){if(o(this,B)||o(this,W).length!==1)throw new Error("No active router has been determined yet.");return o(this,W)[0]}},W=new WeakMap,B=new WeakMap,Je),he=Object.create(null),V,D,Q,pe,A,z,Y,ue,Qt=(ue=class{constructor(t,s,i){m(this,z);m(this,V);m(this,D);m(this,Q);m(this,pe,0);m(this,A,he);if(f(this,D,i||Object.create(null)),f(this,V,[]),t&&s){const r=Object.create(null);r[t]={handler:s,possibleKeys:[],score:0},f(this,V,[r])}f(this,Q,[])}insert(t,s,i){f(this,pe,++$e(this,pe)._);let r=this;const a=Rt(s),n=[];for(let c=0,d=a.length;c<d;c++){const l=a[c],p=a[c+1],u=Ft(l,p),v=Array.isArray(u)?u[0]:l;if(v in o(r,D)){r=o(r,D)[v],u&&n.push(u[1]);continue}o(r,D)[v]=new ue,u&&(o(r,Q).push(u),n.push(u[1])),r=o(r,D)[v]}return o(r,V).push({[t]:{handler:i,possibleKeys:n.filter((c,d,l)=>l.indexOf(c)===d),score:o(this,pe)}}),r}search(t,s){var d;const i=[];f(this,A,he);let a=[this];const n=Xe(s),c=[];for(let l=0,p=n.length;l<p;l++){const u=n[l],v=l===p-1,b=[];for(let E=0,O=a.length;E<O;E++){const y=a[E],S=o(y,D)[u];S&&(f(S,A,o(y,A)),v?(o(S,D)["*"]&&i.push(...g(this,z,Y).call(this,o(S,D)["*"],t,o(y,A))),i.push(...g(this,z,Y).call(this,S,t,o(y,A)))):b.push(S));for(let $=0,Ee=o(y,Q).length;$<Ee;$++){const Se=o(y,Q)[$],M=o(y,A)===he?{}:{...o(y,A)};if(Se==="*"){const H=o(y,D)["*"];H&&(i.push(...g(this,z,Y).call(this,H,t,o(y,A))),f(H,A,M),b.push(H));continue}const[gt,ze,fe]=Se;if(!u&&!(fe instanceof RegExp))continue;const T=o(y,D)[gt],yt=n.slice(l).join("/");if(fe instanceof RegExp){const H=fe.exec(yt);if(H){if(M[ze]=H[0],i.push(...g(this,z,Y).call(this,T,t,o(y,A),M)),Object.keys(o(T,D)).length){f(T,A,M);const Oe=((d=H[0].match(/\//))==null?void 0:d.length)??0;(c[Oe]||(c[Oe]=[])).push(T)}continue}}(fe===!0||fe.test(u))&&(M[ze]=u,v?(i.push(...g(this,z,Y).call(this,T,t,M,o(y,A))),o(T,D)["*"]&&i.push(...g(this,z,Y).call(this,o(T,D)["*"],t,M,o(y,A)))):(f(T,A,M),b.push(T)))}}a=b.concat(c.shift()??[])}return i.length>1&&i.sort((l,p)=>l.score-p.score),[i.map(({handler:l,params:p})=>[l,p])]}},V=new WeakMap,D=new WeakMap,Q=new WeakMap,pe=new WeakMap,A=new WeakMap,z=new WeakSet,Y=function(t,s,i,r){const a=[];for(let n=0,c=o(t,V).length;n<c;n++){const d=o(t,V)[n],l=d[s]||d[w],p={};if(l!==void 0&&(l.params=Object.create(null),a.push(l),i!==he||r&&r!==he))for(let u=0,v=l.possibleKeys.length;u<v;u++){const b=l.possibleKeys[u],E=p[l.score];l.params[b]=r!=null&&r[b]&&!E?r[b]:i[b]??(r==null?void 0:r[b]),p[l.score]=!0}}return a},ue),ee,Ze,es=(Ze=class{constructor(){h(this,"name","TrieRouter");m(this,ee);f(this,ee,new Qt)}add(e,t,s){const i=et(t);if(i){for(let r=0,a=i.length;r<a;r++)o(this,ee).insert(e,i[r],s);return}o(this,ee).insert(e,t,s)}match(e,t){return o(this,ee).search(e,t)}},ee=new WeakMap,Ze),ft=class extends Ut{constructor(e={}){super(e),this.router=e.router??new Xt({routers:[new Zt,new es]})}},ts=e=>{const s={...{origin:"*",allowMethods:["GET","HEAD","PUT","POST","DELETE","PATCH"],allowHeaders:[],exposeHeaders:[]},...e},i=(a=>typeof a=="string"?a==="*"?()=>a:n=>a===n?n:null:typeof a=="function"?a:n=>a.includes(n)?n:null)(s.origin),r=(a=>typeof a=="function"?a:Array.isArray(a)?()=>a:()=>[])(s.allowMethods);return async function(n,c){var p;function d(u,v){n.res.headers.set(u,v)}const l=await i(n.req.header("origin")||"",n);if(l&&d("Access-Control-Allow-Origin",l),s.credentials&&d("Access-Control-Allow-Credentials","true"),(p=s.exposeHeaders)!=null&&p.length&&d("Access-Control-Expose-Headers",s.exposeHeaders.join(",")),n.req.method==="OPTIONS"){s.origin!=="*"&&d("Vary","Origin"),s.maxAge!=null&&d("Access-Control-Max-Age",s.maxAge.toString());const u=await r(n.req.header("origin")||"",n);u.length&&d("Access-Control-Allow-Methods",u.join(","));let v=s.allowHeaders;if(!(v!=null&&v.length)){const b=n.req.header("Access-Control-Request-Headers");b&&(v=b.split(/\s*,\s*/))}return v!=null&&v.length&&(d("Access-Control-Allow-Headers",v.join(",")),n.res.headers.append("Vary","Access-Control-Request-Headers")),n.res.headers.delete("Content-Length"),n.res.headers.delete("Content-Type"),new Response(null,{headers:n.res.headers,status:204,statusText:"No Content"})}await c(),s.origin!=="*"&&n.header("Vary","Origin",{append:!0})}},ss=/^\s*(?:text\/(?!event-stream(?:[;\s]|$))[^;\s]+|application\/(?:javascript|json|xml|xml-dtd|ecmascript|dart|postscript|rtf|tar|toml|vnd\.dart|vnd\.ms-fontobject|vnd\.ms-opentype|wasm|x-httpd-php|x-javascript|x-ns-proxy-autoconfig|x-sh|x-tar|x-virtualbox-hdd|x-virtualbox-ova|x-virtualbox-ovf|x-virtualbox-vbox|x-virtualbox-vdi|x-virtualbox-vhd|x-virtualbox-vmdk|x-www-form-urlencoded)|font\/(?:otf|ttf)|image\/(?:bmp|vnd\.adobe\.photoshop|vnd\.microsoft\.icon|vnd\.ms-dds|x-icon|x-ms-bmp)|message\/rfc822|model\/gltf-binary|x-shader\/x-fragment|x-shader\/x-vertex|[^;\s]+?\+(?:json|text|xml|yaml))(?:[;\s]|$)/i,qe=(e,t=rs)=>{const s=/\.([a-zA-Z0-9]+?)$/,i=e.match(s);if(!i)return;let r=t[i[1]];return r&&r.startsWith("text")&&(r+="; charset=utf-8"),r},is={aac:"audio/aac",avi:"video/x-msvideo",avif:"image/avif",av1:"video/av1",bin:"application/octet-stream",bmp:"image/bmp",css:"text/css",csv:"text/csv",eot:"application/vnd.ms-fontobject",epub:"application/epub+zip",gif:"image/gif",gz:"application/gzip",htm:"text/html",html:"text/html",ico:"image/x-icon",ics:"text/calendar",jpeg:"image/jpeg",jpg:"image/jpeg",js:"text/javascript",json:"application/json",jsonld:"application/ld+json",map:"application/json",mid:"audio/x-midi",midi:"audio/x-midi",mjs:"text/javascript",mp3:"audio/mpeg",mp4:"video/mp4",mpeg:"video/mpeg",oga:"audio/ogg",ogv:"video/ogg",ogx:"application/ogg",opus:"audio/opus",otf:"font/otf",pdf:"application/pdf",png:"image/png",rtf:"application/rtf",svg:"image/svg+xml",tif:"image/tiff",tiff:"image/tiff",ts:"video/mp2t",ttf:"font/ttf",txt:"text/plain",wasm:"application/wasm",webm:"video/webm",weba:"audio/webm",webmanifest:"application/manifest+json",webp:"image/webp",woff:"font/woff",woff2:"font/woff2",xhtml:"application/xhtml+xml",xml:"application/xml",zip:"application/zip","3gp":"video/3gpp","3g2":"video/3gpp2",gltf:"model/gltf+json",glb:"model/gltf-binary"},rs=is,as=(...e)=>{let t=e.filter(r=>r!=="").join("/");t=t.replace(new RegExp("(?<=\\/)\\/+","g"),"");const s=t.split("/"),i=[];for(const r of s)r===".."&&i.length>0&&i.at(-1)!==".."?i.pop():r!=="."&&i.push(r);return i.join("/")||"."},ht={br:".br",zstd:".zst",gzip:".gz"},ns=Object.keys(ht),os="index.html",ls=e=>{const t=e.root??"./",s=e.path,i=e.join??as;return async(r,a)=>{var p,u,v,b;if(r.finalized)return a();let n;if(e.path)n=e.path;else try{if(n=decodeURIComponent(r.req.path),/(?:^|[\/\\])\.\.(?:$|[\/\\])/.test(n))throw new Error}catch{return await((p=e.onNotFound)==null?void 0:p.call(e,r.req.path,r)),a()}let c=i(t,!s&&e.rewriteRequestPath?e.rewriteRequestPath(n):n);e.isDir&&await e.isDir(c)&&(c=i(c,os));const d=e.getContent;let l=await d(c,r);if(l instanceof Response)return r.newResponse(l.body,l);if(l){const E=e.mimes&&qe(c,e.mimes)||qe(c);if(r.header("Content-Type",E||"application/octet-stream"),e.precompressed&&(!E||ss.test(E))){const O=new Set((u=r.req.header("Accept-Encoding"))==null?void 0:u.split(",").map(y=>y.trim()));for(const y of ns){if(!O.has(y))continue;const S=await d(c+ht[y],r);if(S){l=S,r.header("Content-Encoding",y),r.header("Vary","Accept-Encoding",{append:!0});break}}}return await((v=e.onFound)==null?void 0:v.call(e,c,r)),r.body(l)}await((b=e.onNotFound)==null?void 0:b.call(e,c,r)),await a()}},ds=async(e,t)=>{let s;t&&t.manifest?typeof t.manifest=="string"?s=JSON.parse(t.manifest):s=t.manifest:typeof __STATIC_CONTENT_MANIFEST=="string"?s=JSON.parse(__STATIC_CONTENT_MANIFEST):s=__STATIC_CONTENT_MANIFEST;let i;t&&t.namespace?i=t.namespace:i=__STATIC_CONTENT;const r=s[e]||e;if(!r)return null;const a=await i.get(r,{type:"stream"});return a||null},cs=e=>async function(s,i){return ls({...e,getContent:async a=>ds(a,{manifest:e.manifest,namespace:e.namespace?e.namespace:s.env?s.env.__STATIC_CONTENT:void 0})})(s,i)},ps=e=>cs(e);const x=new ft;x.use("/api/*",ts());x.use("/static/*",ps({root:"./public"}));x.get("/api/guest/:room",async e=>{const{DB:t}=e.env,s=e.req.param("room");try{const i=await t.prepare(`
+var bt=Object.defineProperty;var $e=e=>{throw TypeError(e)};var xt=(e,t,i)=>t in e?bt(e,t,{enumerable:!0,configurable:!0,writable:!0,value:i}):e[t]=i;var m=(e,t,i)=>xt(e,typeof t!="symbol"?t+"":t,i),_e=(e,t,i)=>t.has(e)||$e("Cannot "+i);var o=(e,t,i)=>(_e(e,t,"read from private field"),i?i.call(e):t.get(e)),h=(e,t,i)=>t.has(e)?$e("Cannot add the same private member more than once"):t instanceof WeakSet?t.add(e):t.set(e,i),f=(e,t,i,s)=>(_e(e,t,"write to private field"),s?s.call(e,i):t.set(e,i),i),g=(e,t,i)=>(_e(e,t,"access private method"),i);var Le=(e,t,i,s)=>({set _(r){f(e,t,r,i)},get _(){return o(e,t,s)}});var He=(e,t,i)=>(s,r)=>{let a=-1;return n(0);async function n(c){if(c<=a)throw new Error("next() called multiple times");a=c;let d,l=!1,p;if(e[c]?(p=e[c][0][0],s.req.routeIndex=c):p=c===e.length&&r||void 0,p)try{d=await p(s,()=>n(c+1))}catch(u){if(u instanceof Error&&t)s.error=u,d=await t(u,s),l=!0;else throw u}else s.finalized===!1&&i&&(d=await i(s));return d&&(s.finalized===!1||l)&&(s.res=d),s}},Ct=Symbol(),wt=async(e,t=Object.create(null))=>{const{all:i=!1,dot:s=!1}=t,a=(e instanceof st?e.raw.headers:e.headers).get("Content-Type");return a!=null&&a.startsWith("multipart/form-data")||a!=null&&a.startsWith("application/x-www-form-urlencoded")?Et(e,{all:i,dot:s}):{}};async function Et(e,t){const i=await e.formData();return i?At(i,t):{}}function At(e,t){const i=Object.create(null);return e.forEach((s,r)=>{t.all||r.endsWith("[]")?St(i,r,s):i[r]=s}),t.dot&&Object.entries(i).forEach(([s,r])=>{s.includes(".")&&(Dt(i,s,r),delete i[s])}),i}var St=(e,t,i)=>{e[t]!==void 0?Array.isArray(e[t])?e[t].push(i):e[t]=[e[t],i]:t.endsWith("[]")?e[t]=[i]:e[t]=i},Dt=(e,t,i)=>{let s=e;const r=t.split(".");r.forEach((a,n)=>{n===r.length-1?s[a]=i:((!s[a]||typeof s[a]!="object"||Array.isArray(s[a])||s[a]instanceof File)&&(s[a]=Object.create(null)),s=s[a])})},Xe=e=>{const t=e.split("/");return t[0]===""&&t.shift(),t},Rt=e=>{const{groups:t,path:i}=Ft(e),s=Xe(i);return kt(s,t)},Ft=e=>{const t=[];return e=e.replace(/\{[^}]+\}/g,(i,s)=>{const r=`@${s}`;return t.push([r,i]),r}),{groups:t,path:e}},kt=(e,t)=>{for(let i=t.length-1;i>=0;i--){const[s]=t[i];for(let r=e.length-1;r>=0;r--)if(e[r].includes(s)){e[r]=e[r].replace(s,t[i][1]);break}}return e},Se={},It=(e,t)=>{if(e==="*")return"*";const i=e.match(/^\:([^\{\}]+)(?:\{(.+)\})?$/);if(i){const s=`${e}#${t}`;return Se[s]||(i[2]?Se[s]=t&&t[0]!==":"&&t[0]!=="*"?[s,i[1],new RegExp(`^${i[2]}(?=/${t})`)]:[e,i[1],new RegExp(`^${i[2]}$`)]:Se[s]=[e,i[1],!0]),Se[s]}return null},ze=(e,t)=>{try{return t(e)}catch{return e.replace(/(?:%[0-9A-Fa-f]{2})+/g,i=>{try{return t(i)}catch{return i}})}},jt=e=>ze(e,decodeURI),Qe=e=>{const t=e.url,i=t.indexOf("/",t.indexOf(":")+4);let s=i;for(;s<t.length;s++){const r=t.charCodeAt(s);if(r===37){const a=t.indexOf("?",s),n=t.slice(i,a===-1?void 0:a);return jt(n.includes("%25")?n.replace(/%25/g,"%2525"):n)}else if(r===63)break}return t.slice(i,s)},Mt=e=>{const t=Qe(e);return t.length>1&&t.at(-1)==="/"?t.slice(0,-1):t},se=(e,t,...i)=>(i.length&&(t=se(t,...i)),`${(e==null?void 0:e[0])==="/"?"":"/"}${e}${t==="/"?"":`${(e==null?void 0:e.at(-1))==="/"?"":"/"}${(t==null?void 0:t[0])==="/"?t.slice(1):t}`}`),et=e=>{if(e.charCodeAt(e.length-1)!==63||!e.includes(":"))return null;const t=e.split("/"),i=[];let s="";return t.forEach(r=>{if(r!==""&&!/\:/.test(r))s+="/"+r;else if(/\:/.test(r))if(/\?/.test(r)){i.length===0&&s===""?i.push("/"):i.push(s);const a=r.replace("?","");s+="/"+a,i.push(s)}else s+="/"+r}),i.filter((r,a,n)=>n.indexOf(r)===a)},Oe=e=>/[%+]/.test(e)?(e.indexOf("+")!==-1&&(e=e.replace(/\+/g," ")),e.indexOf("%")!==-1?ze(e,it):e):e,tt=(e,t,i)=>{let s;if(!i&&t&&!/[%+]/.test(t)){let n=e.indexOf("?",8);if(n===-1)return;for(e.startsWith(t,n+1)||(n=e.indexOf(`&${t}`,n+1));n!==-1;){const c=e.charCodeAt(n+t.length+1);if(c===61){const d=n+t.length+2,l=e.indexOf("&",d);return Oe(e.slice(d,l===-1?void 0:l))}else if(c==38||isNaN(c))return"";n=e.indexOf(`&${t}`,n+1)}if(s=/[%+]/.test(e),!s)return}const r={};s??(s=/[%+]/.test(e));let a=e.indexOf("?",8);for(;a!==-1;){const n=e.indexOf("&",a+1);let c=e.indexOf("=",a);c>n&&n!==-1&&(c=-1);let d=e.slice(a+1,c===-1?n===-1?void 0:n:c);if(s&&(d=Oe(d)),a=n,d==="")continue;let l;c===-1?l="":(l=e.slice(c+1,n===-1?void 0:n),s&&(l=Oe(l))),i?(r[d]&&Array.isArray(r[d])||(r[d]=[]),r[d].push(l)):r[d]??(r[d]=l)}return t?r[t]:r},_t=tt,Ot=(e,t)=>tt(e,t,!0),it=decodeURIComponent,Ue=e=>ze(e,it),ne,F,$,rt,at,Te,U,We,st=(We=class{constructor(e,t="/",i=[[]]){h(this,$);m(this,"raw");h(this,ne);h(this,F);m(this,"routeIndex",0);m(this,"path");m(this,"bodyCache",{});h(this,U,e=>{const{bodyCache:t,raw:i}=this,s=t[e];if(s)return s;const r=Object.keys(t)[0];return r?t[r].then(a=>(r==="json"&&(a=JSON.stringify(a)),new Response(a)[e]())):t[e]=i[e]()});this.raw=e,this.path=t,f(this,F,i),f(this,ne,{})}param(e){return e?g(this,$,rt).call(this,e):g(this,$,at).call(this)}query(e){return _t(this.url,e)}queries(e){return Ot(this.url,e)}header(e){if(e)return this.raw.headers.get(e)??void 0;const t={};return this.raw.headers.forEach((i,s)=>{t[s]=i}),t}async parseBody(e){var t;return(t=this.bodyCache).parsedBody??(t.parsedBody=await wt(this,e))}json(){return o(this,U).call(this,"text").then(e=>JSON.parse(e))}text(){return o(this,U).call(this,"text")}arrayBuffer(){return o(this,U).call(this,"arrayBuffer")}blob(){return o(this,U).call(this,"blob")}formData(){return o(this,U).call(this,"formData")}addValidatedData(e,t){o(this,ne)[e]=t}valid(e){return o(this,ne)[e]}get url(){return this.raw.url}get method(){return this.raw.method}get[Ct](){return o(this,F)}get matchedRoutes(){return o(this,F)[0].map(([[,e]])=>e)}get routePath(){return o(this,F)[0].map(([[,e]])=>e)[this.routeIndex].path}},ne=new WeakMap,F=new WeakMap,$=new WeakSet,rt=function(e){const t=o(this,F)[0][this.routeIndex][1][e],i=g(this,$,Te).call(this,t);return i&&/\%/.test(i)?Ue(i):i},at=function(){const e={},t=Object.keys(o(this,F)[0][this.routeIndex][1]);for(const i of t){const s=g(this,$,Te).call(this,o(this,F)[0][this.routeIndex][1][i]);s!==void 0&&(e[i]=/\%/.test(s)?Ue(s):s)}return e},Te=function(e){return o(this,F)[1]?o(this,F)[1][e]:e},U=new WeakMap,We),Pt={Stringify:1},nt=async(e,t,i,s,r)=>{typeof e=="object"&&!(e instanceof String)&&(e instanceof Promise||(e=e.toString()),e instanceof Promise&&(e=await e));const a=e.callbacks;return a!=null&&a.length?(r?r[0]+=e:r=[e],Promise.all(a.map(c=>c({phase:t,buffer:r,context:s}))).then(c=>Promise.all(c.filter(Boolean).map(d=>nt(d,t,!1,s,r))).then(()=>r[0]))):Promise.resolve(e)},Tt="text/plain; charset=UTF-8",Pe=(e,t)=>({"Content-Type":e,...t}),ge,ye,P,oe,T,R,be,le,de,J,xe,Ce,N,re,Ve,zt=(Ve=class{constructor(e,t){h(this,N);h(this,ge);h(this,ye);m(this,"env",{});h(this,P);m(this,"finalized",!1);m(this,"error");h(this,oe);h(this,T);h(this,R);h(this,be);h(this,le);h(this,de);h(this,J);h(this,xe);h(this,Ce);m(this,"render",(...e)=>(o(this,le)??f(this,le,t=>this.html(t)),o(this,le).call(this,...e)));m(this,"setLayout",e=>f(this,be,e));m(this,"getLayout",()=>o(this,be));m(this,"setRenderer",e=>{f(this,le,e)});m(this,"header",(e,t,i)=>{this.finalized&&f(this,R,new Response(o(this,R).body,o(this,R)));const s=o(this,R)?o(this,R).headers:o(this,J)??f(this,J,new Headers);t===void 0?s.delete(e):i!=null&&i.append?s.append(e,t):s.set(e,t)});m(this,"status",e=>{f(this,oe,e)});m(this,"set",(e,t)=>{o(this,P)??f(this,P,new Map),o(this,P).set(e,t)});m(this,"get",e=>o(this,P)?o(this,P).get(e):void 0);m(this,"newResponse",(...e)=>g(this,N,re).call(this,...e));m(this,"body",(e,t,i)=>g(this,N,re).call(this,e,t,i));m(this,"text",(e,t,i)=>!o(this,J)&&!o(this,oe)&&!t&&!i&&!this.finalized?new Response(e):g(this,N,re).call(this,e,t,Pe(Tt,i)));m(this,"json",(e,t,i)=>g(this,N,re).call(this,JSON.stringify(e),t,Pe("application/json",i)));m(this,"html",(e,t,i)=>{const s=r=>g(this,N,re).call(this,r,t,Pe("text/html; charset=UTF-8",i));return typeof e=="object"?nt(e,Pt.Stringify,!1,{}).then(s):s(e)});m(this,"redirect",(e,t)=>{const i=String(e);return this.header("Location",/[^\x00-\xFF]/.test(i)?encodeURI(i):i),this.newResponse(null,t??302)});m(this,"notFound",()=>(o(this,de)??f(this,de,()=>new Response),o(this,de).call(this,this)));f(this,ge,e),t&&(f(this,T,t.executionCtx),this.env=t.env,f(this,de,t.notFoundHandler),f(this,Ce,t.path),f(this,xe,t.matchResult))}get req(){return o(this,ye)??f(this,ye,new st(o(this,ge),o(this,Ce),o(this,xe))),o(this,ye)}get event(){if(o(this,T)&&"respondWith"in o(this,T))return o(this,T);throw Error("This context has no FetchEvent")}get executionCtx(){if(o(this,T))return o(this,T);throw Error("This context has no ExecutionContext")}get res(){return o(this,R)||f(this,R,new Response(null,{headers:o(this,J)??f(this,J,new Headers)}))}set res(e){if(o(this,R)&&e){e=new Response(e.body,e);for(const[t,i]of o(this,R).headers.entries())if(t!=="content-type")if(t==="set-cookie"){const s=o(this,R).headers.getSetCookie();e.headers.delete("set-cookie");for(const r of s)e.headers.append("set-cookie",r)}else e.headers.set(t,i)}f(this,R,e),this.finalized=!0}get var(){return o(this,P)?Object.fromEntries(o(this,P)):{}}},ge=new WeakMap,ye=new WeakMap,P=new WeakMap,oe=new WeakMap,T=new WeakMap,R=new WeakMap,be=new WeakMap,le=new WeakMap,de=new WeakMap,J=new WeakMap,xe=new WeakMap,Ce=new WeakMap,N=new WeakSet,re=function(e,t,i){const s=o(this,R)?new Headers(o(this,R).headers):o(this,J)??new Headers;if(typeof t=="object"&&"headers"in t){const a=t.headers instanceof Headers?t.headers:new Headers(t.headers);for(const[n,c]of a)n.toLowerCase()==="set-cookie"?s.append(n,c):s.set(n,c)}if(i)for(const[a,n]of Object.entries(i))if(typeof n=="string")s.set(a,n);else{s.delete(a);for(const c of n)s.append(a,c)}const r=typeof t=="number"?t:(t==null?void 0:t.status)??o(this,oe);return new Response(e,{status:r,headers:s})},Ve),C="ALL",Bt="all",$t=["get","post","put","delete","options","patch"],ot="Can not add a route since the matcher is already built.",lt=class extends Error{},Lt="__COMPOSED_HANDLER",Ht=e=>e.text("404 Not Found",404),Ne=(e,t)=>{if("getResponse"in e){const i=e.getResponse();return t.newResponse(i.body,i)}return console.error(e),t.text("Internal Server Error",500)},k,w,dt,I,K,De,Re,ce,Ut=(ce=class{constructor(t={}){h(this,w);m(this,"get");m(this,"post");m(this,"put");m(this,"delete");m(this,"options");m(this,"patch");m(this,"all");m(this,"on");m(this,"use");m(this,"router");m(this,"getPath");m(this,"_basePath","/");h(this,k,"/");m(this,"routes",[]);h(this,I,Ht);m(this,"errorHandler",Ne);m(this,"onError",t=>(this.errorHandler=t,this));m(this,"notFound",t=>(f(this,I,t),this));m(this,"fetch",(t,...i)=>g(this,w,Re).call(this,t,i[1],i[0],t.method));m(this,"request",(t,i,s,r)=>t instanceof Request?this.fetch(i?new Request(t,i):t,s,r):(t=t.toString(),this.fetch(new Request(/^https?:\/\//.test(t)?t:`http://localhost${se("/",t)}`,i),s,r)));m(this,"fire",()=>{addEventListener("fetch",t=>{t.respondWith(g(this,w,Re).call(this,t.request,t,void 0,t.request.method))})});[...$t,Bt].forEach(a=>{this[a]=(n,...c)=>(typeof n=="string"?f(this,k,n):g(this,w,K).call(this,a,o(this,k),n),c.forEach(d=>{g(this,w,K).call(this,a,o(this,k),d)}),this)}),this.on=(a,n,...c)=>{for(const d of[n].flat()){f(this,k,d);for(const l of[a].flat())c.map(p=>{g(this,w,K).call(this,l.toUpperCase(),o(this,k),p)})}return this},this.use=(a,...n)=>(typeof a=="string"?f(this,k,a):(f(this,k,"*"),n.unshift(a)),n.forEach(c=>{g(this,w,K).call(this,C,o(this,k),c)}),this);const{strict:s,...r}=t;Object.assign(this,r),this.getPath=s??!0?t.getPath??Qe:Mt}route(t,i){const s=this.basePath(t);return i.routes.map(r=>{var n;let a;i.errorHandler===Ne?a=r.handler:(a=async(c,d)=>(await He([],i.errorHandler)(c,()=>r.handler(c,d))).res,a[Lt]=r.handler),g(n=s,w,K).call(n,r.method,r.path,a)}),this}basePath(t){const i=g(this,w,dt).call(this);return i._basePath=se(this._basePath,t),i}mount(t,i,s){let r,a;s&&(typeof s=="function"?a=s:(a=s.optionHandler,s.replaceRequest===!1?r=d=>d:r=s.replaceRequest));const n=a?d=>{const l=a(d);return Array.isArray(l)?l:[l]}:d=>{let l;try{l=d.executionCtx}catch{}return[d.env,l]};r||(r=(()=>{const d=se(this._basePath,t),l=d==="/"?0:d.length;return p=>{const u=new URL(p.url);return u.pathname=u.pathname.slice(l)||"/",new Request(u,p)}})());const c=async(d,l)=>{const p=await i(r(d.req.raw),...n(d));if(p)return p;await l()};return g(this,w,K).call(this,C,se(t,"*"),c),this}},k=new WeakMap,w=new WeakSet,dt=function(){const t=new ce({router:this.router,getPath:this.getPath});return t.errorHandler=this.errorHandler,f(t,I,o(this,I)),t.routes=this.routes,t},I=new WeakMap,K=function(t,i,s){t=t.toUpperCase(),i=se(this._basePath,i);const r={basePath:this._basePath,path:i,method:t,handler:s};this.router.add(t,i,[s,r]),this.routes.push(r)},De=function(t,i){if(t instanceof Error)return this.errorHandler(t,i);throw t},Re=function(t,i,s,r){if(r==="HEAD")return(async()=>new Response(null,await g(this,w,Re).call(this,t,i,s,"GET")))();const a=this.getPath(t,{env:s}),n=this.router.match(r,a),c=new zt(t,{path:a,matchResult:n,env:s,executionCtx:i,notFoundHandler:o(this,I)});if(n[0].length===1){let l;try{l=n[0][0][0][0](c,async()=>{c.res=await o(this,I).call(this,c)})}catch(p){return g(this,w,De).call(this,p,c)}return l instanceof Promise?l.then(p=>p||(c.finalized?c.res:o(this,I).call(this,c))).catch(p=>g(this,w,De).call(this,p,c)):l??o(this,I).call(this,c)}const d=He(n[0],this.errorHandler,o(this,I));return(async()=>{try{const l=await d(c);if(!l.finalized)throw new Error("Context is not finalized. Did you forget to return a Response object or `await next()`?");return l.res}catch(l){return g(this,w,De).call(this,l,c)}})()},ce),ct=[];function Nt(e,t){const i=this.buildAllMatchers(),s=((r,a)=>{const n=i[r]||i[C],c=n[2][a];if(c)return c;const d=a.match(n[0]);if(!d)return[[],ct];const l=d.indexOf("",1);return[n[1][l],d]});return this.match=s,s(e,t)}var ke="[^/]+",he=".*",ve="(?:|/.*)",ae=Symbol(),qt=new Set(".\\+*[^]$()");function Gt(e,t){return e.length===1?t.length===1?e<t?-1:1:-1:t.length===1||e===he||e===ve?1:t===he||t===ve?-1:e===ke?1:t===ke?-1:e.length===t.length?e<t?-1:1:t.length-e.length}var Z,X,j,te,Wt=(te=class{constructor(){h(this,Z);h(this,X);h(this,j,Object.create(null))}insert(t,i,s,r,a){if(t.length===0){if(o(this,Z)!==void 0)throw ae;if(a)return;f(this,Z,i);return}const[n,...c]=t,d=n==="*"?c.length===0?["","",he]:["","",ke]:n==="/*"?["","",ve]:n.match(/^\:([^\{\}]+)(?:\{(.+)\})?$/);let l;if(d){const p=d[1];let u=d[2]||ke;if(p&&d[2]&&(u===".*"||(u=u.replace(/^\((?!\?:)(?=[^)]+\)$)/,"(?:"),/\((?!\?:)/.test(u))))throw ae;if(l=o(this,j)[u],!l){if(Object.keys(o(this,j)).some(v=>v!==he&&v!==ve))throw ae;if(a)return;l=o(this,j)[u]=new te,p!==""&&f(l,X,r.varIndex++)}!a&&p!==""&&s.push([p,o(l,X)])}else if(l=o(this,j)[n],!l){if(Object.keys(o(this,j)).some(p=>p.length>1&&p!==he&&p!==ve))throw ae;if(a)return;l=o(this,j)[n]=new te}l.insert(c,i,s,r,a)}buildRegExpStr(){const i=Object.keys(o(this,j)).sort(Gt).map(s=>{const r=o(this,j)[s];return(typeof o(r,X)=="number"?`(${s})@${o(r,X)}`:qt.has(s)?`\\${s}`:s)+r.buildRegExpStr()});return typeof o(this,Z)=="number"&&i.unshift(`#${o(this,Z)}`),i.length===0?"":i.length===1?i[0]:"(?:"+i.join("|")+")"}},Z=new WeakMap,X=new WeakMap,j=new WeakMap,te),Ie,we,Ke,Vt=(Ke=class{constructor(){h(this,Ie,{varIndex:0});h(this,we,new Wt)}insert(e,t,i){const s=[],r=[];for(let n=0;;){let c=!1;if(e=e.replace(/\{[^}]+\}/g,d=>{const l=`@\\${n}`;return r[n]=[l,d],n++,c=!0,l}),!c)break}const a=e.match(/(?::[^\/]+)|(?:\/\*$)|./g)||[];for(let n=r.length-1;n>=0;n--){const[c]=r[n];for(let d=a.length-1;d>=0;d--)if(a[d].indexOf(c)!==-1){a[d]=a[d].replace(c,r[n][1]);break}}return o(this,we).insert(a,t,s,o(this,Ie),i),s}buildRegExp(){let e=o(this,we).buildRegExpStr();if(e==="")return[/^$/,[],[]];let t=0;const i=[],s=[];return e=e.replace(/#(\d+)|@(\d+)|\.\*\$/g,(r,a,n)=>a!==void 0?(i[++t]=Number(a),"$()"):(n!==void 0&&(s[Number(n)]=++t),"")),[new RegExp(`^${e}`),i,s]}},Ie=new WeakMap,we=new WeakMap,Ke),Kt=[/^$/,[],Object.create(null)],Fe=Object.create(null);function pt(e){return Fe[e]??(Fe[e]=new RegExp(e==="*"?"":`^${e.replace(/\/\*$|([.\\+*[^\]$()])/g,(t,i)=>i?`\\${i}`:"(?:|/.*)")}$`))}function Yt(){Fe=Object.create(null)}function Jt(e){var l;const t=new Vt,i=[];if(e.length===0)return Kt;const s=e.map(p=>[!/\*|\/:/.test(p[0]),...p]).sort(([p,u],[v,b])=>p?1:v?-1:u.length-b.length),r=Object.create(null);for(let p=0,u=-1,v=s.length;p<v;p++){const[b,E,M]=s[p];b?r[E]=[M.map(([A])=>[A,Object.create(null)]),ct]:u++;let y;try{y=t.insert(E,u,b)}catch(A){throw A===ae?new lt(E):A}b||(i[u]=M.map(([A,L])=>{const Ee=Object.create(null);for(L-=1;L>=0;L--){const[Ae,_]=y[L];Ee[Ae]=_}return[A,Ee]}))}const[a,n,c]=t.buildRegExp();for(let p=0,u=i.length;p<u;p++)for(let v=0,b=i[p].length;v<b;v++){const E=(l=i[p][v])==null?void 0:l[1];if(!E)continue;const M=Object.keys(E);for(let y=0,A=M.length;y<A;y++)E[M[y]]=c[E[M[y]]]}const d=[];for(const p in n)d[p]=i[n[p]];return[a,d,r]}function ie(e,t){if(e){for(const i of Object.keys(e).sort((s,r)=>r.length-s.length))if(pt(i).test(t))return[...e[i]]}}var q,G,je,ut,Ye,Zt=(Ye=class{constructor(){h(this,je);m(this,"name","RegExpRouter");h(this,q);h(this,G);m(this,"match",Nt);f(this,q,{[C]:Object.create(null)}),f(this,G,{[C]:Object.create(null)})}add(e,t,i){var c;const s=o(this,q),r=o(this,G);if(!s||!r)throw new Error(ot);s[e]||[s,r].forEach(d=>{d[e]=Object.create(null),Object.keys(d[C]).forEach(l=>{d[e][l]=[...d[C][l]]})}),t==="/*"&&(t="*");const a=(t.match(/\/:/g)||[]).length;if(/\*$/.test(t)){const d=pt(t);e===C?Object.keys(s).forEach(l=>{var p;(p=s[l])[t]||(p[t]=ie(s[l],t)||ie(s[C],t)||[])}):(c=s[e])[t]||(c[t]=ie(s[e],t)||ie(s[C],t)||[]),Object.keys(s).forEach(l=>{(e===C||e===l)&&Object.keys(s[l]).forEach(p=>{d.test(p)&&s[l][p].push([i,a])})}),Object.keys(r).forEach(l=>{(e===C||e===l)&&Object.keys(r[l]).forEach(p=>d.test(p)&&r[l][p].push([i,a]))});return}const n=et(t)||[t];for(let d=0,l=n.length;d<l;d++){const p=n[d];Object.keys(r).forEach(u=>{var v;(e===C||e===u)&&((v=r[u])[p]||(v[p]=[...ie(s[u],p)||ie(s[C],p)||[]]),r[u][p].push([i,a-l+d+1]))})}}buildAllMatchers(){const e=Object.create(null);return Object.keys(o(this,G)).concat(Object.keys(o(this,q))).forEach(t=>{e[t]||(e[t]=g(this,je,ut).call(this,t))}),f(this,q,f(this,G,void 0)),Yt(),e}},q=new WeakMap,G=new WeakMap,je=new WeakSet,ut=function(e){const t=[];let i=e===C;return[o(this,q),o(this,G)].forEach(s=>{const r=s[e]?Object.keys(s[e]).map(a=>[a,s[e][a]]):[];r.length!==0?(i||(i=!0),t.push(...r)):e!==C&&t.push(...Object.keys(s[C]).map(a=>[a,s[C][a]]))}),i?Jt(t):null},Ye),W,z,Je,Xt=(Je=class{constructor(e){m(this,"name","SmartRouter");h(this,W,[]);h(this,z,[]);f(this,W,e.routers)}add(e,t,i){if(!o(this,z))throw new Error(ot);o(this,z).push([e,t,i])}match(e,t){if(!o(this,z))throw new Error("Fatal error");const i=o(this,W),s=o(this,z),r=i.length;let a=0,n;for(;a<r;a++){const c=i[a];try{for(let d=0,l=s.length;d<l;d++)c.add(...s[d]);n=c.match(e,t)}catch(d){if(d instanceof lt)continue;throw d}this.match=c.match.bind(c),f(this,W,[c]),f(this,z,void 0);break}if(a===r)throw new Error("Fatal error");return this.name=`SmartRouter + ${this.activeRouter.name}`,n}get activeRouter(){if(o(this,z)||o(this,W).length!==1)throw new Error("No active router has been determined yet.");return o(this,W)[0]}},W=new WeakMap,z=new WeakMap,Je),me=Object.create(null),V,D,Q,pe,S,B,Y,ue,Qt=(ue=class{constructor(t,i,s){h(this,B);h(this,V);h(this,D);h(this,Q);h(this,pe,0);h(this,S,me);if(f(this,D,s||Object.create(null)),f(this,V,[]),t&&i){const r=Object.create(null);r[t]={handler:i,possibleKeys:[],score:0},f(this,V,[r])}f(this,Q,[])}insert(t,i,s){f(this,pe,++Le(this,pe)._);let r=this;const a=Rt(i),n=[];for(let c=0,d=a.length;c<d;c++){const l=a[c],p=a[c+1],u=It(l,p),v=Array.isArray(u)?u[0]:l;if(v in o(r,D)){r=o(r,D)[v],u&&n.push(u[1]);continue}o(r,D)[v]=new ue,u&&(o(r,Q).push(u),n.push(u[1])),r=o(r,D)[v]}return o(r,V).push({[t]:{handler:s,possibleKeys:n.filter((c,d,l)=>l.indexOf(c)===d),score:o(this,pe)}}),r}search(t,i){var d;const s=[];f(this,S,me);let a=[this];const n=Xe(i),c=[];for(let l=0,p=n.length;l<p;l++){const u=n[l],v=l===p-1,b=[];for(let E=0,M=a.length;E<M;E++){const y=a[E],A=o(y,D)[u];A&&(f(A,S,o(y,S)),v?(o(A,D)["*"]&&s.push(...g(this,B,Y).call(this,o(A,D)["*"],t,o(y,S))),s.push(...g(this,B,Y).call(this,A,t,o(y,S)))):b.push(A));for(let L=0,Ee=o(y,Q).length;L<Ee;L++){const Ae=o(y,Q)[L],_=o(y,S)===me?{}:{...o(y,S)};if(Ae==="*"){const H=o(y,D)["*"];H&&(s.push(...g(this,B,Y).call(this,H,t,o(y,S))),f(H,S,_),b.push(H));continue}const[gt,Be,fe]=Ae;if(!u&&!(fe instanceof RegExp))continue;const O=o(y,D)[gt],yt=n.slice(l).join("/");if(fe instanceof RegExp){const H=fe.exec(yt);if(H){if(_[Be]=H[0],s.push(...g(this,B,Y).call(this,O,t,o(y,S),_)),Object.keys(o(O,D)).length){f(O,S,_);const Me=((d=H[0].match(/\//))==null?void 0:d.length)??0;(c[Me]||(c[Me]=[])).push(O)}continue}}(fe===!0||fe.test(u))&&(_[Be]=u,v?(s.push(...g(this,B,Y).call(this,O,t,_,o(y,S))),o(O,D)["*"]&&s.push(...g(this,B,Y).call(this,o(O,D)["*"],t,_,o(y,S)))):(f(O,S,_),b.push(O)))}}a=b.concat(c.shift()??[])}return s.length>1&&s.sort((l,p)=>l.score-p.score),[s.map(({handler:l,params:p})=>[l,p])]}},V=new WeakMap,D=new WeakMap,Q=new WeakMap,pe=new WeakMap,S=new WeakMap,B=new WeakSet,Y=function(t,i,s,r){const a=[];for(let n=0,c=o(t,V).length;n<c;n++){const d=o(t,V)[n],l=d[i]||d[C],p={};if(l!==void 0&&(l.params=Object.create(null),a.push(l),s!==me||r&&r!==me))for(let u=0,v=l.possibleKeys.length;u<v;u++){const b=l.possibleKeys[u],E=p[l.score];l.params[b]=r!=null&&r[b]&&!E?r[b]:s[b]??(r==null?void 0:r[b]),p[l.score]=!0}}return a},ue),ee,Ze,ei=(Ze=class{constructor(){m(this,"name","TrieRouter");h(this,ee);f(this,ee,new Qt)}add(e,t,i){const s=et(t);if(s){for(let r=0,a=s.length;r<a;r++)o(this,ee).insert(e,s[r],i);return}o(this,ee).insert(e,t,i)}match(e,t){return o(this,ee).search(e,t)}},ee=new WeakMap,Ze),ft=class extends Ut{constructor(e={}){super(e),this.router=e.router??new Xt({routers:[new Zt,new ei]})}},ti=e=>{const i={...{origin:"*",allowMethods:["GET","HEAD","PUT","POST","DELETE","PATCH"],allowHeaders:[],exposeHeaders:[]},...e},s=(a=>typeof a=="string"?a==="*"?()=>a:n=>a===n?n:null:typeof a=="function"?a:n=>a.includes(n)?n:null)(i.origin),r=(a=>typeof a=="function"?a:Array.isArray(a)?()=>a:()=>[])(i.allowMethods);return async function(n,c){var p;function d(u,v){n.res.headers.set(u,v)}const l=await s(n.req.header("origin")||"",n);if(l&&d("Access-Control-Allow-Origin",l),i.credentials&&d("Access-Control-Allow-Credentials","true"),(p=i.exposeHeaders)!=null&&p.length&&d("Access-Control-Expose-Headers",i.exposeHeaders.join(",")),n.req.method==="OPTIONS"){i.origin!=="*"&&d("Vary","Origin"),i.maxAge!=null&&d("Access-Control-Max-Age",i.maxAge.toString());const u=await r(n.req.header("origin")||"",n);u.length&&d("Access-Control-Allow-Methods",u.join(","));let v=i.allowHeaders;if(!(v!=null&&v.length)){const b=n.req.header("Access-Control-Request-Headers");b&&(v=b.split(/\s*,\s*/))}return v!=null&&v.length&&(d("Access-Control-Allow-Headers",v.join(",")),n.res.headers.append("Vary","Access-Control-Request-Headers")),n.res.headers.delete("Content-Length"),n.res.headers.delete("Content-Type"),new Response(null,{headers:n.res.headers,status:204,statusText:"No Content"})}await c(),i.origin!=="*"&&n.header("Vary","Origin",{append:!0})}},ii=/^\s*(?:text\/(?!event-stream(?:[;\s]|$))[^;\s]+|application\/(?:javascript|json|xml|xml-dtd|ecmascript|dart|postscript|rtf|tar|toml|vnd\.dart|vnd\.ms-fontobject|vnd\.ms-opentype|wasm|x-httpd-php|x-javascript|x-ns-proxy-autoconfig|x-sh|x-tar|x-virtualbox-hdd|x-virtualbox-ova|x-virtualbox-ovf|x-virtualbox-vbox|x-virtualbox-vdi|x-virtualbox-vhd|x-virtualbox-vmdk|x-www-form-urlencoded)|font\/(?:otf|ttf)|image\/(?:bmp|vnd\.adobe\.photoshop|vnd\.microsoft\.icon|vnd\.ms-dds|x-icon|x-ms-bmp)|message\/rfc822|model\/gltf-binary|x-shader\/x-fragment|x-shader\/x-vertex|[^;\s]+?\+(?:json|text|xml|yaml))(?:[;\s]|$)/i,qe=(e,t=ri)=>{const i=/\.([a-zA-Z0-9]+?)$/,s=e.match(i);if(!s)return;let r=t[s[1]];return r&&r.startsWith("text")&&(r+="; charset=utf-8"),r},si={aac:"audio/aac",avi:"video/x-msvideo",avif:"image/avif",av1:"video/av1",bin:"application/octet-stream",bmp:"image/bmp",css:"text/css",csv:"text/csv",eot:"application/vnd.ms-fontobject",epub:"application/epub+zip",gif:"image/gif",gz:"application/gzip",htm:"text/html",html:"text/html",ico:"image/x-icon",ics:"text/calendar",jpeg:"image/jpeg",jpg:"image/jpeg",js:"text/javascript",json:"application/json",jsonld:"application/ld+json",map:"application/json",mid:"audio/x-midi",midi:"audio/x-midi",mjs:"text/javascript",mp3:"audio/mpeg",mp4:"video/mp4",mpeg:"video/mpeg",oga:"audio/ogg",ogv:"video/ogg",ogx:"application/ogg",opus:"audio/opus",otf:"font/otf",pdf:"application/pdf",png:"image/png",rtf:"application/rtf",svg:"image/svg+xml",tif:"image/tiff",tiff:"image/tiff",ts:"video/mp2t",ttf:"font/ttf",txt:"text/plain",wasm:"application/wasm",webm:"video/webm",weba:"audio/webm",webmanifest:"application/manifest+json",webp:"image/webp",woff:"font/woff",woff2:"font/woff2",xhtml:"application/xhtml+xml",xml:"application/xml",zip:"application/zip","3gp":"video/3gpp","3g2":"video/3gpp2",gltf:"model/gltf+json",glb:"model/gltf-binary"},ri=si,ai=(...e)=>{let t=e.filter(r=>r!=="").join("/");t=t.replace(new RegExp("(?<=\\/)\\/+","g"),"");const i=t.split("/"),s=[];for(const r of i)r===".."&&s.length>0&&s.at(-1)!==".."?s.pop():r!=="."&&s.push(r);return s.join("/")||"."},mt={br:".br",zstd:".zst",gzip:".gz"},ni=Object.keys(mt),oi="index.html",li=e=>{const t=e.root??"./",i=e.path,s=e.join??ai;return async(r,a)=>{var p,u,v,b;if(r.finalized)return a();let n;if(e.path)n=e.path;else try{if(n=decodeURIComponent(r.req.path),/(?:^|[\/\\])\.\.(?:$|[\/\\])/.test(n))throw new Error}catch{return await((p=e.onNotFound)==null?void 0:p.call(e,r.req.path,r)),a()}let c=s(t,!i&&e.rewriteRequestPath?e.rewriteRequestPath(n):n);e.isDir&&await e.isDir(c)&&(c=s(c,oi));const d=e.getContent;let l=await d(c,r);if(l instanceof Response)return r.newResponse(l.body,l);if(l){const E=e.mimes&&qe(c,e.mimes)||qe(c);if(r.header("Content-Type",E||"application/octet-stream"),e.precompressed&&(!E||ii.test(E))){const M=new Set((u=r.req.header("Accept-Encoding"))==null?void 0:u.split(",").map(y=>y.trim()));for(const y of ni){if(!M.has(y))continue;const A=await d(c+mt[y],r);if(A){l=A,r.header("Content-Encoding",y),r.header("Vary","Accept-Encoding",{append:!0});break}}}return await((v=e.onFound)==null?void 0:v.call(e,c,r)),r.body(l)}await((b=e.onNotFound)==null?void 0:b.call(e,c,r)),await a()}},di=async(e,t)=>{let i;t&&t.manifest?typeof t.manifest=="string"?i=JSON.parse(t.manifest):i=t.manifest:typeof __STATIC_CONTENT_MANIFEST=="string"?i=JSON.parse(__STATIC_CONTENT_MANIFEST):i=__STATIC_CONTENT_MANIFEST;let s;t&&t.namespace?s=t.namespace:s=__STATIC_CONTENT;const r=i[e]||e;if(!r)return null;const a=await s.get(r,{type:"stream"});return a||null},ci=e=>async function(i,s){return li({...e,getContent:async a=>di(a,{manifest:e.manifest,namespace:e.namespace?e.namespace:i.env?i.env.__STATIC_CONTENT:void 0})})(i,s)},pi=e=>ci(e);const x=new ft;x.use("/api/*",ti());x.use("/static/*",pi({root:"./public"}));x.get("/api/guest/:room",async e=>{const{DB:t}=e.env,i=e.req.param("room");try{const s=await t.prepare(`
       SELECT * FROM guests 
       WHERE room_number = ? 
       AND date(check_out) >= date('now')
       ORDER BY check_in DESC LIMIT 1
-    `).bind(s).first();return i?e.json(i):e.json({error:"Guest not found"},404)}catch{return e.json({error:"Database error"},500)}});x.get("/api/services",async e=>{const{DB:t}=e.env,s=e.req.query("category");e.req.query("time");try{let i="SELECT * FROM services WHERE is_active = 1";const r=[];s&&s!=="all"&&(i+=" AND category = ?",r.push(s)),i+=" ORDER BY category, name_fr";const a=r.length>0?t.prepare(i).bind(...r):t.prepare(i),{results:n}=await a.all();return e.json(n||[])}catch{return e.json({error:"Database error"},500)}});x.post("/api/orders",async e=>{const{DB:t}=e.env,{guest_id:s,service_id:i,quantity:r,special_requests:a}=await e.req.json();try{const n=await t.prepare(`
+    `).bind(i).first();return s?e.json(s):e.json({error:"Guest not found"},404)}catch{return e.json({error:"Database error"},500)}});x.get("/api/services",async e=>{const{DB:t}=e.env,i=e.req.query("category");e.req.query("time");try{let s="SELECT * FROM services WHERE is_active = 1";const r=[];i&&i!=="all"&&(s+=" AND category = ?",r.push(i)),s+=" ORDER BY category, name_fr";const a=r.length>0?t.prepare(s).bind(...r):t.prepare(s),{results:n}=await a.all();return e.json(n||[])}catch{return e.json({error:"Database error"},500)}});x.post("/api/orders",async e=>{const{DB:t}=e.env,{guest_id:i,service_id:s,quantity:r,special_requests:a}=await e.req.json();try{const n=await t.prepare(`
       SELECT price FROM services WHERE id = ?
-    `).bind(i).first();if(!n)return e.json({error:"Service not found"},404);const c=n.price*(r||1),d=await t.prepare(`
+    `).bind(s).first();if(!n)return e.json({error:"Service not found"},404);const c=n.price*(r||1),d=await t.prepare(`
       INSERT INTO orders (guest_id, service_id, quantity, total_price, status, special_requests)
       VALUES (?, ?, ?, ?, 'pending', ?)
-    `).bind(s,i,r||1,c,a||null).run();return await t.prepare(`
+    `).bind(i,s,r||1,c,a||null).run();return await t.prepare(`
       INSERT INTO interactions (guest_id, service_id, action_type, time_of_day)
       VALUES (?, ?, 'order', ?)
-    `).bind(s,i,mt()).run(),e.json({success:!0,order_id:d.meta.last_row_id,total_price:c})}catch(n){return console.error("Order error:",n),e.json({error:"Failed to create order"},500)}});x.post("/api/interactions",async e=>{const{DB:t}=e.env,{guest_id:s,service_id:i,action_type:r}=await e.req.json();try{return await t.prepare(`
+    `).bind(i,s,ht()).run(),e.json({success:!0,order_id:d.meta.last_row_id,total_price:c})}catch(n){return console.error("Order error:",n),e.json({error:"Failed to create order"},500)}});x.post("/api/interactions",async e=>{const{DB:t}=e.env,{guest_id:i,service_id:s,action_type:r}=await e.req.json();try{return await t.prepare(`
       INSERT INTO interactions (guest_id, service_id, action_type, time_of_day)
       VALUES (?, ?, ?, ?)
-    `).bind(s,i||null,r,mt()).run(),e.json({success:!0})}catch{return e.json({error:"Failed to log interaction"},500)}});x.get("/api/admin/stats",async e=>{const{DB:t}=e.env;try{const s=await t.prepare(`
+    `).bind(i,s||null,r,ht()).run(),e.json({success:!0})}catch{return e.json({error:"Failed to log interaction"},500)}});x.get("/api/admin/stats",async e=>{const{DB:t}=e.env;try{const i=await t.prepare(`
       SELECT COUNT(*) as count FROM interactions
-    `).first(),i=await t.prepare(`
+    `).first(),s=await t.prepare(`
       SELECT COUNT(*) as count FROM orders
     `).first(),r=await t.prepare(`
       SELECT SUM(total_price) as total FROM orders WHERE status IN ('completed', 'pending')
-    `).first(),a=s.count>0?(i.count/s.count*100).toFixed(2):0,n=i.count>0?(r.total/i.count).toFixed(2):0;return e.json({total_interactions:s.count||0,total_orders:i.count||0,total_revenue:r.total||0,conversion_rate:parseFloat(a),avg_order_value:parseFloat(n)})}catch(s){return console.error("Stats error:",s),e.json({error:"Failed to fetch stats"},500)}});x.get("/api/admin/top-services",async e=>{const{DB:t}=e.env;try{const{results:s}=await t.prepare(`
+    `).first(),a=i.count>0?(s.count/i.count*100).toFixed(2):0,n=s.count>0?(r.total/s.count).toFixed(2):0;return e.json({total_interactions:i.count||0,total_orders:s.count||0,total_revenue:r.total||0,conversion_rate:parseFloat(a),avg_order_value:parseFloat(n)})}catch(i){return console.error("Stats error:",i),e.json({error:"Failed to fetch stats"},500)}});x.get("/api/admin/top-services",async e=>{const{DB:t}=e.env;try{const{results:i}=await t.prepare(`
       SELECT 
         s.id,
         s.name_fr,
@@ -34,7 +34,7 @@ var bt=Object.defineProperty;var Le=e=>{throw TypeError(e)};var xt=(e,t,s)=>t in
       GROUP BY s.id
       ORDER BY order_count DESC, revenue DESC
       LIMIT 10
-    `).all();return e.json(s||[])}catch{return e.json({error:"Failed to fetch top services"},500)}});x.get("/api/admin/orders-by-time",async e=>{const{DB:t}=e.env;try{const{results:s}=await t.prepare(`
+    `).all();return e.json(i||[])}catch{return e.json({error:"Failed to fetch top services"},500)}});x.get("/api/admin/orders-by-time",async e=>{const{DB:t}=e.env;try{const{results:i}=await t.prepare(`
       SELECT 
         time_of_day,
         COUNT(*) as count
@@ -48,7 +48,7 @@ var bt=Object.defineProperty;var Le=e=>{throw TypeError(e)};var xt=(e,t,s)=>t in
           WHEN 'evening' THEN 3
           WHEN 'night' THEN 4
         END
-    `).all();return e.json(s||[])}catch{return e.json({error:"Failed to fetch orders by time"},500)}});x.get("/api/admin/recent-orders",async e=>{const{DB:t}=e.env;try{const{results:s}=await t.prepare(`
+    `).all();return e.json(i||[])}catch{return e.json({error:"Failed to fetch orders by time"},500)}});x.get("/api/admin/recent-orders",async e=>{const{DB:t}=e.env;try{const{results:i}=await t.prepare(`
       SELECT 
         o.id,
         o.ordered_at,
@@ -63,11 +63,11 @@ var bt=Object.defineProperty;var Le=e=>{throw TypeError(e)};var xt=(e,t,s)=>t in
       JOIN services s ON o.service_id = s.id
       ORDER BY o.ordered_at DESC
       LIMIT 20
-    `).all();return e.json(s||[])}catch{return e.json({error:"Failed to fetch recent orders"},500)}});x.get("/api/admin/daily-kpis",async e=>{const{DB:t}=e.env;try{const{results:s}=await t.prepare(`
+    `).all();return e.json(i||[])}catch{return e.json({error:"Failed to fetch recent orders"},500)}});x.get("/api/admin/daily-kpis",async e=>{const{DB:t}=e.env;try{const{results:i}=await t.prepare(`
       SELECT * FROM daily_kpis
       ORDER BY date DESC
       LIMIT 30
-    `).all();return e.json(s||[])}catch{return e.json({error:"Failed to fetch daily KPIs"},500)}});x.get("/mirror/:room",e=>{const t=e.req.param("room");return e.html(`
+    `).all();return e.json(i||[])}catch{return e.json({error:"Failed to fetch daily KPIs"},500)}});x.get("/mirror/:room",e=>{const t=e.req.param("room");return e.html(`
     <!DOCTYPE html>
     <html lang="fr">
     <head>
@@ -2496,9 +2496,30 @@ var bt=Object.defineProperty;var Le=e=>{throw TypeError(e)};var xt=(e,t,s)=>t in
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prédictions & ML - Hilo Smart Mirror Admin</title>
+    <title>Prédictions & Machine Learning - Hilo Smart Mirror Admin</title>
     <link rel="stylesheet" href="/static/admin.css">
     <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"><\/script>
+    <style>
+        .ml-badge { display: inline-block; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+        .ml-badge.critical { background: #FFEBEE; color: #C62828; }
+        .ml-badge.high { background: #FFF3E0; color: #E65100; }
+        .ml-badge.medium { background: #E3F2FD; color: #1565C0; }
+        .ml-badge.low { background: #F5F5F5; color: #616161; }
+        .rec-card { border: 1px solid #E0E0E0; border-radius: 8px; padding: 20px; margin-bottom: 16px; background: #FFFFFF; transition: all 0.2s; }
+        .rec-card:hover { box-shadow: 0 4px 12px rgba(0,61,122,0.15); border-color: #003D7A; }
+        .rec-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+        .rec-title { font-size: 17px; font-weight: 600; color: #003D7A; margin-bottom: 4px; }
+        .rec-meta { display: flex; gap: 12px; align-items: center; font-size: 13px; color: #666666; }
+        .rec-explanation { color: #333333; line-height: 1.6; font-size: 14px; margin-bottom: 12px; background: #F8F9FA; padding: 12px; border-radius: 4px; border-left: 3px solid #003D7A; }
+        .rec-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid #F0F0F0; }
+        .confidence-bar { height: 6px; background: #E0E0E0; border-radius: 3px; overflow: hidden; flex: 1; max-width: 100px; }
+        .confidence-fill { height: 100%; background: linear-gradient(90deg, #28A745, #FFB81C, #DC3545); transition: width 0.3s; }
+        .filter-tabs { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
+        .filter-tab { padding: 8px 16px; border-radius: 20px; background: #F5F5F5; color: #666666; border: none; cursor: pointer; font-size: 14px; font-weight: 500; transition: all 0.2s; }
+        .filter-tab.active { background: #003D7A; color: #FFFFFF; }
+        .filter-tab:hover { background: #003D7A; color: #FFFFFF; }
+    </style>
 </head>
 <body>
     <header class="dashboard-header">
@@ -2534,38 +2555,96 @@ var bt=Object.defineProperty;var Le=e=>{throw TypeError(e)};var xt=(e,t,s)=>t in
         </ul>
     </nav>
     <main class="main-content">
-        <h1>Prédictions & Machine Learning</h1>
+        <h1><i class="fas fa-brain" style="margin-right: 12px;"></i>Prédictions & Machine Learning</h1>
+        
+        <!-- ML Summary -->
         <div class="card">
-            <div class="card-body" style="text-align: center; padding: 48px;">
-                <i class="fas fa-brain" style="font-size: 72px; color: #003D7A; margin-bottom: 24px;"></i>
-                <div style="font-size: 32px; font-weight: bold; color: #003D7A; margin-bottom: 12px;">31 Recommandations ML</div>
-                <div style="font-size: 18px; color: #666666; margin-bottom: 32px;">Potentiel de revenus: +28 500 $ / mois</div>
-                <div class="kpi-grid" style="grid-template-columns: repeat(4, 1fr); max-width: 900px; margin: 0 auto;">
+            <div class="card-body" style="text-align: center; padding: 32px;">
+                <div style="font-size: 48px; font-weight: bold; color: #003D7A; margin-bottom: 8px;" id="total-recs">31</div>
+                <div style="font-size: 18px; color: #666666; margin-bottom: 24px;">Recommandations Machine Learning Actives</div>
+                <div class="kpi-grid" style="grid-template-columns: repeat(4, 1fr); max-width: 1000px; margin: 0 auto;">
                     <div>
-                        <div style="font-size: 20px; font-weight: bold; color: #DC3545;">11</div>
-                        <div style="font-size: 14px; color: #666666;">Priorité Haute</div>
+                        <div style="font-size: 32px; font-weight: bold; color: #28A745;" id="potential-revenue">+28 500 $</div>
+                        <div style="font-size: 13px; color: #666666;">Potentiel Mensuel</div>
                     </div>
                     <div>
-                        <div style="font-size: 20px; font-weight: bold; color: #FFA500;">14</div>
-                        <div style="font-size: 14px; color: #666666;">Priorité Moyenne</div>
+                        <div style="font-size: 32px; font-weight: bold; color: #003D7A;" id="avg-confidence">85.3%</div>
+                        <div style="font-size: 13px; color: #666666;">Confiance Moyenne</div>
                     </div>
                     <div>
-                        <div style="font-size: 20px; font-weight: bold; color: #666666;">6</div>
-                        <div style="font-size: 14px; color: #666666;">Priorité Basse</div>
+                        <div style="font-size: 32px; font-weight: bold; color: #FFB81C;" id="models-count">4</div>
+                        <div style="font-size: 13px; color: #666666;">Modèles Actifs</div>
                     </div>
                     <div>
-                        <div style="font-size: 20px; font-weight: bold; color: #003D7A;">80.5%</div>
-                        <div style="font-size: 14px; color: #666666;">Confiance Moyenne</div>
+                        <div style="font-size: 32px; font-weight: bold; color: #0078D4;" id="dataset-size">125K</div>
+                        <div style="font-size: 13px; color: #666666;">Points de Données</div>
                     </div>
                 </div>
             </div>
         </div>
+
+        <!-- Revenue Forecast Chart -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title"><i class="fas fa-chart-line"></i> Prévision Revenus (6 Mois)</h2>
+            </div>
+            <div class="card-body">
+                <canvas id="forecastChart" height="80"></canvas>
+            </div>
+        </div>
+
+        <!-- Churn Risk Alert -->
+        <div class="card" style="border-left: 4px solid #DC3545;">
+            <div class="card-header" style="background: #FFEBEE;">
+                <h2 class="card-title" style="color: #C62828;"><i class="fas fa-exclamation-triangle"></i> Alertes Risque de Churn (Temps Réel)</h2>
+            </div>
+            <div class="card-body">
+                <div id="churn-alerts"></div>
+            </div>
+        </div>
+
+        <!-- Recommendation Filters -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title"><i class="fas fa-filter"></i> 31 Recommandations Stratégiques</h2>
+            </div>
+            <div class="card-body">
+                <div class="filter-tabs">
+                    <button class="filter-tab active" data-filter="all">Toutes (31)</button>
+                    <button class="filter-tab" data-filter="Revenue Optimization">Revenue Optimization</button>
+                    <button class="filter-tab" data-filter="Churn Prevention">Churn Prevention</button>
+                    <button class="filter-tab" data-filter="Personalization">Personalization</button>
+                    <button class="filter-tab" data-filter="Operational Efficiency">Operational Efficiency</button>
+                    <button class="filter-tab" data-filter="Customer Experience">Customer Experience</button>
+                    <button class="filter-tab" data-filter="Strategic Planning">Strategic Planning</button>
+                </div>
+                <div id="recommendations-container"></div>
+            </div>
+        </div>
     </main>
+    
     <script>
+    const chartColors = {
+        primary: '#003D7A',
+        secondary: '#0078D4',
+        accent: '#FFB81C',
+        success: '#28A745',
+        warning: '#FFA500',
+        danger: '#DC3545'
+    };
+
+    Chart.defaults.font.family = 'Arial, Helvetica, sans-serif';
+    Chart.defaults.font.size = 14;
+    Chart.defaults.color = '#333333';
+
+    let allRecommendations = [];
+    let forecastChart = null;
+
     function logout() {
         sessionStorage.removeItem('currentUser');
         window.location.href = '/login.html';
     }
+
     function loadUserInfo() {
         const currentUser = sessionStorage.getItem('currentUser');
         if (!currentUser) {
@@ -2576,7 +2655,240 @@ var bt=Object.defineProperty;var Le=e=>{throw TypeError(e)};var xt=(e,t,s)=>t in
         document.getElementById('user-name').textContent = user.full_name;
         document.getElementById('user-role').textContent = user.position;
     }
-    document.addEventListener('DOMContentLoaded', loadUserInfo);
+
+    function getPriorityBadge(priority) {
+        const classes = {
+            'Critique': 'critical',
+            'Élevée': 'high',
+            'Moyenne': 'medium',
+            'Faible': 'low'
+        };
+        return \`<span class="ml-badge \${classes[priority]}">\${priority}</span>\`;
+    }
+
+    function formatCurrency(amount) {
+        return new Intl.NumberFormat('fr-CA', { style: 'currency', currency: 'CAD', minimumFractionDigits: 0 }).format(amount);
+    }
+
+    function createForecastChart(forecastData) {
+        const ctx = document.getElementById('forecastChart');
+        
+        if (forecastChart) {
+            forecastChart.destroy();
+        }
+
+        const months = forecastData.map(d => d.month);
+        const predictions = forecastData.map(d => d.predicted);
+        const confidence = forecastData.map(d => d.confidence);
+
+        forecastChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: months,
+                datasets: [{
+                    label: 'Revenus Prédits (CAD)',
+                    data: predictions,
+                    borderColor: chartColors.primary,
+                    backgroundColor: 'rgba(0, 61, 122, 0.1)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4,
+                    pointRadius: 6,
+                    pointHoverRadius: 8,
+                    pointBackgroundColor: chartColors.primary,
+                    pointBorderColor: '#FFFFFF',
+                    pointBorderWidth: 2
+                }, {
+                    label: 'Confiance (%)',
+                    data: confidence,
+                    borderColor: chartColors.accent,
+                    backgroundColor: 'rgba(255, 184, 28, 0.1)',
+                    borderWidth: 2,
+                    fill: false,
+                    tension: 0.4,
+                    pointRadius: 4,
+                    pointHoverRadius: 6,
+                    yAxisID: 'y1'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'top'
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                        padding: 12,
+                        titleFont: { size: 14, weight: 'bold' },
+                        bodyFont: { size: 13 },
+                        callbacks: {
+                            label: function(context) {
+                                if (context.datasetIndex === 0) {
+                                    return 'Revenus: ' + formatCurrency(context.parsed.y);
+                                } else {
+                                    return 'Confiance: ' + context.parsed.y + '%';
+                                }
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        type: 'linear',
+                        position: 'left',
+                        beginAtZero: false,
+                        ticks: {
+                            callback: function(value) {
+                                return formatCurrency(value);
+                            }
+                        },
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.05)'
+                        }
+                    },
+                    y1: {
+                        type: 'linear',
+                        position: 'right',
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: {
+                            callback: function(value) {
+                                return value + '%';
+                            }
+                        },
+                        grid: {
+                            display: false
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    function renderChurnAlerts(churnData) {
+        const container = document.getElementById('churn-alerts');
+        container.innerHTML = churnData.high_risk_rooms.map(room => \`
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px; background: #FFF3E0; border-radius: 8px; margin-bottom: 12px; border-left: 4px solid #DC3545;">
+                <div style="flex: 1;">
+                    <div style="font-weight: 600; color: #C62828; font-size: 16px; margin-bottom: 4px;">
+                        <i class="fas fa-bed"></i> Chambre \${room.room} - Risque Élevé
+                    </div>
+                    <div style="font-size: 13px; color: #666666; margin-bottom: 8px;">
+                        <i class="fas fa-calendar-times"></i> Checkout prédit: \${new Date(room.predicted_checkout).toLocaleDateString('fr-CA')}
+                    </div>
+                    <div style="font-size: 14px; color: #333333;">
+                        <i class="fas fa-info-circle"></i> \${room.reason}
+                    </div>
+                </div>
+                <div style="text-align: center; min-width: 100px;">
+                    <div style="font-size: 28px; font-weight: bold; color: #DC3545;">\${(room.risk_score * 100).toFixed(0)}%</div>
+                    <div style="font-size: 12px; color: #666666;">Score Risque</div>
+                </div>
+            </div>
+        \`).join('') + \`
+        <div style="margin-top: 16px; padding: 12px; background: #E8F5E9; border-radius: 6px; border-left: 3px solid #28A745;">
+            <div style="font-weight: 600; color: #2E7D32; margin-bottom: 8px;"><i class="fas fa-lightbulb"></i> Actions de Rétention Suggérées:</div>
+            <ul style="margin: 0; padding-left: 20px; color: #333333;">
+                \${churnData.retention_actions.map(action => \`<li style="margin-bottom: 4px;">\${action}</li>\`).join('')}
+            </ul>
+        </div>
+        \`;
+    }
+
+    function renderRecommendations(recommendations) {
+        const container = document.getElementById('recommendations-container');
+        container.innerHTML = recommendations.map(rec => \`
+            <div class="rec-card" data-category="\${rec.category}" data-priority="\${rec.priority}">
+                <div class="rec-header">
+                    <div style="flex: 1;">
+                        <div class="rec-title">\${rec.id}. \${rec.title}</div>
+                        <div class="rec-meta">
+                            \${getPriorityBadge(rec.priority)}
+                            <span><i class="fas fa-tag"></i> \${rec.category}</span>
+                            <span><i class="fas fa-chart-bar"></i> Confiance: \${rec.confidence}%</span>
+                        </div>
+                    </div>
+                    <div style="text-align: right; min-width: 120px;">
+                        <div style="font-size: 20px; font-weight: bold; color: #28A745;">\${rec.potential_revenue > 0 ? formatCurrency(rec.potential_revenue) : 'N/A'}</div>
+                        <div style="font-size: 12px; color: #666666;">Potentiel/mois</div>
+                    </div>
+                </div>
+                <div class="rec-explanation">
+                    <strong>Analyse IA:</strong> \${rec.explanation}
+                </div>
+                <div class="rec-footer">
+                    <div style="flex: 1;">
+                        <div style="font-size: 12px; color: #666666; margin-bottom: 4px;"><i class="fas fa-cogs"></i> Implémentation</div>
+                        <div style="font-size: 13px; color: #333333;">\${rec.implementation}</div>
+                    </div>
+                    <div style="min-width: 150px; text-align: right;">
+                        <div style="font-size: 11px; color: #666666; margin-bottom: 4px;">Modèle ML</div>
+                        <div style="font-size: 12px; color: #003D7A; font-weight: 600;">\${rec.model.split('(')[0].trim()}</div>
+                    </div>
+                </div>
+            </div>
+        \`).join('');
+    }
+
+    function filterRecommendations(category) {
+        const cards = document.querySelectorAll('.rec-card');
+        cards.forEach(card => {
+            if (category === 'all' || card.dataset.category === category) {
+                card.style.display = 'block';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+
+    async function loadMLData() {
+        try {
+            const response = await fetch('/static/data/ml-predictions.json');
+            const data = await response.json();
+
+            // Update summary KPIs
+            document.getElementById('total-recs').textContent = data.summary.total_recommendations;
+            document.getElementById('potential-revenue').textContent = formatCurrency(data.summary.potential_revenue_increase);
+            document.getElementById('avg-confidence').textContent = data.summary.average_confidence.toFixed(1) + '%';
+            document.getElementById('models-count').textContent = data.summary.models_used.length;
+            document.getElementById('dataset-size').textContent = (data.summary.dataset_size / 1000).toFixed(0) + 'K';
+
+            // Create forecast chart
+            createForecastChart(data.revenue_forecast.predicted_6_months);
+
+            // Render churn alerts
+            renderChurnAlerts(data.churn_risk);
+
+            // Store and render recommendations
+            allRecommendations = data.recommendations;
+            renderRecommendations(allRecommendations);
+
+            // Setup filters
+            document.querySelectorAll('.filter-tab').forEach(tab => {
+                tab.addEventListener('click', (e) => {
+                    document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+                    e.target.classList.add('active');
+                    filterRecommendations(e.target.dataset.filter);
+                });
+            });
+
+        } catch (error) {
+            console.error('Error loading ML predictions data:', error);
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        loadUserInfo();
+        loadMLData();
+    });
     <\/script>
 </body>
 </html>
@@ -2996,4 +3308,4 @@ var bt=Object.defineProperty;var Le=e=>{throw TypeError(e)};var xt=(e,t,s)=>t in
     <\/script>
 </body>
 </html>
-  `));function mt(){const e=new Date().getHours();return e>=5&&e<12?"morning":e>=12&&e<17?"afternoon":e>=17&&e<22?"evening":"night"}const Ge=new ft,us=Object.assign({"/src/index.tsx":x});let vt=!1;for(const[,e]of Object.entries(us))e&&(Ge.all("*",t=>{let s;try{s=t.executionCtx}catch{}return e.fetch(t.req.raw,t.env,s)}),Ge.notFound(t=>{let s;try{s=t.executionCtx}catch{}return e.fetch(t.req.raw,t.env,s)}),vt=!0);if(!vt)throw new Error("Can't import modules from ['/src/index.ts','/src/index.tsx','/app/server.ts']");export{Ge as default};
+  `));function ht(){const e=new Date().getHours();return e>=5&&e<12?"morning":e>=12&&e<17?"afternoon":e>=17&&e<22?"evening":"night"}const Ge=new ft,ui=Object.assign({"/src/index.tsx":x});let vt=!1;for(const[,e]of Object.entries(ui))e&&(Ge.all("*",t=>{let i;try{i=t.executionCtx}catch{}return e.fetch(t.req.raw,t.env,i)}),Ge.notFound(t=>{let i;try{i=t.executionCtx}catch{}return e.fetch(t.req.raw,t.env,i)}),vt=!0);if(!vt)throw new Error("Can't import modules from ['/src/index.ts','/src/index.tsx','/app/server.ts']");export{Ge as default};

@@ -1118,12 +1118,6 @@ app.get('/', (c) => {
                     </div>
                 </div>
             </div>
-
-            <!-- Footer -->
-            <div class="home-footer">
-                <i class="fas fa-info-circle"></i>
-                Mockup fonctionnel avec données fictives • Hilo Smart Mirror © 2026
-            </div>
         </div>
     </body>
     </html>
@@ -3443,38 +3437,66 @@ app.get('/admin/users', (c) => {
         </ul>
     </nav>
     <main class="main-content">
-        <h1>Gestion des Utilisateurs Admin</h1>
+        <h1><i class="fas fa-users"></i> Gestion des Utilisateurs</h1>
+        
+        <!-- KPI Summary -->
+        <div class="kpi-grid" style="grid-template-columns: repeat(5, 1fr);">
+            <div class="card" style="padding: 24px; text-align: center;">
+                <div style="font-size: 36px; font-weight: bold; color: #003D7A;" id="total-users">16</div>
+                <div style="font-size: 14px; color: #666666;">Total Utilisateurs</div>
+            </div>
+            <div class="card" style="padding: 24px; text-align: center;">
+                <div style="font-size: 36px; font-weight: bold; color: #28A745;" id="active-users">15</div>
+                <div style="font-size: 14px; color: #666666;">Actifs</div>
+            </div>
+            <div class="card" style="padding: 24px; text-align: center;">
+                <div style="font-size: 36px; font-weight: bold; color: #DC3545;" id="super-admins">1</div>
+                <div style="font-size: 14px; color: #666666;">Super Admin</div>
+            </div>
+            <div class="card" style="padding: 24px; text-align: center;">
+                <div style="font-size: 36px; font-weight: bold; color: #FFB81C;" id="admins">5</div>
+                <div style="font-size: 14px; color: #666666;">Admins</div>
+            </div>
+            <div class="card" style="padding: 24px; text-align: center;">
+                <div style="font-size: 36px; font-weight: bold; color: #0078D4;" id="managers">9</div>
+                <div style="font-size: 14px; color: #666666;">Managers</div>
+            </div>
+        </div>
+
+        <!-- Users Table -->
         <div class="card">
-            <div class="card-body" style="text-align: center; padding: 48px;">
-                <i class="fas fa-users" style="font-size: 72px; color: #003D7A; margin-bottom: 24px;"></i>
-                <div style="font-size: 32px; font-weight: bold; color: #003D7A; margin-bottom: 12px;">8 Utilisateurs Admin</div>
-                <div style="font-size: 18px; color: #666666; margin-bottom: 32px;">Accès au dashboard administrateur</div>
-                <div class="kpi-grid" style="grid-template-columns: repeat(4, 1fr); max-width: 800px; margin: 0 auto;">
-                    <div>
-                        <div style="font-size: 20px; font-weight: bold; color: #003D7A;">1</div>
-                        <div style="font-size: 14px; color: #666666;">Super Admin</div>
-                    </div>
-                    <div>
-                        <div style="font-size: 20px; font-weight: bold; color: #003D7A;">3</div>
-                        <div style="font-size: 14px; color: #666666;">Admin</div>
-                    </div>
-                    <div>
-                        <div style="font-size: 20px; font-weight: bold; color: #003D7A;">4</div>
-                        <div style="font-size: 14px; color: #666666;">Manager</div>
-                    </div>
-                    <div>
-                        <div style="font-size: 20px; font-weight: bold; color: #28A745;">7</div>
-                        <div style="font-size: 14px; color: #666666;">Actifs</div>
-                    </div>
+            <div class="card-header">
+                <h2 class="card-title">Liste des Utilisateurs (16)</h2>
+            </div>
+            <div class="card-body" style="padding: 0;">
+                <div style="overflow-x: auto;">
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="background: #F8F9FA; border-bottom: 2px solid #E0E0E0;">
+                                <th style="padding: 16px; text-align: left; font-weight: 600; color: #003D7A;">Nom Complet</th>
+                                <th style="padding: 16px; text-align: left; font-weight: 600; color: #003D7A;">Poste</th>
+                                <th style="padding: 16px; text-align: left; font-weight: 600; color: #003D7A;">Département</th>
+                                <th style="padding: 16px; text-align: left; font-weight: 600; color: #003D7A;">Rôle</th>
+                                <th style="padding: 16px; text-align: left; font-weight: 600; color: #003D7A;">Email</th>
+                                <th style="padding: 16px; text-align: center; font-weight: 600; color: #003D7A;">Statut</th>
+                                <th style="padding: 16px; text-align: center; font-weight: 600; color: #003D7A;">Dernier Login</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-table-body">
+                            <!-- Users will be loaded here -->
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>
     </main>
+    
     <script>
     function logout() {
         sessionStorage.removeItem('currentUser');
         window.location.href = '/login.html';
     }
+
     function loadUserInfo() {
         const currentUser = sessionStorage.getItem('currentUser');
         if (!currentUser) {
@@ -3485,7 +3507,95 @@ app.get('/admin/users', (c) => {
         document.getElementById('user-name').textContent = user.full_name;
         document.getElementById('user-role').textContent = user.position;
     }
-    document.addEventListener('DOMContentLoaded', loadUserInfo);
+
+    function getRoleBadge(role) {
+        const badges = {
+            'Super Admin': { bg: '#FFEBEE', color: '#C62828', icon: 'crown' },
+            'Admin': { bg: '#FFF3E0', color: '#E65100', icon: 'user-shield' },
+            'Manager': { bg: '#E3F2FD', color: '#1565C0', icon: 'user-tie' },
+            'Utilisateur': { bg: '#F5F5F5', color: '#616161', icon: 'user' }
+        };
+        const badge = badges[role] || badges['Utilisateur'];
+        return \`<span style="display: inline-block; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; background: \${badge.bg}; color: \${badge.color};"><i class="fas fa-\${badge.icon}"></i> \${role}</span>\`;
+    }
+
+    function getStatusBadge(status) {
+        if (status === 'Actif') {
+            return \`<span style="display: inline-block; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; background: #E8F5E9; color: #2E7D32;"><i class="fas fa-circle"></i> Actif</span>\`;
+        } else {
+            return \`<span style="display: inline-block; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; background: #FFEBEE; color: #C62828;"><i class="fas fa-circle"></i> Inactif</span>\`;
+        }
+    }
+
+    function formatDateTime(dateStr) {
+        const date = new Date(dateStr);
+        return date.toLocaleString('fr-CA', { 
+            year: 'numeric', 
+            month: '2-digit', 
+            day: '2-digit', 
+            hour: '2-digit', 
+            minute: '2-digit' 
+        });
+    }
+
+    async function loadUsers() {
+        try {
+            const response = await fetch('/static/data/users.json');
+            const data = await response.json();
+
+            // Update KPIs
+            document.getElementById('total-users').textContent = data.stats.total_users;
+            document.getElementById('active-users').textContent = data.stats.active_users;
+            document.getElementById('super-admins').textContent = data.stats.by_role['Super Admin'];
+            document.getElementById('admins').textContent = data.stats.by_role['Admin'];
+            document.getElementById('managers').textContent = data.stats.by_role['Manager'];
+
+            // Render users table
+            const tbody = document.getElementById('users-table-body');
+            tbody.innerHTML = data.users.map((user, index) => \`
+                <tr style="border-bottom: 1px solid #F0F0F0; \${index % 2 === 0 ? 'background: #FAFAFA;' : 'background: #FFFFFF;'}">
+                    <td style="padding: 16px;">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <div style="width: 40px; height: 40px; border-radius: 50%; background: \${user.status === 'Actif' ? '#003D7A' : '#999999'}; display: flex; align-items: center; justify-content: center; color: #FFFFFF; font-weight: 600; font-size: 14px;">
+                                \${user.full_name.split(' ').map(n => n[0]).join('')}
+                            </div>
+                            <div>
+                                <div style="font-weight: 600; color: #003D7A; margin-bottom: 2px;">\${user.full_name}</div>
+                                <div style="font-size: 12px; color: #666666;"><i class="fas fa-user"></i> \${user.username}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td style="padding: 16px;">
+                        <div style="font-size: 14px; color: #333333;">\${user.position}</div>
+                    </td>
+                    <td style="padding: 16px;">
+                        <div style="font-size: 14px; color: #666666;">\${user.department}</div>
+                    </td>
+                    <td style="padding: 16px;">
+                        \${getRoleBadge(user.role)}
+                    </td>
+                    <td style="padding: 16px;">
+                        <div style="font-size: 13px; color: #666666;"><i class="fas fa-envelope"></i> \${user.email}</div>
+                        <div style="font-size: 12px; color: #999999; margin-top: 4px;"><i class="fas fa-phone"></i> \${user.phone}</div>
+                    </td>
+                    <td style="padding: 16px; text-align: center;">
+                        \${getStatusBadge(user.status)}
+                    </td>
+                    <td style="padding: 16px; text-align: center;">
+                        <div style="font-size: 13px; color: #666666;">\${formatDateTime(user.last_login)}</div>
+                    </td>
+                </tr>
+            \`).join('');
+
+        } catch (error) {
+            console.error('Error loading users:', error);
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        loadUserInfo();
+        loadUsers();
+    });
     </script>
 </body>
 </html>
