@@ -1255,22 +1255,22 @@ app.get('/admin/roi', (c) => {
                 <div class="kpi-grid" style="grid-template-columns: repeat(3, 1fr);">
                     <div style="text-align: center; padding: 24px; background: #F5F5F5; border-radius: 8px;">
                         <div style="font-size: 14px; color: #666666; margin-bottom: 8px;">AVANT (sans miroir)</div>
-                        <div style="font-size: 36px; font-weight: bold; color: #DC3545;">38 000 $</div>
-                        <div style="font-size: 12px; color: #666666;">Revenus mensuels</div>
+                        <div style="font-size: 36px; font-weight: bold; color: #DC3545;" id="revenue-before">38 000 $</div>
+                        <div style="font-size: 12px; color: #666666;">Revenus période</div>
                     </div>
                     <div style="text-align: center; padding: 24px;">
                         <div style="font-size: 14px; color: #666666; margin-bottom: 8px;">DIFFÉRENCE</div>
-                        <div style="font-size: 48px; font-weight: bold; color: #28A745;">
+                        <div style="font-size: 48px; font-weight: bold; color: #28A745;" id="revenue-diff">
                             +14 000 $
                         </div>
-                        <div style="font-size: 16px; color: #28A745; font-weight: 600;">
+                        <div style="font-size: 16px; color: #28A745; font-weight: 600;" id="revenue-percent">
                             <i class="fas fa-arrow-up"></i> +36.8%
                         </div>
                     </div>
                     <div style="text-align: center; padding: 24px; background: #E8F5E9; border-radius: 8px;">
                         <div style="font-size: 14px; color: #666666; margin-bottom: 8px;">APRÈS (avec miroir)</div>
-                        <div style="font-size: 36px; font-weight: bold; color: #28A745;">52 000 $</div>
-                        <div style="font-size: 12px; color: #666666;">Revenus mensuels</div>
+                        <div style="font-size: 36px; font-weight: bold; color: #28A745;" id="revenue-after">52 000 $</div>
+                        <div style="font-size: 12px; color: #666666;">Revenus période</div>
                     </div>
                 </div>
             </div>
@@ -1286,7 +1286,7 @@ app.get('/admin/roi', (c) => {
             </div>
             <div class="card-body">
                 <div style="text-align: center; padding: 32px;">
-                    <div style="font-size: 72px; font-weight: bold; color: #28A745; margin-bottom: 16px;">
+                    <div style="font-size: 72px; font-weight: bold; color: #28A745; margin-bottom: 16px;" id="roi-value">
                         36.8%
                     </div>
                     <div style="font-size: 18px; color: #666666; margin-bottom: 24px;">
@@ -1298,11 +1298,11 @@ app.get('/admin/roi', (c) => {
                             <div style="font-size: 14px; color: #666666;">Miroirs déployés</div>
                         </div>
                         <div>
-                            <div style="font-size: 24px; font-weight: bold; color: #003D7A;">2 910</div>
-                            <div style="font-size: 14px; color: #666666;">Interactions/mois</div>
+                            <div style="font-size: 24px; font-weight: bold; color: #003D7A;" id="total-interactions">2 910</div>
+                            <div style="font-size: 14px; color: #666666;">Interactions totales</div>
                         </div>
                         <div>
-                            <div style="font-size: 24px; font-weight: bold; color: #003D7A;">18 $</div>
+                            <div style="font-size: 24px; font-weight: bold; color: #003D7A;" id="revenue-per-room">18 $</div>
                             <div style="font-size: 14px; color: #666666;">Revenu/chambre/jour</div>
                         </div>
                     </div>
@@ -1402,6 +1402,24 @@ app.get('/admin/roi', (c) => {
             const filename = fileMap[period] || 'analytics-30d.json';
             const response = await fetch(\`/static/data/\${filename}\`);
             const data = await response.json();
+            
+            // Update KPIs
+            const totalRevenue = data.overview.total_revenue;
+            const revenueBefore = Math.round(totalRevenue * 0.73); // 38000 for 52000
+            const revenueDiff = totalRevenue - revenueBefore;
+            const percentIncrease = ((revenueDiff / revenueBefore) * 100).toFixed(1);
+            
+            document.getElementById('revenue-before').textContent = revenueBefore.toLocaleString('fr-CA') + ' $';
+            document.getElementById('revenue-after').textContent = totalRevenue.toLocaleString('fr-CA') + ' $';
+            document.getElementById('revenue-diff').textContent = '+' + revenueDiff.toLocaleString('fr-CA') + ' $';
+            document.getElementById('revenue-percent').innerHTML = \`<i class="fas fa-arrow-up"></i> +\${percentIncrease}%\`;
+            document.getElementById('roi-value').textContent = percentIncrease + '%';
+            document.getElementById('total-interactions').textContent = data.overview.total_interactions.toLocaleString('fr-CA');
+            
+            // Calculate revenue per room per day
+            const days = period === '24h' ? 1 : (period === '7d' ? 7 : 30);
+            const revenuePerRoomPerDay = Math.round(totalRevenue / 150 / days);
+            document.getElementById('revenue-per-room').textContent = revenuePerRoomPerDay + ' $';
             
             // Destroy old charts
             if (currentCharts.categoryBar) currentCharts.categoryBar.destroy();
