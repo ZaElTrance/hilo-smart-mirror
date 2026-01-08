@@ -2438,6 +2438,7 @@ app.get('/admin/satisfaction', (c) => {
     <title>Satisfaction Client - Hilo Smart Mirror Admin</title>
     <link rel="stylesheet" href="/static/admin.css">
     <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 </head>
 <body>
     <header class="dashboard-header">
@@ -2474,32 +2475,89 @@ app.get('/admin/satisfaction', (c) => {
     </nav>
     <main class="main-content">
         <h1>Satisfaction Client</h1>
+        
+        <!-- KPIs Header -->
         <div class="card">
-            <div class="card-body" style="text-align: center; padding: 48px;">
-                <div style="font-size: 72px; font-weight: bold; color: #28A745; margin-bottom: 16px;">4.3/5</div>
-                <div style="font-size: 24px; color: #666666; margin-bottom: 32px;">Satisfaction Moyenne (30 jours)</div>
+            <div class="card-body" style="text-align: center; padding: 32px;">
+                <div style="font-size: 64px; font-weight: bold; color: #28A745; margin-bottom: 8px;" id="average-rating">4.3/5</div>
+                <div style="font-size: 20px; color: #666666; margin-bottom: 24px;">Satisfaction Moyenne (30 jours)</div>
                 <div class="kpi-grid" style="grid-template-columns: repeat(3, 1fr); max-width: 800px; margin: 0 auto;">
                     <div>
-                        <div style="font-size: 20px; font-weight: bold; color: #003D7A;">2 910</div>
-                        <div style="font-size: 14px; color: #666666;">Évaluations</div>
+                        <div style="font-size: 24px; font-weight: bold; color: #003D7A;" id="total-reviews">57</div>
+                        <div style="font-size: 14px; color: #666666;">Commentaires Clients</div>
                     </div>
                     <div>
-                        <div style="font-size: 20px; font-weight: bold; color: #28A745;">+0.2</div>
+                        <div style="font-size: 24px; font-weight: bold; color: #28A745;">+0.2</div>
                         <div style="font-size: 14px; color: #666666;">vs période précédente</div>
                     </div>
                     <div>
-                        <div style="font-size: 20px; font-weight: bold; color: #003D7A;">92%</div>
+                        <div style="font-size: 24px; font-weight: bold; color: #003D7A;" id="response-rate">92%</div>
                         <div style="font-size: 14px; color: #666666;">Taux de réponse</div>
                     </div>
                 </div>
             </div>
         </div>
+
+        <!-- Rating Distribution Chart -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Distribution des Notes</h2>
+            </div>
+            <div class="card-body">
+                <canvas id="ratingChart" height="80"></canvas>
+            </div>
+        </div>
+
+        <!-- Filters and Comments -->
+        <div class="card">
+            <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+                <h2 class="card-title">Commentaires Clients (57)</h2>
+                <div style="display: flex; gap: 12px; align-items: center;">
+                    <label for="rating-filter" style="font-size: 14px; color: #666666;">Filtrer par note :</label>
+                    <select id="rating-filter" class="form-control" style="width: 150px;">
+                        <option value="all">Toutes les notes</option>
+                        <option value="5">⭐⭐⭐⭐⭐ (5)</option>
+                        <option value="4">⭐⭐⭐⭐ (4)</option>
+                        <option value="3">⭐⭐⭐ (3)</option>
+                        <option value="2">⭐⭐ (2)</option>
+                        <option value="1">⭐ (1)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="card-body">
+                <div id="comments-container" style="display: flex; flex-direction: column; gap: 16px;">
+                    <!-- Comments will be loaded here -->
+                </div>
+                <div id="no-comments" style="display: none; text-align: center; padding: 48px; color: #666666;">
+                    <i class="fas fa-inbox" style="font-size: 48px; margin-bottom: 16px; opacity: 0.3;"></i>
+                    <p>Aucun commentaire pour ce filtre.</p>
+                </div>
+            </div>
+        </div>
     </main>
+    
     <script>
+    const chartColors = {
+        primary: '#003D7A',
+        secondary: '#0078D4',
+        accent: '#FFB81C',
+        success: '#28A745',
+        warning: '#FFA500',
+        danger: '#DC3545'
+    };
+
+    Chart.defaults.font.family = 'Arial, Helvetica, sans-serif';
+    Chart.defaults.font.size = 14;
+    Chart.defaults.color = '#333333';
+
+    let allComments = [];
+    let ratingChart = null;
+
     function logout() {
         sessionStorage.removeItem('currentUser');
         window.location.href = '/login.html';
     }
+
     function loadUserInfo() {
         const currentUser = sessionStorage.getItem('currentUser');
         if (!currentUser) {
@@ -2510,7 +2568,174 @@ app.get('/admin/satisfaction', (c) => {
         document.getElementById('user-name').textContent = user.full_name;
         document.getElementById('user-role').textContent = user.position;
     }
-    document.addEventListener('DOMContentLoaded', loadUserInfo);
+
+    function getStarRating(rating) {
+        return '⭐'.repeat(rating) + '☆'.repeat(5 - rating);
+    }
+
+    function getRatingColor(rating) {
+        if (rating >= 5) return chartColors.success;
+        if (rating >= 4) return chartColors.accent;
+        if (rating >= 3) return '#FFA500';
+        if (rating >= 2) return '#FF8C00';
+        return chartColors.danger;
+    }
+
+    function createRatingChart(distribution) {
+        const ctx = document.getElementById('ratingChart');
+        
+        if (ratingChart) {
+            ratingChart.destroy();
+        }
+
+        ratingChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['5 étoiles', '4 étoiles', '3 étoiles', '2 étoiles', '1 étoile'],
+                datasets: [{
+                    label: 'Nombre de commentaires',
+                    data: [distribution['5'], distribution['4'], distribution['3'], distribution['2'], distribution['1']],
+                    backgroundColor: [
+                        chartColors.success,
+                        chartColors.accent,
+                        '#FFA500',
+                        '#FF8C00',
+                        chartColors.danger
+                    ],
+                    borderRadius: 4,
+                    maxBarThickness: 60
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                        padding: 12,
+                        titleFont: { size: 14, weight: 'bold' },
+                        bodyFont: { size: 13 },
+                        callbacks: {
+                            label: function(context) {
+                                const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                const percentage = ((context.parsed.y / total) * 100).toFixed(1);
+                                return \`\${context.parsed.y} commentaires (\${percentage}%)\`;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            stepSize: 5,
+                            font: { size: 12 }
+                        },
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.05)'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                            font: { size: 12 }
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    function renderComments(comments) {
+        const container = document.getElementById('comments-container');
+        const noComments = document.getElementById('no-comments');
+
+        if (comments.length === 0) {
+            container.style.display = 'none';
+            noComments.style.display = 'block';
+            return;
+        }
+
+        container.style.display = 'flex';
+        noComments.style.display = 'none';
+
+        container.innerHTML = comments.map(comment => \`
+            <div style="border: 1px solid #E0E0E0; border-radius: 8px; padding: 20px; background: #FFFFFF;">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+                    <div style="flex: 1;">
+                        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px;">
+                            <span style="font-size: 20px;">\${getStarRating(comment.rating)}</span>
+                            <span style="font-weight: bold; color: \${getRatingColor(comment.rating)}; font-size: 18px;">\${comment.rating}/5</span>
+                        </div>
+                        <div style="font-weight: 600; font-size: 16px; color: #003D7A; margin-bottom: 4px;">
+                            \${comment.guest_name} - Chambre \${comment.room}
+                        </div>
+                        <div style="font-size: 13px; color: #666666; display: flex; gap: 16px;">
+                            <span><i class="fas fa-user-tag"></i> \${comment.persona}</span>
+                            <span><i class="fas fa-concierge-bell"></i> \${comment.service_used}</span>
+                            <span><i class="fas fa-calendar"></i> \${new Date(comment.date).toLocaleDateString('fr-CA')}</span>
+                        </div>
+                    </div>
+                    <div style="text-align: right; min-width: 80px;">
+                        <div style="font-size: 12px; color: #999999; margin-bottom: 4px;">
+                            <i class="fas fa-thumbs-up"></i> \${comment.helpful_count} utiles
+                        </div>
+                    </div>
+                </div>
+                <div style="color: #333333; line-height: 1.6; font-size: 15px; padding-top: 12px; border-top: 1px solid #F0F0F0;">
+                    "\${comment.comment}"
+                </div>
+            </div>
+        \`).join('');
+    }
+
+    function filterComments(rating) {
+        if (rating === 'all') {
+            renderComments(allComments);
+        } else {
+            const filtered = allComments.filter(c => c.rating === parseInt(rating));
+            renderComments(filtered);
+        }
+    }
+
+    async function loadSatisfactionData() {
+        try {
+            const response = await fetch('/static/data/satisfaction-comments.json');
+            const data = await response.json();
+
+            // Update KPIs
+            document.getElementById('average-rating').textContent = \`\${data.stats.average_rating}/5\`;
+            document.getElementById('total-reviews').textContent = data.stats.total_reviews;
+            document.getElementById('response-rate').textContent = \`\${data.stats.response_rate}%\`;
+
+            // Create rating chart
+            createRatingChart(data.stats.rating_distribution);
+
+            // Store comments
+            allComments = data.comments;
+
+            // Render all comments initially
+            renderComments(allComments);
+
+            // Setup filter
+            document.getElementById('rating-filter').addEventListener('change', (e) => {
+                filterComments(e.target.value);
+            });
+
+        } catch (error) {
+            console.error('Error loading satisfaction data:', error);
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        loadUserInfo();
+        loadSatisfactionData();
+    });
     </script>
 </body>
 </html>
